@@ -185,6 +185,7 @@ Estimates assume agent-driven sessions with the verification loop; they are plan
 - **Exit criteria:** zero visual regression vs. baseline (accepted diffs only from reduced-motion); tokens documented.
 
 ### Phase 2 — Component layer *(2–3 days)*
+> **Discovery (2026-12-09):** `src/components/shared/page-header.tsx` already exists (teal gradient banner) and is imported by **25 views**; `stats-card.tsx` exists (4 users, animated counter + sparkline). So Phase 2 is leverage-ordered: restyling the shared PageHeader in place (same API) restyles a quarter of the app in one commit. `EmptyState`/`ChartCard`/`DataTable` don't exist — genuinely additive. `Amount`/`StatusPill` were pre-built as new files during Phase 0 (not yet imported anywhere).
 - [ ] Build the 7 shared components (§4.3) + Storybook-free visual test page (`/ui-lab` route, dev-only, excluded from nav)
 - [ ] Paste Tremor Raw KPI/sparkline/progress/trackers into `src/components/ui/tremor/`, re-themed to tokens
 - [ ] `ui-lab` screenshots light/dark; Vercel-guidelines audit on the new components
@@ -260,9 +261,10 @@ Status legend: `—` not started · `🔧` in progress · `✅` done (with date)
 
 | # | Screen / area | Baseline | Tokens applied | Redesign | Dark | Mobile | Smoke test | Audit | Done |
 |---|---|---|---|---|---|---|---|---|---|
-| 0 | Phase 0 safety net | 🔧 screenshots capturing | — | — | — | — | ✅ checklist written | — | — |
-| 1 | Tokens & CSS surgery | — | 🔧 DESIGN-SYSTEM.md drafted | — | — | — | — | — | — |
-| 2 | Component layer + ui-lab | — | — | — | — | — | — | — | — |
+| 0 | Phase 0 safety net | ✅ 120 shots | — | — | — | — | ✅ checklist written | — | ✅ 2026-12-09 |
+| 1 | Tokens & CSS surgery | ✅ | ✅ split + tokens (3f77cec, ea6aab9) | — (zero-change verified) | ✅ | ✅ | ✅ pixel-diff | — | ✅ 2026-12-09 |
+| 2 | Component layer + ui-lab | — | ✅ 7 components | ✅ PageHeader (7a6767e) + StatsCard (12eee4e) | ✅ | ✅ | ✅ 120-shot sweep PASS | ✅ Vercel audit PASS | ✅ 2026-12-09 (34eb263) |
+| 3 | Charts (6 areas) | — | — | 🔧 ramp swap next | — | — | — | — | — |
 | 3 | Charts (6 areas) | — | — | — | — | — | — | — | — |
 | 4 | Shell & navigation | — | — | — | — | — | — | — | — |
 | 5.1 | Dashboard | — | — | — | — | — | — | — | — |
@@ -297,7 +299,12 @@ Status legend: `—` not started · `🔧` in progress · `✅` done (with date)
 | Date | Phase / screen | What was done | Commits | Notes |
 |---|---|---|---|---|
 | 2026-12-09 | Planning | Audit completed (stack, screens, CSS); tooling researched; this document created | — | Plan v1.0 |
-| 2026-12-09 | Phase 0 | Tag `ui-baseline` + branch `ui-modernization`; 8 skills installed to `.zcode/skills/`; local Postgres 16 + pgvector via Docker (`alphaflow-postgres`, fallback creds); schema pushed; dev server runs on **Turbopack** (webpack dev breaks `archiver` externals in instrumentation); demo company seeded; `scripts/ui-capture.mjs` (Playwright over CDP, **run with node not bun**); baseline capture started; `docs/ui-smoke-checklist.md` written; `docs/DESIGN-SYSTEM.md` drafted (Phase 1 pre-work) | pending | Env facts: Chrome headless via `--remote-debugging-port=9222`, connectOverCDP |
+| 2026-12-09 | Phase 0 | Tag `ui-baseline` + branch `ui-modernization`; 8 skills installed to `.zcode/skills/`; local Postgres 16 + pgvector via Docker (`alphaflow-postgres`, fallback creds); schema pushed; dev server runs on **Turbopack** (webpack dev breaks `archiver` externals in instrumentation); demo company seeded; `scripts/ui-capture.mjs` (Playwright over CDP, **run with node not bun**); baseline capture started; `docs/ui-smoke-checklist.md` written; `docs/DESIGN-SYSTEM.md` drafted (Phase 1 pre-work) | 9b7f77f | Env facts: Chrome headless via `--remote-debugging-port=9222`, connectOverCDP |
+| 2026-12-09 | Phase 1a | `globals.css` split into 5 layers (tokens/base/components/utilities/legacy), pure file move; content identity verified; pixel-diff 0.000% on 12 pairs | 3f77cec | Boundary lesson: banner comment openers sit one line above title lines |
+| 2026-12-09 | Phase 1d/e | DS 2.0 tokens added (success/warning/info, surface-raised/sunken, `.amount`/`.code`, reduced-motion guard); chart ramp swap deferred to Phase 3 for attributable diffs | ea6aab9 | Zero-regression verified |
+| 2026-12-09 | Phase 2a | PageHeader restyled: gradient banner → quiet ledger header, same API, 25 views updated in one commit; Hermes owl padding preserved | 7a6767e | **Capture bug fixed:** Chromium 159 fullPage screenshots render squeezed layouts w/ blank charts while DOM is correct — ui-capture now uses tall-viewport screenshots; settle() reload-warmup for Turbopack recompiles; ui-diff crops to common height |
+| 2026-12-09 | Phase 2b–e | Full 120-shot sweep verified (header-shift deltas only; contacts 0.38%); StatsCard refined (tokens, sentence case, reduced-motion counter, no hover-lift); `/ui-lab` gallery (dev-only, rewrite-excluded) captured light+dark; Vercel audit of shared components PASS. Carry-forwards: viewport maximumScale=1 (P7), untranslated "2 minutes ago" + 16px mobile overflow (5.15), journal 54k-px mobile page needs virtualization (5.8) | 12eee4e, 34eb263 | Sweep finding: journal/exports/statuses all render correctly |
+| 2026-12-09 | Phase 3a | Chart ramp swapped to colorblind-safe order in both themes. NOTE: inert until chart files reference `var(--chart-N)` — series hexes are hardcoded (~300 refs across 6 chart files); per-chart wiring = Phase 3b with the verification loop | (next commit) | Survey: 157× #0d9488, 87× #2dd4bf + old ramp hexes |
 
 ---
 

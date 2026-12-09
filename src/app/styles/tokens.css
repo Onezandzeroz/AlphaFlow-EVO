@@ -76,11 +76,13 @@
   --border: #e2e8e6;
   --input: #dce3e1;
   --ring: #0d9488;
+  /* ── Chart ramp (DESIGN-SYSTEM §3.1, applied Phase 3a) — colorblind-safe
+     ordered alternation of hue + luminance; assign series by position. ── */
   --chart-1: #0d9488;
   --chart-2: #6366f1;
-  --chart-3: #d4915c;
-  --chart-4: #7c9a82;
-  --chart-5: #c9928f;
+  --chart-3: #d97706;
+  --chart-4: #475569;
+  --chart-5: #be185d;
   --sidebar: #ffffff;
   --sidebar-foreground: #1a1d1c;
   --sidebar-primary: #0d9488;
@@ -124,11 +126,12 @@ html.dark {
   --border: #2a3330;
   --input: #2a3330;
   --ring: #2dd4bf;
+  /* ── Chart ramp dark variants (DESIGN-SYSTEM §3.1, applied Phase 3a) ── */
   --chart-1: #2dd4bf;
   --chart-2: #818cf8;
-  --chart-3: #e4b882;
-  --chart-4: #8cc492;
-  --chart-5: #d4a5a2;
+  --chart-3: #f59e0b;
+  --chart-4: #94a3b8;
+  --chart-5: #f472b6;
   --sidebar: #141918;
   --sidebar-foreground: #e2e8e6;
   --sidebar-primary: #2dd4bf;
