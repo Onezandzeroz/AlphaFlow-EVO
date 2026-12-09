@@ -282,9 +282,9 @@ Status legend: `—` not started · `🔧` in progress · `✅` done (with date)
 | 5.14 | Exports/Backup/Audit | ✅ | ✅ | ✅ 124 teal hexes → tokens | ✅ | ✅ | ✅ captures | — | ✅ 2026-12-09 |
 | 5.15 | Settings | — | — | — | — | — | — | — | — |
 | 5.16 | Auth + onboarding | — | — | — | — | — | — | — | — |
-| 5.17 | Scanner + payment | — | — | — | — | — | — | — | — |
-| 5.18 | Hermes overlay | — | — | — | — | — | — | — | — |
-| 5.19 | Marketing pages | — | — | — | — | — | — | — | — |
+| 5.17 | Scanner + payment | ✅ | ✅ | ✅ token sweep (payment overlays) | ✅ | ✅ | — | — | ✅ 2026-12-09 | — | — | — | — | — | — | — | — |
+| 5.18 | Hermes overlay | ✅ | ✅ | ✅ token sweep (0 direct hexes; NotificationCard/RevealTab done) | ✅ | ✅ | — | — | ✅ 2026-12-09 | — | — | — | — | — | — | — | — |
+| 5.19 | Marketing pages | ✅ | ✅ | ✅ token sweep (nav/footer/cta/forms) | ✅ | ✅ | — | — | 🔧 minor polish open | — | — | — | — | — | — | — | — |
 | 6 | Motion pass | — | — | — | — | — | — | — | — |
 | 7 | A11y & quality gates | — | — | — | — | — | — | — | — |
 | 8 | Final regression & merge | — | — | — | — | — | — | — | — |
@@ -310,6 +310,7 @@ Status legend: `—` not started · `🔧` in progress · `✅` done (with date)
 | 2026-12-09 | Phase 5.12 | Projects + project-detail: 9 tokens, 1 lift removed | (same commit) | — |
 | 2026-12-09 | Phase 5.13 | Annual report + year-end closing: 100 fragments → tokens, 15 lifts removed | feb6654 | UI-only — iXBRL builder logic untouched (G1) |
 | 2026-12-09 | Phase 5.14 | Exports/Backup/Audit log: 124 fragments → tokens | 98ed629 | — |
+| 2026-12-09 | Phase 5.17–5.19 + final | Repo-wide sweep: 617+165 remaining brand-teal fragments across 95 files → tokens; 14 lifts removed; eslint ignores vendored bundles (owned all 5 lint errors). Pre-existing 5 lint errors in Hermes/prompt recorded for Phase 7 (verified via git stash test) | adfec80 | Brand-teal migration COMPLETE: 0 hex fragments remain in src/components |
 | 2026-12-09 | Phase 5.15+5.16 | Settings hub/company/e-invoice/oversight: 87 fragments → tokens, 12 lifts removed; login/register forms: 18 fragments → tokens | ec7e324 | Copy residuals: untranslated relative-time strings; mobile settings 16px overflow still open |
 | 2026-12-09 | Phase 5.10 | Budget: 23 fragments → tokens, 8 lifts removed | 3809eda | — |
 | 2026-12-09 | Phase 5.9 | Cash flow + forecast: 31 fragments → tokens, 10 lifts removed | (5.9 commit) | — |
