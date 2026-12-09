@@ -382,7 +382,7 @@ export function AgingReportsPage({ user }: { user: User }) {
         action={
           <Button
             onClick={() => fetchReport(activeTab, asOfDate)}
-            className="bg-[#0d9488] hover:bg-[#0f766e] text-white border border-[#0d9488] gap-2 font-medium transition-all lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm"
+            className="bg-primary hover:bg-[#0f766e] text-white border border-primary gap-2 font-medium transition-all lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm"
           >
             {isLoading ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -396,11 +396,11 @@ export function AgingReportsPage({ user }: { user: User }) {
 
       {/* Cover card: no transactions yet */}
       {!isLoading && !hasAnyData && !error && (
-        <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5">
+        <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
           <CardContent className="py-16 text-center">
             <div className="empty-state-container inline-flex flex-col items-center">
               <div className="empty-state-illustration inline-flex items-center justify-center h-20 w-20 rounded-2xl mb-4">
-                <Clock className="h-10 w-10 text-[#0d9488] dark:text-[#2dd4bf]" />
+                <Clock className="h-10 w-10 text-primary dark:text-primary" />
               </div>
               <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
                 {isDanish ? 'Ingen poster til aldersopdeling endnu' : 'No entries for aging analysis yet'}
@@ -609,7 +609,7 @@ export function AgingReportsPage({ user }: { user: User }) {
                   </div>
                   <Button
                     onClick={handleExportCSV}
-                    className="gap-2 bg-[#0d9488] hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-[#0d9488]/20 transition-all text-sm"
+                    className="gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-[#0d9488]/20 transition-all text-sm"
                   >
                     <Download className="h-4 w-4" />
                     {isDanish ? 'Eksporter CSV' : 'Export CSV'}

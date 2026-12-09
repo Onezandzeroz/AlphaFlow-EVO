@@ -69,7 +69,7 @@ export function FinancialHealthWidget({ dateRange }: FinancialHealthWidgetProps)
       <Card className="stat-card">
         <CardContent className="p-4 sm:p-5">
           <div className="flex items-center justify-center py-8">
-            <Loader2 className="h-6 w-6 animate-spin text-[#0d9488]" />
+            <Loader2 className="h-6 w-6 animate-spin text-primary" />
           </div>
         </CardContent>
       </Card>
@@ -99,7 +99,7 @@ export function FinancialHealthWidget({ dateRange }: FinancialHealthWidgetProps)
         : `Current Assets: ${tc(data.totalCurrentAssets)} / Current Liab.: ${tc(data.totalCurrentLiabilities)}`,
       icon: Scale,
       iconBg: 'bg-[#e6f7f3] dark:bg-[#1a2e2b]',
-      iconColor: 'text-[#0d9488] dark:text-[#2dd4bf]',
+      iconColor: 'text-primary dark:text-primary',
       status: liquidityStatus,
     },
     {
@@ -136,8 +136,8 @@ export function FinancialHealthWidget({ dateRange }: FinancialHealthWidgetProps)
     <Card className="stat-card overflow-hidden">
       <div className="flex items-center justify-between px-4 sm:px-5 pt-4 pb-3">
         <div className="flex items-center gap-2.5">
-          <div className="h-8 w-8 rounded-lg bg-[#0d9488]/10 dark:bg-[#2dd4bf]/15 flex items-center justify-center">
-            <Droplets className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+          <div className="h-8 w-8 rounded-lg bg-primary/10 dark:bg-primary/15 flex items-center justify-center">
+            <Droplets className="h-4 w-4 text-primary dark:text-primary" />
           </div>
           <div>
             <h3 className="text-sm font-semibold text-gray-900 dark:text-white">{language === 'da' ? 'Økonomisk Sundhed' : 'Financial Health'}</h3>
