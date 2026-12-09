@@ -1,0 +1,57 @@
+import { NextResponse } from 'next/server';
+import { db } from '@/lib/db';
+import { tenantFilter, Permission } from '@/lib/rbac';
+import { seedChartOfAccounts } from '@/lib/seed-chart-of-accounts';
+import { logger } from '@/lib/logger';
+import { auditLog } from '@/lib/audit';
+import { withGuard } from '@/lib/route-guard';
+
+export const POST = withGuard({
+  auth: true,
+  requireCompany: true,
+  blockOversight: true,
+  blockDemo: true,
+  requireTokenPay: true,
+  permissions: [Permission.DATA_CREATE],
+}, async (request, ctx) => {
+  try {
+    // Seed the standard Danish chart of accounts for the current demo mode
+    const count = await seedChartOfAccounts(ctx.id, ctx.activeCompanyId!);
+
+    // Auto-create fiscal periods for the current year (idempotent)
+    const currentYear = new Date().getFullYear();
+    let periodsCreated = 0;
+    const existingPeriods = await db.fiscalPeriod.findMany({
+      where: { ...tenantFilter(ctx), year: currentYear },
+    });
+    if (existingPeriods.length === 0) {
+      await db.fiscalPeriod.createMany({
+        data: Array.from({ length: 12 }, (_, i) => ({
+          year: currentYear,
+          month: i + 1,
+          status: 'OPEN' as const,
+          userId: ctx.id,
+          companyId: ctx.activeCompanyId!,
+        })),
+      });
+      periodsCreated = 12;
+    }
+
+    await auditLog({
+      action: 'CREATE',
+      entityType: 'Account',
+      entityId: ctx.activeCompanyId!,
+      userId: ctx.id,
+      companyId: ctx.activeCompanyId,
+      metadata: { type: 'chart_seed', count, periodsCreated, periodYear: currentYear },
+    });
+
+    return NextResponse.json({ seeded: true, count, periodsCreated, periodYear: currentYear });
+  } catch (error) {
+    logger.error('[Seed Chart of Accounts] Error:', error);
+    return NextResponse.json(
+      { error: 'Internal server error' },
+      { status: 500 }
+    );
+  }
+});

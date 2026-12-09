@@ -1,0 +1,112 @@
+# Dependencies
+node_modules/
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Python dependencies (mini-services virtual environments)
+.venv/
+**/.venv/
+mini-services/**/.venv/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Testing
+/coverage
+
+# Next.js
+/.next/
+/out/
+
+# Production
+/build
+
+# Database (contains user data — NEVER commit)
+prisma/db/*.db
+prisma/db/*.db-journal
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+!prisma/db/.gitkeep
+
+# Tenant backups (contains company data — NEVER commit)
+backups/
+!src/app/api/backups/
+Tenant-Backup/
+
+# Uploads (user-uploaded files)
+/public/uploads/
+/upload/
+uploads/
+
+# Misc
+.DS_Store
+*.pem
+Thumbs.db
+
+# SKAT certificates & keystores (CONFIDENTIAL — never commit)
+# VOCES3 .p12/.pfx keystores, CA bundles, and split PEM cert/key files
+certs/
+*.p12
+*.pfx
+*.keystore
+*.jks
+*.crt
+*.cer
+*.key
+*.ca-bundle
+# …but keep the guide README so developers know what to place here
+!certs/
+!certs/skat/
+!certs/skat/README.md
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+bun-debug.log*
+
+# Environment files
+.env*
+!.env.example
+
+#Ecosystem files
+ecosystem.config.js
+!ecosystem.config.example
+
+# Vercel
+.vercel
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Logs
+*.log
+logs/
+
+# Dev artifacts
+worklog.md
+agent-ctx/
+server.log
+local-*
+
+# Skills directory
+/skills/
+tool-results/
+
+# SKAT app.conf (contains certificate passphrase — CONFIDENTIAL)
+app.conf
