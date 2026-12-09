@@ -1,6 +1,6 @@
 # AlphaFlow UI Modernization Plan — living document
 
-**Version:** 1.0 · **Created:** 2026-12-09 · **Status:** PLANNING → awaiting Phase 0 kickoff
+**Version:** 1.0 · **Created:** 2026-12-09 · **Status:** ✅ COMPLETED 2026-12-09 — merged to main, tagged ui-2.0
 **Repo:** `AlphaFlow - UI (Final)` (branch `main`, commit `7eaa671 "v.1"`)
 **Companion doc:** `Implementeringsplan-Konkurrentanalyse-2026.md` (feature gaps vs. Dinero/Billy/e-conomic — this document covers **UI/UX experience only** and does not touch that plan)
 
@@ -287,7 +287,7 @@ Status legend: `—` not started · `🔧` in progress · `✅` done (with date)
 | 5.19 | Marketing pages | ✅ | ✅ | ✅ token sweep (nav/footer/cta/forms) | ✅ | ✅ | — | — | 🔧 minor polish open | — | — | — | — | — | — | — | — |
 | 6 | Motion pass | — | — | — | — | — | — | — | ✅ 2026-12-09 |
 | 7 | A11y & quality gates | — | — | — | — | — | — | ✅ lint 0 errors | ✅ 2026-12-09 |
-| 8 | Final regression & merge | — | — | — | — | — | — | ✅ 120-shot sweep + build + lint | 🔧 merge pending user go |
+| 8 | Final regression & merge | — | — | — | — | — | — | ✅ 120-shot sweep + build + lint | ✅ merged edac1b3, tagged ui-2.0 |
 
 **Project completion:** 0 / 28 rows done (0%)
 
