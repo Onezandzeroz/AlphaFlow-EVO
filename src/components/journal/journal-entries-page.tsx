@@ -1431,7 +1431,8 @@ export function JournalEntriesPage({ user }: JournalEntriesPageProps) {
                                       variant="ghost"
                                       size="sm"
                                       onClick={() => openEditDialog(entry)}
-                                      className="text-gray-400 hover:text-[#0d9488] dark:hover:text-[#2dd4bf] h-8 w-8 p-0"
+                                      aria-label={isDanish ? 'Rediger' : 'Edit'}
+                                      className="text-muted-foreground hover:text-primary h-8 w-8 p-0"
                                     >
                                       <Pencil className="h-4 w-4" />
                                     </Button>
@@ -1449,7 +1450,8 @@ export function JournalEntriesPage({ user }: JournalEntriesPageProps) {
                                       variant="ghost"
                                       size="sm"
                                       onClick={() => handlePostEntry(entry)}
-                                      className="text-gray-400 hover:text-green-600 dark:hover:text-green-400 h-8 w-8 p-0"
+                                      aria-label={isDanish ? 'Bogfør' : 'Post'}
+                                      className="text-muted-foreground hover:text-success h-8 w-8 p-0"
                                     >
                                       <CheckCircle2 className="h-4 w-4" />
                                     </Button>
@@ -1467,7 +1469,8 @@ export function JournalEntriesPage({ user }: JournalEntriesPageProps) {
                                       variant="ghost"
                                       size="sm"
                                       onClick={() => setCancelTarget(entry)}
-                                      className="text-gray-400 hover:text-red-500 h-8 w-8 p-0"
+                                      aria-label={isDanish ? 'Annuller postering' : 'Cancel Entry'}
+                                      className="text-muted-foreground hover:text-destructive h-8 w-8 p-0"
                                     >
                                       <Trash2 className="h-4 w-4" />
                                     </Button>
