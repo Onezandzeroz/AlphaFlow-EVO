@@ -374,7 +374,7 @@ export function YearEndClosingPage({ user }: { user: User }) {
           <Button
             onClick={fetchPreview}
             disabled={isLoadingPreview}
-            className="bg-[#0d9488] hover:bg-[#0f766e] text-white border border-[#0d9488] gap-2 font-medium transition-all lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm"
+            className="bg-primary hover:bg-[#0f766e] text-white border border-primary gap-2 font-medium transition-all lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm"
           >
             {isLoadingPreview ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -391,7 +391,7 @@ export function YearEndClosingPage({ user }: { user: User }) {
         <CardContent className="p-4 sm:p-6">
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
             <div className="flex items-center gap-3">
-              <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-[#0d9488] to-[#2dd4bf] flex items-center justify-center shrink-0 shadow-lg">
+              <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-primary to-primary flex items-center justify-center shrink-0 shadow-lg">
                 <CalendarDays className="h-6 w-6 text-white" />
               </div>
               <div>
@@ -434,7 +434,7 @@ export function YearEndClosingPage({ user }: { user: User }) {
                         onClick={() => setSelectedYear(y)}
                         className={
                           y === selectedYear
-                            ? 'bg-[#0d9488] hover:bg-[#0f766e] text-white min-w-[48px]'
+                            ? 'bg-primary hover:bg-[#0f766e] text-white min-w-[48px]'
                             : 'min-w-[48px] dark:text-gray-300'
                         }
                       >
@@ -590,7 +590,7 @@ export function YearEndClosingPage({ user }: { user: User }) {
             <div className="mt-4 flex justify-end">
               <Button
                 onClick={handleDownloadCSV}
-                className="gap-2 bg-[#0d9488] hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-[#0d9488]/20 transition-all"
+                className="gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-[#0d9488]/20 transition-all"
               >
                 <Download className="h-4 w-4" />
                 {isDanish ? 'Download lukkerapport (CSV)' : 'Download closing report (CSV)'}
@@ -604,11 +604,11 @@ export function YearEndClosingPage({ user }: { user: User }) {
       {preview && preview.fiscalPeriods.periods.length > 0 ? (
         <>
           {/* ──── Compliance Info Card ──── */}
-          <Card className="relative overflow-hidden border-2 border-[#0d9488]/20 dark:border-[#0d9488]/30 shadow-xl">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-[#0d9488]/10 to-transparent rounded-full blur-3xl transform translate-x-1/3 -translate-y-1/3" />
+          <Card className="relative overflow-hidden border-2 border-primary/20 dark:border-primary/30 shadow-xl">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-primary/10 to-transparent rounded-full blur-3xl transform translate-x-1/3 -translate-y-1/3" />
             <CardContent className="relative p-4 sm:p-6">
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-2xl bg-gradient-to-br from-[#0d9488] to-[#2dd4bf] flex items-center justify-center shrink-0 shadow-lg">
+                <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-2xl bg-gradient-to-br from-primary to-primary flex items-center justify-center shrink-0 shadow-lg">
                   <Shield className="h-6 w-6 sm:h-7 sm:w-7 text-white" />
                 </div>
                 <div className="flex-1 min-w-0">
@@ -755,7 +755,7 @@ export function YearEndClosingPage({ user }: { user: User }) {
                     </p>
                   </div>
                   <div className="h-9 w-9 sm:h-12 sm:w-12 rounded-full stat-icon-primary flex items-center justify-center">
-                    <ClipboardCheck className="h-4 w-4 sm:h-6 sm:w-6 text-[#0d9488] dark:text-[#2dd4bf]" />
+                    <ClipboardCheck className="h-4 w-4 sm:h-6 sm:w-6 text-primary dark:text-primary" />
                   </div>
                 </div>
                 <div className="mt-1.5 sm:mt-3 flex items-center text-xs sm:text-sm text-gray-500 dark:text-gray-400">
@@ -804,7 +804,7 @@ export function YearEndClosingPage({ user }: { user: User }) {
                   {!result && preview.isReadyToClose && (
                     <Button
                       onClick={() => setShowExecuteDialog(true)}
-                      className="w-full gap-2 bg-[#0d9488] hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-[#0d9488]/20 transition-all"
+                      className="w-full gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-[#0d9488]/20 transition-all"
                     >
                       <Lock className="h-4 w-4" />
                       {isDanish ? 'Udfør årsafslutning' : 'Execute closing'}
@@ -831,7 +831,7 @@ export function YearEndClosingPage({ user }: { user: User }) {
                   {!result && preview.isReadyToClose && (
                     <Button
                       onClick={() => setShowExecuteDialog(true)}
-                      className="gap-2 bg-[#0d9488] hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-[#0d9488]/20 transition-all"
+                      className="gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-[#0d9488]/20 transition-all"
                     >
                       <Lock className="h-4 w-4" />
                       {isDanish ? 'Udfør årsafslutning' : 'Execute closing'}
@@ -870,13 +870,13 @@ export function YearEndClosingPage({ user }: { user: User }) {
                               : isClosed
                                 ? 'border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-white/5'
                                 : isCurrentMonth
-                                  ? 'border-[#0d9488]/40 dark:border-[#0d9488]/50 bg-[#0d9488]/5 dark:bg-[#0d9488]/10 shadow-md shadow-[#0d9488]/10'
+                                  ? 'border-primary/40 dark:border-primary/50 bg-primary/5 dark:bg-primary/10 shadow-md shadow-[#0d9488]/10'
                                   : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-white/[0.02] hover:border-gray-300 dark:hover:border-white/15'
                           }`}
                         >
                           {isCurrentMonth && !isClosed && (
                             <div className="absolute -top-2 left-1/2 -translate-x-1/2">
-                              <Badge className="bg-[#0d9488] text-white text-[10px] px-2 py-0 shadow-md">
+                              <Badge className="bg-primary text-white text-[10px] px-2 py-0 shadow-md">
                                 {isDanish ? 'Nuværende' : 'Current'}
                               </Badge>
                             </div>
@@ -885,7 +885,7 @@ export function YearEndClosingPage({ user }: { user: User }) {
                             isMissing
                               ? 'text-gray-400 dark:text-gray-600'
                               : isCurrentMonth
-                                ? 'text-[#0d9488] dark:text-[#2dd4bf]'
+                                ? 'text-primary dark:text-primary'
                                 : 'text-gray-900 dark:text-white'
                           }`}>
                             {monthNames[month - 1]}
@@ -1046,9 +1046,9 @@ export function YearEndClosingPage({ user }: { user: User }) {
                           </TableRow>
 
                           {/* Net result row */}
-                          <TableRow className="bg-[#e6f7f3] dark:bg-[#0d9488]/10 hover:bg-[#e6f7f3] dark:hover:bg-[#0d9488]/10 font-bold border-t-2 border-gray-300 dark:border-white/20">
+                          <TableRow className="bg-[#e6f7f3] dark:bg-primary/10 hover:bg-[#e6f7f3] dark:hover:bg-primary/10 font-bold border-t-2 border-gray-300 dark:border-white/20">
                             <TableCell colSpan={3} className="text-gray-900 dark:text-white text-sm sm:text-base">
-                              <span className="flex items-center gap-2 text-[#0d9488] dark:text-[#2dd4bf]">
+                              <span className="flex items-center gap-2 text-primary dark:text-primary">
                                 <span className="w-2 h-2 rounded-full bg-current" />
                                 {isDanish ? 'Årets resultat (konto 3300)' : 'Net Result (account 3300)'}
                               </span>
@@ -1125,7 +1125,7 @@ export function YearEndClosingPage({ user }: { user: User }) {
                               return (
                                 <TableRow
                                   key={`${line.accountId}-${idx}`}
-                                  className={isResultAccount ? 'bg-[#e6f7f3] dark:bg-[#0d9488]/10 hover:bg-[#e6f7f3] dark:hover:bg-[#0d9488]/10 font-semibold' : ''}
+                                  className={isResultAccount ? 'bg-[#e6f7f3] dark:bg-primary/10 hover:bg-[#e6f7f3] dark:hover:bg-primary/10 font-semibold' : ''}
                                 >
                                   <TableCell className="font-mono text-sm text-gray-700 dark:text-gray-300">
                                     {line.accountNumber}
@@ -1133,7 +1133,7 @@ export function YearEndClosingPage({ user }: { user: User }) {
                                   <TableCell className="text-sm text-gray-700 dark:text-gray-300">
                                     {line.accountName}
                                     {isResultAccount && (
-                                      <Badge className="ml-2 bg-[#0d9488]/10 text-[#0d9488] dark:bg-[#0d9488]/20 dark:text-[#2dd4bf] border-[#0d9488]/20 text-[10px]">
+                                      <Badge className="ml-2 bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary border-primary/20 text-[10px]">
                                         3300
                                       </Badge>
                                     )}
@@ -1144,7 +1144,7 @@ export function YearEndClosingPage({ user }: { user: User }) {
                                         ? 'bg-green-500/10 text-green-600 dark:bg-green-500/20 dark:text-green-400 border-green-500/20'
                                         : line.accountType === 'EXPENSE'
                                           ? 'bg-red-500/10 text-red-600 dark:bg-red-500/20 dark:text-red-400 border-red-500/20'
-                                          : 'bg-[#0d9488]/10 text-[#0d9488] dark:bg-[#0d9488]/20 dark:text-[#2dd4bf] border-[#0d9488]/20'
+                                          : 'bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary border-primary/20'
                                     }`}>
                                       {line.accountType === 'REVENUE'
                                         ? (isDanish ? 'Indtægt' : 'Rev.')
@@ -1155,7 +1155,7 @@ export function YearEndClosingPage({ user }: { user: User }) {
                                   </TableCell>
                                   <TableCell className="text-right font-mono text-sm">
                                     {line.debit > 0 ? (
-                                      <span className={isResultAccount ? 'text-[#0d9488] dark:text-[#2dd4bf]' : 'text-green-600 dark:text-green-400'}>
+                                      <span className={isResultAccount ? 'text-primary dark:text-primary' : 'text-green-600 dark:text-green-400'}>
                                         {tc(line.debit)}
                                       </span>
                                     ) : (
@@ -1164,7 +1164,7 @@ export function YearEndClosingPage({ user }: { user: User }) {
                                   </TableCell>
                                   <TableCell className="text-right font-mono text-sm">
                                     {line.credit > 0 ? (
-                                      <span className={isResultAccount ? 'text-[#0d9488] dark:text-[#2dd4bf]' : 'text-red-600 dark:text-red-400'}>
+                                      <span className={isResultAccount ? 'text-primary dark:text-primary' : 'text-red-600 dark:text-red-400'}>
                                         {tc(line.credit)}
                                       </span>
                                     ) : (
@@ -1192,7 +1192,7 @@ export function YearEndClosingPage({ user }: { user: User }) {
 
                       {/* Closing explanation */}
                       <div className="mt-4 flex items-start gap-2 text-xs text-gray-500 dark:text-gray-400 info-box-primary rounded-lg p-3">
-                        <Info className="h-4 w-4 shrink-0 mt-0.5 text-[#0d9488] dark:text-[#2dd4bf]" />
+                        <Info className="h-4 w-4 shrink-0 mt-0.5 text-primary dark:text-primary" />
                         <div className="space-y-1">
                           <p>
                             {isDanish
@@ -1231,7 +1231,7 @@ export function YearEndClosingPage({ user }: { user: User }) {
                     <Button
                       onClick={() => setShowExecuteDialog(true)}
                       disabled={!preview.isReadyToClose}
-                      className="gap-2 bg-[#0d9488] hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-[#0d9488]/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
+                      className="gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-[#0d9488]/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
                     >
                       <Lock className="h-4 w-4" />
                       {isDanish ? 'Udfør årsafslutning' : 'Execute year-end closing'}
@@ -1244,11 +1244,11 @@ export function YearEndClosingPage({ user }: { user: User }) {
         </>
       ) : (
         !isLoadingPreview && !error && !result && preview && preview.fiscalPeriods.periods.length === 0 && (
-          <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5">
+          <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
             <CardContent className="py-16 text-center">
               <div className="empty-state-container inline-flex flex-col items-center">
                 <div className="empty-state-illustration inline-flex items-center justify-center h-20 w-20 rounded-2xl mb-4">
-                  <CalendarDays className="h-10 w-10 text-[#0d9488] dark:text-[#2dd4bf]" />
+                  <CalendarDays className="h-10 w-10 text-primary dark:text-primary" />
                 </div>
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
                   {isDanish ? 'Ingen finansielle perioder oprettet endnu' : 'No fiscal periods created yet'}
