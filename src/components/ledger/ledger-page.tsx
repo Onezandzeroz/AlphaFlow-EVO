@@ -75,7 +75,7 @@ function getAccountTypeBadgeClass(type: string): string {
     case 'LIABILITY':
       return 'bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400 border-amber-500/20';
     case 'EQUITY':
-      return 'bg-[#0d9488]/10 text-[#0d9488] dark:bg-[#0d9488]/20 dark:text-[#2dd4bf] border-[#0d9488]/20';
+      return 'bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary border-primary/20';
     case 'REVENUE':
       return 'bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 border-emerald-500/20';
     case 'EXPENSE':
@@ -92,7 +92,7 @@ function getAccountTypeHeaderBg(type: string): string {
     case 'LIABILITY':
       return 'bg-amber-50 dark:bg-amber-500/10';
     case 'EQUITY':
-      return 'bg-[#e6f7f3] dark:bg-[#0d9488]/10';
+      return 'bg-[#e6f7f3] dark:bg-primary/10';
     case 'REVENUE':
       return 'bg-emerald-50 dark:bg-emerald-500/10';
     case 'EXPENSE':
@@ -109,7 +109,7 @@ function getAccountTypeIconColor(type: string): string {
     case 'LIABILITY':
       return 'text-amber-600 dark:text-amber-400';
     case 'EQUITY':
-      return 'text-[#0d9488] dark:text-[#2dd4bf]';
+      return 'text-primary dark:text-primary';
     case 'REVENUE':
       return 'text-emerald-600 dark:text-emerald-400';
     case 'EXPENSE':
@@ -340,7 +340,7 @@ export function LedgerPage({ user }: LedgerPageProps) {
           ? 'Råbalance (trial balance) for finansielle poster'
           : 'Trial balance for financial entries'}
         action={
-          <Button onClick={handleExportCSV} className="bg-[#0d9488] hover:bg-[#0f766e] text-white border border-[#0d9488] gap-2 font-medium transition-all lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm">
+          <Button onClick={handleExportCSV} className="bg-primary hover:bg-[#0f766e] text-white border border-primary gap-2 font-medium transition-all lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm">
             <Download className="h-4 w-4" />
             {language === 'da' ? 'Eksporter CSV' : 'Export CSV'}
           </Button>
@@ -380,7 +380,7 @@ export function LedgerPage({ user }: LedgerPageProps) {
               <div className="col-span-2 sm:col-span-1">
                 <Button
                   onClick={fetchLedger}
-                  className="w-full gap-2 bg-[#0d9488] hover:bg-[#0f766e] text-white font-medium"
+                  className="w-full gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium"
                 >
                   {isLoading ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -412,7 +412,7 @@ export function LedgerPage({ user }: LedgerPageProps) {
                   </p>
                 </div>
                 <div className="h-9 w-9 sm:h-12 sm:w-12 rounded-full stat-icon-primary flex items-center justify-center">
-                  <TrendingUp className="h-4 w-4 sm:h-6 sm:w-6 text-[#0d9488] dark:text-[#2dd4bf]" />
+                  <TrendingUp className="h-4 w-4 sm:h-6 sm:w-6 text-primary dark:text-primary" />
                 </div>
               </div>
               <div className="mt-1.5 sm:mt-3 flex items-center text-xs sm:text-sm text-gray-500 dark:text-gray-400">
@@ -568,7 +568,7 @@ export function LedgerPage({ user }: LedgerPageProps) {
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
               <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                <BookOpen className="h-5 w-5 text-[#0d9488]" />
+                <BookOpen className="h-5 w-5 text-primary" />
                 {language === 'da' ? 'Råbalance' : 'Trial Balance'}
                 <Badge variant="outline" className="text-xs font-normal">
                   {data.accounts.filter((a) => a.debitTotal > 0 || a.creditTotal > 0).length}{' '}
@@ -727,7 +727,7 @@ export function LedgerPage({ user }: LedgerPageProps) {
       <Card className="info-box-primary">
         <CardContent className="p-4">
           <div className="flex items-start gap-3">
-            <Info className="h-5 w-5 shrink-0 mt-0.5 text-[#0d9488] dark:text-[#2dd4bf]" />
+            <Info className="h-5 w-5 shrink-0 mt-0.5 text-primary dark:text-primary" />
             <div className="text-sm text-gray-700 dark:text-gray-300 space-y-1">
               <p>
                 {language === 'da'
