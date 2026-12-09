@@ -110,3 +110,10 @@ tool-results/
 
 # SKAT app.conf (contains certificate passphrase — CONFIDENTIAL)
 app.conf
+
+# UI baseline screenshots — local only, regenerate via scripts/ui-capture.mjs (~140MB)
+docs/ui-baseline/
+
+# Duplicate skill installs for other agents (skills CLI writes all three; we keep .zcode/)
+.claude/
+.agents/

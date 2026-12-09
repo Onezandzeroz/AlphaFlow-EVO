@@ -260,8 +260,8 @@ Status legend: `—` not started · `🔧` in progress · `✅` done (with date)
 
 | # | Screen / area | Baseline | Tokens applied | Redesign | Dark | Mobile | Smoke test | Audit | Done |
 |---|---|---|---|---|---|---|---|---|---|
-| 0 | Phase 0 safety net | — | — | — | — | — | — | — | — |
-| 1 | Tokens & CSS surgery | — | — | — | — | — | — | — | — |
+| 0 | Phase 0 safety net | 🔧 screenshots capturing | — | — | — | — | ✅ checklist written | — | — |
+| 1 | Tokens & CSS surgery | — | 🔧 DESIGN-SYSTEM.md drafted | — | — | — | — | — | — |
 | 2 | Component layer + ui-lab | — | — | — | — | — | — | — | — |
 | 3 | Charts (6 areas) | — | — | — | — | — | — | — | — |
 | 4 | Shell & navigation | — | — | — | — | — | — | — | — |
@@ -297,6 +297,7 @@ Status legend: `—` not started · `🔧` in progress · `✅` done (with date)
 | Date | Phase / screen | What was done | Commits | Notes |
 |---|---|---|---|---|
 | 2026-12-09 | Planning | Audit completed (stack, screens, CSS); tooling researched; this document created | — | Plan v1.0 |
+| 2026-12-09 | Phase 0 | Tag `ui-baseline` + branch `ui-modernization`; 8 skills installed to `.zcode/skills/`; local Postgres 16 + pgvector via Docker (`alphaflow-postgres`, fallback creds); schema pushed; dev server runs on **Turbopack** (webpack dev breaks `archiver` externals in instrumentation); demo company seeded; `scripts/ui-capture.mjs` (Playwright over CDP, **run with node not bun**); baseline capture started; `docs/ui-smoke-checklist.md` written; `docs/DESIGN-SYSTEM.md` drafted (Phase 1 pre-work) | pending | Env facts: Chrome headless via `--remote-debugging-port=9222`, connectOverCDP |
 
 ---
 
