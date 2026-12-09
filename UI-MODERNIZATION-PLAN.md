@@ -264,8 +264,7 @@ Status legend: `—` not started · `🔧` in progress · `✅` done (with date)
 | 0 | Phase 0 safety net | ✅ 120 shots | — | — | — | — | ✅ checklist written | — | ✅ 2026-12-09 |
 | 1 | Tokens & CSS surgery | ✅ | ✅ split + tokens (3f77cec, ea6aab9) | — (zero-change verified) | ✅ | ✅ | ✅ pixel-diff | — | ✅ 2026-12-09 |
 | 2 | Component layer + ui-lab | — | ✅ 7 components | ✅ PageHeader (7a6767e) + StatsCard (12eee4e) | ✅ | ✅ | ✅ 120-shot sweep PASS | ✅ Vercel audit PASS | ✅ 2026-12-09 (34eb263) |
-| 3 | Charts (6 areas) | — | — | 🔧 ramp swap next | — | — | — | — | — |
-| 3 | Charts (6 areas) | — | — | — | — | — | — | — | — |
+| 3 | Charts (6 areas) | — | ✅ ramp live | ✅ wiring (9cb9bec, 589e0f3) + tooltips (00a603e) | ✅ | ✅ | ✅ captures | — | ✅ 2026-12-09 |
 | 4 | Shell & navigation | — | — | — | — | — | — | — | — |
 | 5.1 | Dashboard | — | — | — | — | — | — | — | — |
 | 5.2 | Invoices + E-faktura | — | — | — | — | — | — | — | — |
@@ -304,7 +303,9 @@ Status legend: `—` not started · `🔧` in progress · `✅` done (with date)
 | 2026-12-09 | Phase 1d/e | DS 2.0 tokens added (success/warning/info, surface-raised/sunken, `.amount`/`.code`, reduced-motion guard); chart ramp swap deferred to Phase 3 for attributable diffs | ea6aab9 | Zero-regression verified |
 | 2026-12-09 | Phase 2a | PageHeader restyled: gradient banner → quiet ledger header, same API, 25 views updated in one commit; Hermes owl padding preserved | 7a6767e | **Capture bug fixed:** Chromium 159 fullPage screenshots render squeezed layouts w/ blank charts while DOM is correct — ui-capture now uses tall-viewport screenshots; settle() reload-warmup for Turbopack recompiles; ui-diff crops to common height |
 | 2026-12-09 | Phase 2b–e | Full 120-shot sweep verified (header-shift deltas only; contacts 0.38%); StatsCard refined (tokens, sentence case, reduced-motion counter, no hover-lift); `/ui-lab` gallery (dev-only, rewrite-excluded) captured light+dark; Vercel audit of shared components PASS. Carry-forwards: viewport maximumScale=1 (P7), untranslated "2 minutes ago" + 16px mobile overflow (5.15), journal 54k-px mobile page needs virtualization (5.8) | 12eee4e, 34eb263 | Sweep finding: journal/exports/statuses all render correctly |
-| 2026-12-09 | Phase 3a | Chart ramp swapped to colorblind-safe order in both themes. NOTE: inert until chart files reference `var(--chart-N)` — series hexes are hardcoded (~300 refs across 6 chart files); per-chart wiring = Phase 3b with the verification loop | (next commit) | Survey: 157× #0d9488, 87× #2dd4bf + old ramp hexes |
+| 2026-12-09 | Phase 3a | Chart ramp swapped to colorblind-safe order in both themes. NOTE: inert until chart files reference `var(--chart-N)` — series hexes are hardcoded (~300 refs across 6 chart files); per-chart wiring = Phase 3b with the verification loop | 6d8f14e | Survey: 157× #0d9488, 87× #2dd4bf + old ramp hexes |
+| 2026-12-09 | Phase 3b | All chart series wired to `var(--chart-N)`: dashboard (VAT donuts theme-aware for the first time; input donut offset by 2 ramp slots), budget (chart-4 vs chart-1), forecast (1/2), waterfall (positive chart-1, negative destructive), vat-report + expense-analysis arrays. Modulo-safety fix for shortened arrays | 9cb9bec, 589e0f3 | Verified: captures dashboard/budget/reports light+dark |
+| 2026-12-09 | Phase 3c | Shared theme-aware chart tooltip (chart-tooltip.ts, popover tokens); dashboard + vat-report adopt it; budget already used the target pattern. Custom tooltips (waterfall/expense) adopt during screen passes | 00a603e | Phase 3 complete |
 
 ---
 
