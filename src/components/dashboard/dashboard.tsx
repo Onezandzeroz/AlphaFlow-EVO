@@ -1695,9 +1695,9 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
           {/* ─── KPI Revenue (Omsætning) ─────────────────────────── */}
           {isWidgetVisible('kpi-revenue') && (
           <div data-widget-id="kpi-revenue">
-              <Card className="stat-card card-hover-lift overflow-hidden">
+              <Card className="stat-card overflow-hidden">
                 {/* Header with total */}
-                <div className="bg-gradient-to-r from-green-500/8 to-transparent dark:from-green-500/15 px-4 sm:px-5 pt-4 pb-3">
+                <div className="border-b border-border px-4 sm:px-5 pt-4 pb-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <div className="h-8 w-8 rounded-lg bg-green-500/10 flex items-center justify-center">
@@ -1753,7 +1753,7 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
           {/* ─── KPI Operating Result (Driftsresultat) ──────────────── */}
           {isWidgetVisible('kpi-operating-result') && (
           <div data-widget-id="kpi-operating-result">
-              <Card className="stat-card card-hover-lift overflow-hidden">
+              <Card className="stat-card overflow-hidden">
                 {/* Header with total */}
                 <div className={`bg-gradient-to-r ${incomeStatement && incomeStatement.operatingResult >= 0 ? 'from-[#0d9488]/8 to-transparent dark:from-[#0d9488]/15' : 'from-red-500/8 to-transparent dark:from-red-500/15'} px-4 sm:px-5 pt-4 pb-3`}>
                   <div className="flex items-center justify-between">
@@ -1809,7 +1809,7 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
           {/* ─── P&L Summary ──────────────────────────────────── */}
           {isWidgetVisible('pnl-result') && incomeStatement && (
           <div data-widget-id="pnl-result">
-              <Card className="stat-card card-hover-lift overflow-hidden flex flex-col">
+              <Card className="stat-card overflow-hidden flex flex-col">
                 {/* Header with total */}
                 <div className={`bg-gradient-to-r ${incomeStatement.netResult >= 0 ? 'from-green-500/8 to-transparent dark:from-green-500/15' : 'from-red-500/8 to-transparent dark:from-red-500/15'} px-4 sm:px-5 pt-4 pb-3`}>
                   <div className="flex items-center justify-between">
@@ -1915,9 +1915,9 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
           {/* ─── Cash Position ────────────────────────────────── */}
           {isWidgetVisible('cash-position') && balanceSheet && (
           <div data-widget-id="cash-position">
-              <Card className="stat-card card-hover-lift overflow-hidden">
+              <Card className="stat-card overflow-hidden">
                 {/* Header with total */}
-                <div className="bg-gradient-to-r from-[#0d9488]/8 to-transparent dark:from-[#0d9488]/15 px-4 sm:px-5 pt-4 pb-3">
+                <div className="border-b border-border px-4 sm:px-5 pt-4 pb-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <div className="h-8 w-8 rounded-lg bg-[#0d9488]/10 flex items-center justify-center">
@@ -2365,14 +2365,13 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
                       onClick={() => {
                         onNavigate?.(action.key);
                       }}
-                      className={`relative flex items-center gap-3 p-4 sm:p-5 min-h-[80px] rounded-2xl sm:rounded-xl
-                        bg-gradient-to-br ${action.bgColor}
-                        border border-gray-200/60 dark:border-gray-700/40
-                        backdrop-blur-sm
-                        transition-all duration-300 ease-out
-                        hover:shadow-lg hover:-translate-y-0.5 hover:scale-[1.02]
+                      className={`relative flex items-center gap-3 p-4 sm:p-5 min-h-[80px] rounded-xl
+                        ${action.bgColor}
+                        border border-border
+                        transition-all duration-200 ease-out
+                        hover:border-primary/60 hover:shadow-sm
                         group cursor-pointer
-                        ${action.hoverGradient}
+                        touch-feedback
                       `}
                     >
                       <div className={`h-10 w-10 rounded-xl ${action.iconBgColor} flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-white/20 dark:group-hover:bg-white/10`}
@@ -2400,9 +2399,9 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
           {/* ─── SAF-T Export Widget ────────────────────────────── */}
           {isWidgetVisible('saft-export') && (
           <div data-widget-id="saft-export">
-          <Card className="stat-card card-hover-lift overflow-hidden cursor-pointer hover:shadow-lg transition-all" onClick={() => onNavigate?.('exports')}>
+          <Card className="stat-card overflow-hidden cursor-pointer hover:shadow-lg transition-all" onClick={() => onNavigate?.('exports')}>
             {/* Header */}
-            <div className="bg-gradient-to-r from-[#0d9488]/8 to-transparent dark:from-[#0d9488]/15 px-4 sm:px-5 pt-4 pb-3">
+            <div className="border-b border-border px-4 sm:px-5 pt-4 pb-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <div className="h-8 w-8 rounded-lg bg-[#0d9488]/10 flex items-center justify-center">
@@ -2445,9 +2444,9 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
           {/* ─── Invoice Overview Widget ────────────────────────── */}
           {isWidgetVisible('invoice-overview') && (invoices.length > 0 || receivedInvoices.length > 0) && (
           <div data-widget-id="invoice-overview">
-            <Card className="stat-card card-hover-lift overflow-hidden flex flex-col">
+            <Card className="stat-card overflow-hidden flex flex-col">
               {/* Header */}
-              <div className="bg-gradient-to-r from-[#0d9488]/8 to-transparent dark:from-[#0d9488]/15 px-4 sm:px-5 pt-4 pb-3">
+              <div className="border-b border-border px-4 sm:px-5 pt-4 pb-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <div className="h-8 w-8 rounded-lg bg-[#0d9488]/10 flex items-center justify-center">
@@ -2587,9 +2586,9 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
           {/* ─── VAT Output Card ────────────────────────────────── */}
           {isWidgetVisible('vat-output') && (
           <div data-widget-id="vat-output">
-              <Card className="stat-card card-hover-lift overflow-hidden">
+              <Card className="stat-card overflow-hidden">
                 {/* Header with total */}
-                <div className="bg-gradient-to-r from-green-500/8 to-transparent dark:from-green-500/15 px-4 sm:px-5 pt-4 pb-3">
+                <div className="border-b border-border px-4 sm:px-5 pt-4 pb-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <div className="h-8 w-8 rounded-lg bg-green-500/10 flex items-center justify-center">
@@ -2679,7 +2678,7 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
           {/* ─── VAT Input Card ─────────────────────────────────── */}
           {isWidgetVisible('vat-input') && (
           <div data-widget-id="vat-input">
-              <Card className="stat-card card-hover-lift overflow-hidden">
+              <Card className="stat-card overflow-hidden">
                 {/* Header with total — gylden orange tema for Indgående moms */}
                 <div className="bg-gradient-to-r from-amber-500/8 to-transparent dark:from-amber-500/15 px-4 sm:px-5 pt-4 pb-3">
                   <div className="flex items-center justify-between">
@@ -3237,9 +3236,9 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
           {/* ─── Account Balance Overview ───────────────────────── */}
           {isWidgetVisible('active-accounts') && topAccounts.length > 0 && (
           <div data-widget-id="active-accounts">
-            <Card className="stat-card card-hover-lift overflow-hidden">
+            <Card className="stat-card overflow-hidden">
               {/* Header */}
-              <div className="bg-gradient-to-r from-[#0d9488]/8 to-transparent dark:from-[#0d9488]/15 px-4 sm:px-5 pt-4 pb-3">
+              <div className="border-b border-border px-4 sm:px-5 pt-4 pb-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <div className="h-8 w-8 rounded-lg bg-[#0d9488]/10 flex items-center justify-center">
