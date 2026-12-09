@@ -342,7 +342,7 @@ export function CashFlowPage({ user }: CashFlowPageProps) {
       />
 
       {/* Date Range Picker */}
-      <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5">
+      <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
         <CardContent className="p-4">
           <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-end">
             <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -400,7 +400,7 @@ export function CashFlowPage({ user }: CashFlowPageProps) {
         <div className="space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {Array.from({ length: 4 }).map((_, i) => (
-              <Card key={i} className="stat-card card-hover-lift">
+              <Card key={i} className="stat-card">
                 <CardContent className="p-3 sm:p-6 space-y-3">
                   <Skeleton className="h-9 w-9 rounded-full" />
                   <Skeleton className="h-4 w-24" />
@@ -409,7 +409,7 @@ export function CashFlowPage({ user }: CashFlowPageProps) {
               </Card>
             ))}
           </div>
-          <Card className="stat-card card-hover-lift">
+          <Card className="stat-card">
             <CardContent className="p-4 sm:p-6 space-y-4">
               {Array.from({ length: 12 }).map((_, i) => (
                 <Skeleton key={i} className="h-10 w-full" />
@@ -433,7 +433,7 @@ export function CashFlowPage({ user }: CashFlowPageProps) {
 
       {/* Empty State */}
       {!report && !isLoading && !error && hasFetched && (
-        <Card className="stat-card card-hover-lift">
+        <Card className="stat-card">
           <CardContent className="p-5 sm:p-8 flex flex-col items-center justify-center text-center">
             <ArrowLeftRight className="h-12 w-12 text-gray-400 dark:text-gray-600 mb-4" />
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">
@@ -450,7 +450,7 @@ export function CashFlowPage({ user }: CashFlowPageProps) {
 
       {/* Initial State (no fetch yet) */}
       {!report && !isLoading && !error && !hasFetched && (
-        <Card className="stat-card card-hover-lift">
+        <Card className="stat-card">
           <CardContent className="p-5 sm:p-8 flex flex-col items-center justify-center text-center">
             <ArrowLeftRight className="h-12 w-12 text-gray-400 dark:text-gray-600 mb-4" />
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">
@@ -471,7 +471,7 @@ export function CashFlowPage({ user }: CashFlowPageProps) {
           {/* Summary Stat Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {/* Cash from Operations */}
-            <Card className="stat-card card-hover-lift">
+            <Card className="stat-card">
               <CardContent className="p-3 sm:p-6">
                 <div className="flex items-center justify-between mb-2 sm:mb-4">
                   <div className="h-9 w-9 sm:h-12 sm:w-12 rounded-full stat-icon-green flex items-center justify-center">
@@ -499,11 +499,11 @@ export function CashFlowPage({ user }: CashFlowPageProps) {
             </Card>
 
             {/* Cash from Investing */}
-            <Card className="stat-card card-hover-lift">
+            <Card className="stat-card">
               <CardContent className="p-3 sm:p-6">
                 <div className="flex items-center justify-between mb-2 sm:mb-4">
                   <div className="h-9 w-9 sm:h-12 sm:w-12 rounded-full stat-icon-purple flex items-center justify-center">
-                    <Building2 className="h-4 w-4 sm:h-6 sm:w-6 text-[#0d9488] dark:text-[#2dd4bf]" />
+                    <Building2 className="h-4 w-4 sm:h-6 sm:w-6 text-primary dark:text-primary" />
                   </div>
                   {report.investing.cashFromInvesting >= 0 ? (
                     <Badge className="badge-green text-[10px] sm:text-xs">+</Badge>
@@ -521,7 +521,7 @@ export function CashFlowPage({ user }: CashFlowPageProps) {
             </Card>
 
             {/* Cash from Financing */}
-            <Card className="stat-card card-hover-lift">
+            <Card className="stat-card">
               <CardContent className="p-3 sm:p-6">
                 <div className="flex items-center justify-between mb-2 sm:mb-4">
                   <div className="h-9 w-9 sm:h-12 sm:w-12 rounded-full stat-icon-amber flex items-center justify-center">
@@ -543,11 +543,11 @@ export function CashFlowPage({ user }: CashFlowPageProps) {
             </Card>
 
             {/* Net Change in Cash */}
-            <Card className="stat-card card-hover-lift ring-2 ring-amber-400/30 dark:ring-amber-500/20">
+            <Card className="stat-card ring-2 ring-amber-400/30 dark:ring-amber-500/20">
               <CardContent className="p-3 sm:p-6">
                 <div className="flex items-center justify-between mb-2 sm:mb-4">
                   <div className="h-9 w-9 sm:h-12 sm:w-12 rounded-full stat-icon-primary flex items-center justify-center">
-                    <PiggyBank className="h-4 w-4 sm:h-6 sm:w-6 text-[#0d9488] dark:text-[#2dd4bf]" />
+                    <PiggyBank className="h-4 w-4 sm:h-6 sm:w-6 text-primary dark:text-primary" />
                   </div>
                   {report.netChangeInCash >= 0 ? (
                     <Badge className="badge-green text-[10px] sm:text-xs">
@@ -572,7 +572,7 @@ export function CashFlowPage({ user }: CashFlowPageProps) {
           </div>
 
           {/* Main Cash Flow Table */}
-          <Card className="stat-card card-hover-lift bg-mesh">
+          <Card className="stat-card bg-mesh">
             <CardHeader className="pb-2">
               <div className="flex items-center justify-between">
                 <CardTitle className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
@@ -695,11 +695,11 @@ export function CashFlowPage({ user }: CashFlowPageProps) {
                     </TableRow>
 
                     {/* ─── INVESTING ACTIVITIES ─── */}
-                    <TableRow className="bg-[#e6f7f3]/50 dark:bg-[#302b26] border-b border-[#e2d8d0] dark:border-[#2dd4bf]/30">
+                    <TableRow className="bg-[#e6f7f3]/50 dark:bg-[#302b26] border-b border-[#e2d8d0] dark:border-primary/30">
                       <TableCell colSpan={3} className="py-2.5 px-4">
                         <div className="flex items-center gap-2">
-                          <div className="w-1 h-5 rounded-full bg-[#0d9488] dark:bg-[#2dd4bf]" />
-                          <span className="font-semibold text-[#0d9488] dark:text-[#2dd4bf] text-sm">
+                          <div className="w-1 h-5 rounded-full bg-primary dark:bg-primary" />
+                          <span className="font-semibold text-primary dark:text-primary text-sm">
                             {isDanish ? 'Investeringsaktiviteter' : 'Investing Activities'}
                           </span>
                         </div>
@@ -717,9 +717,9 @@ export function CashFlowPage({ user }: CashFlowPageProps) {
                     </TableRow>
 
                     {/* Investing Total */}
-                    <TableRow className="bg-[#e6f7f3]/80 dark:bg-[#302b26] border-b-2 border-[#d8cfc5] dark:border-[#2dd4bf]/40">
+                    <TableRow className="bg-[#e6f7f3]/80 dark:bg-[#302b26] border-b-2 border-[#d8cfc5] dark:border-primary/40">
                       <TableCell className="py-2.5 px-4" />
-                      <TableCell className="py-2.5 px-4 font-bold text-[#0d9488] dark:text-[#2dd4bf]">
+                      <TableCell className="py-2.5 px-4 font-bold text-primary dark:text-primary">
                         {isDanish ? 'Total investeringsaktiviteter' : 'Cash from Investing'}
                       </TableCell>
                       <TableCell className={`py-2.5 px-4 text-right font-bold ${valueColor(report.investing.cashFromInvesting)}`}>

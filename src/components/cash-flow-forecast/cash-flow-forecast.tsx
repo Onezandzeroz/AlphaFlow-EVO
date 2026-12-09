@@ -112,7 +112,7 @@ export function CashFlowForecast({ dateRange: _dateRange }: CashFlowForecastProp
       <Card className="stat-card">
         <CardContent className="p-4 sm:p-5">
           <div className="flex items-center justify-center py-8">
-            <Loader2 className="h-6 w-6 animate-spin text-[#0d9488]" />
+            <Loader2 className="h-6 w-6 animate-spin text-primary" />
           </div>
         </CardContent>
       </Card>
@@ -172,13 +172,13 @@ export function CashFlowForecast({ dateRange: _dateRange }: CashFlowForecastProp
     <Card className="stat-card overflow-hidden">
       <div className="flex items-center justify-between px-4 sm:px-5 pt-4 pb-3">
         <div className="flex items-center gap-2.5">
-          <div className="h-8 w-8 rounded-lg bg-[#0d9488]/10 dark:bg-[#2dd4bf]/15 flex items-center justify-center">
-            <BarChart3 className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+          <div className="h-8 w-8 rounded-lg bg-primary/10 dark:bg-primary/15 flex items-center justify-center">
+            <BarChart3 className="h-4 w-4 text-primary dark:text-primary" />
           </div>
           <div>
             <h3 className="text-sm font-semibold text-gray-900 dark:text-white flex items-center gap-1.5">
               {language === 'da' ? 'Likviditetsprognose' : 'Cash Flow Forecast'}
-              <Sparkles className="h-3 w-3 text-[#0d9488] dark:text-[#2dd4bf]" />
+              <Sparkles className="h-3 w-3 text-primary dark:text-primary" />
             </h3>
             <p className="text-[10px] text-gray-400 dark:text-gray-500">
               {language === 'da' ? 'Projektion baseret på historik' : 'Projection based on historical patterns'}
@@ -211,10 +211,10 @@ export function CashFlowForecast({ dateRange: _dateRange }: CashFlowForecastProp
 
         {/* Projected Summary Cards */}
         <div className="grid grid-cols-3 gap-3 mb-4">
-          <div className="p-2.5 rounded-lg bg-[#0d9488]/5 dark:bg-[#2dd4bf]/10">
+          <div className="p-2.5 rounded-lg bg-primary/5 dark:bg-primary/10">
             <div className="flex items-center gap-1 mb-1">
-              <ArrowUpRight className="h-3 w-3 text-[#0d9488] dark:text-[#2dd4bf]" />
-              <span className="text-[10px] uppercase tracking-wider font-medium text-[#0d9488] dark:text-[#2dd4bf]">
+              <ArrowUpRight className="h-3 w-3 text-primary dark:text-primary" />
+              <span className="text-[10px] uppercase tracking-wider font-medium text-primary dark:text-primary">
                 {language === 'da' ? 'Proj. indtægt' : 'Proj. Revenue'}
               </span>
             </div>
@@ -237,17 +237,17 @@ export function CashFlowForecast({ dateRange: _dateRange }: CashFlowForecastProp
 
           <div className={`p-2.5 rounded-lg ${
             projected.net >= 0
-              ? 'bg-[#0d9488]/5 dark:bg-[#2dd4bf]/10'
+              ? 'bg-primary/5 dark:bg-primary/10'
               : 'bg-red-50 dark:bg-red-900/20'
           }`}>
             <div className="flex items-center gap-1 mb-1">
               {projected.net >= 0
-                ? <TrendingUp className="h-3 w-3 text-[#0d9488] dark:text-[#2dd4bf]" />
+                ? <TrendingUp className="h-3 w-3 text-primary dark:text-primary" />
                 : <TrendingDown className="h-3 w-3 text-red-500 dark:text-red-400" />
               }
               <span className={`text-[10px] uppercase tracking-wider font-medium ${
                 projected.net >= 0
-                  ? 'text-[#0d9488] dark:text-[#2dd4bf]'
+                  ? 'text-primary dark:text-primary'
                   : 'text-red-600 dark:text-red-400'
               }`}>
                 {language === 'da' ? 'Proj. netto' : 'Proj. Net'}
