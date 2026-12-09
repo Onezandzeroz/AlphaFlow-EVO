@@ -457,23 +457,23 @@ export function SendEInvoiceDialog({
       <DialogContent className="sm:max-w-lg w-[95vw] p-0 gap-0 overflow-hidden bg-white dark:bg-[#1a1f1e] rounded-2xl shadow-2xl border border-gray-200 dark:border-white/10">
         <div className="w-full overflow-hidden">
           {/* ── Header ── */}
-          <div className="bg-gradient-to-r from-[#0d9488] to-[#14b8a6] dark:from-[#0f766e] dark:to-[#0d9488] px-6 py-5">
+          <div className="border-b border-border px-6 py-5">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+              <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                 {isSent ? (
-                  <CheckCircle2 className="h-5 w-5 text-white" />
+                  <CheckCircle2 className="h-5 w-5 text-primary" />
                 ) : (
-                  <Send className="h-5 w-5 text-white" />
+                  <Send className="h-5 w-5 text-primary" />
                 )}
               </div>
               <div>
-                <h2 className="text-lg font-semibold text-white">
+                <h2 className="text-lg font-semibold text-foreground">
                   {isSent
                     ? (isDa ? `E-${docNounDa} sendt` : `E-${docNounEn} sent`)
                     : (isDa ? `Send e-${docNounDa}` : `Send e-${docNounEn}`)
                   }
                 </h2>
-                <p className="text-sm text-white/80 mt-0.5">
+                <p className="text-sm text-muted-foreground mt-0.5">
                   {isDa
                     ? `${docNounDaCap} ${invoice.invoiceNumber} — ${invoice.customerName}`
                     : `${docNounEnCap} ${invoice.invoiceNumber} — ${invoice.customerName}`

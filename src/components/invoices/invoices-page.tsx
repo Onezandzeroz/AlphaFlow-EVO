@@ -3623,7 +3623,8 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
                                 <Button
                                   variant="ghost"
                                   size="sm"
-                                  className="text-gray-400 hover:text-[#0d9488] gap-1"
+                                  aria-label={language === 'da' ? 'Skift status' : 'Change status'}
+                                  className="text-muted-foreground hover:text-primary gap-1"
                                 >
                                   <CircleDot className="h-4 w-4" />
                                   <ChevronDown className="h-3 w-3" />
@@ -3663,16 +3664,18 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
                             <Button
                               variant="ghost"
                               size="sm"
+                              aria-label={language === 'da' ? 'Vis faktura' : 'View invoice'}
                               onClick={() => setPreviewInvoice(invoice)}
-                              className="text-gray-400 hover:text-[#0d9488]"
+                              className="text-muted-foreground hover:text-primary"
                             >
                               <Eye className="h-4 w-4" />
                             </Button>
                             <Button
                               variant="ghost"
                               size="sm"
+                              aria-label={language === 'da' ? 'Udskriv faktura' : 'Print invoice'}
                               onClick={() => handlePrintInvoice(invoice)}
-                              className="text-gray-400 hover:text-[#0d9488]"
+                              className="text-muted-foreground hover:text-primary"
                             >
                               <Printer className="h-4 w-4" />
                             </Button>
@@ -3682,9 +3685,10 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
                                   <Button
                                     variant="ghost"
                                     size="sm"
+                                    aria-label={t('downloadPDF')}
                                     onClick={() => handleDownloadPDF(invoice)}
                                     disabled={downloadingInvoiceId === invoice.id}
-                                    className="text-gray-400 hover:text-[#0d9488]"
+                                    className="text-muted-foreground hover:text-primary"
                                   >
                                     {downloadingInvoiceId === invoice.id ? (
                                       <Loader2 className="h-4 w-4 animate-spin" />
@@ -3704,9 +3708,10 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
                                   <Button
                                     variant="ghost"
                                     size="sm"
+                                    aria-label={t('downloadOIOUBL')}
                                     onClick={() => handleDownloadOIOUBL(invoice)}
                                     disabled={downloadingInvoiceId === invoice.id}
-                                    className="text-gray-400 hover:text-[#0d9488]"
+                                    className="text-muted-foreground hover:text-primary"
                                   >
                                     {downloadingInvoiceId === invoice.id ? (
                                       <Loader2 className="h-4 w-4 animate-spin" />
