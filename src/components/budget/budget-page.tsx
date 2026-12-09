@@ -170,7 +170,7 @@ function getAccountTypeBadgeClass(type: string): string {
     case 'LIABILITY':
       return 'bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400 border-amber-500/20';
     case 'EQUITY':
-      return 'bg-[#0d9488]/10 text-[#0d9488] dark:bg-[#0d9488]/20 dark:text-[#2dd4bf] border-[#0d9488]/20';
+      return 'bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary border-primary/20';
     case 'REVENUE':
       return 'bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 border-emerald-500/20';
     case 'EXPENSE':
@@ -187,7 +187,7 @@ function getAccountTypeHeaderBg(type: string): string {
     case 'LIABILITY':
       return 'bg-amber-50 dark:bg-amber-500/10';
     case 'EQUITY':
-      return 'bg-[#e6f7f3] dark:bg-[#0d9488]/10';
+      return 'bg-[#e6f7f3] dark:bg-primary/10';
     case 'REVENUE':
       return 'bg-emerald-50 dark:bg-emerald-500/10';
     case 'EXPENSE':
@@ -649,7 +649,7 @@ export function BudgetPage({ user }: { user: User }) {
             </Card>
           ))}
         </div>
-        <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5">
+        <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
           <CardContent className="p-4 sm:p-6">
             <div className="space-y-3">
               {Array.from({ length: 6 }).map((_, i) => (
@@ -677,7 +677,7 @@ export function BudgetPage({ user }: { user: User }) {
         action={
           <Button
             onClick={() => guardWriteAccess(isDa ? 'Opret budget' : 'Create budget', handleOpenCreate)}
-            className="bg-[#0d9488] hover:bg-[#0f766e] text-white border border-[#0d9488] gap-2 font-medium transition-all lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm"
+            className="bg-primary hover:bg-[#0f766e] text-white border border-primary gap-2 font-medium transition-all lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm"
           >
             <Plus className="h-4 w-4" />
             {isDa ? 'Opret budget' : 'Create Budget'}
@@ -721,11 +721,11 @@ export function BudgetPage({ user }: { user: User }) {
 
       {/* ─── No Budgets Empty State ─── */}
       {budgets.length === 0 && !isLoadingBudgets && (
-        <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5">
+        <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
           <CardContent className="py-16 text-center">
             <div className="empty-state-container inline-flex flex-col items-center">
               <div className="empty-state-illustration inline-flex items-center justify-center h-20 w-20 rounded-2xl mb-4">
-                <Target className="h-10 w-10 text-[#0d9488] dark:text-[#2dd4bf]" />
+                <Target className="h-10 w-10 text-primary dark:text-primary" />
               </div>
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
               {isDa ? 'Ingen budgetter endnu' : 'No budgets yet'}
@@ -735,7 +735,7 @@ export function BudgetPage({ user }: { user: User }) {
                 ? 'Opret dit første budget for at planlægge og sammenligne dine økonomiske mål med faktiske tal.'
                 : 'Create your first budget to plan and compare your financial goals with actual figures.'}
             </p>
-            <Button onClick={() => guardWriteAccess(isDa ? 'Opret budget' : 'Create budget', handleOpenCreate)} className="gap-2 bg-[#0d9488] hover:bg-[#0f766e] text-white">
+            <Button onClick={() => guardWriteAccess(isDa ? 'Opret budget' : 'Create budget', handleOpenCreate)} className="gap-2 bg-primary hover:bg-[#0f766e] text-white">
               <Plus className="h-4 w-4" />
               {isDa ? 'Opret budget' : 'Create Budget'}
             </Button>
@@ -757,7 +757,7 @@ export function BudgetPage({ user }: { user: User }) {
               </Card>
             ))}
           </div>
-          <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5">
+          <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
             <CardContent className="p-4 sm:p-6">
               <div className="space-y-3">
                 {Array.from({ length: 5 }).map((_, i) => (
@@ -818,7 +818,7 @@ export function BudgetPage({ user }: { user: User }) {
           {/* ─── Summary Cards ─── */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
             {/* Total Budget */}
-            <Card className="stat-card card-hover-lift">
+            <Card className="stat-card">
               <CardContent className="p-3 sm:p-6">
                 <div className="flex items-center justify-between">
                   <div>
@@ -830,7 +830,7 @@ export function BudgetPage({ user }: { user: User }) {
                     </p>
                   </div>
                   <div className="h-9 w-9 sm:h-12 sm:w-12 rounded-full stat-icon-primary flex items-center justify-center">
-                    <Target className="h-4 w-4 sm:h-6 sm:w-6 text-[#0d9488] dark:text-[#2dd4bf]" />
+                    <Target className="h-4 w-4 sm:h-6 sm:w-6 text-primary dark:text-primary" />
                   </div>
                 </div>
                 <div className="mt-1.5 sm:mt-3 flex items-center text-xs sm:text-sm text-gray-500 dark:text-gray-400">
@@ -841,7 +841,7 @@ export function BudgetPage({ user }: { user: User }) {
             </Card>
 
             {/* Total Actual */}
-            <Card className="stat-card card-hover-lift">
+            <Card className="stat-card">
               <CardContent className="p-3 sm:p-6">
                 <div className="flex items-center justify-between">
                   <div>
@@ -863,7 +863,7 @@ export function BudgetPage({ user }: { user: User }) {
             </Card>
 
             {/* Variance */}
-            <Card className="stat-card card-hover-lift">
+            <Card className="stat-card">
               <CardContent className="p-3 sm:p-6">
                 <div className="flex items-center justify-between">
                   <div>
@@ -903,10 +903,10 @@ export function BudgetPage({ user }: { user: User }) {
 
           {/* ─── Monthly Chart ─── */}
           {detail.entries.length > 0 && (
-            <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5">
+            <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
               <CardHeader className="pb-2">
                 <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                  <BarChart3 className="h-5 w-5 text-[#0d9488]" />
+                  <BarChart3 className="h-5 w-5 text-primary" />
                   {isDa ? 'Månedlig sammenligning' : 'Monthly Comparison'}
                   <Badge variant="outline" className="text-xs font-normal">
                     DKK
@@ -961,10 +961,10 @@ export function BudgetPage({ user }: { user: User }) {
 
           {/* ─── Budget Detail Table ─── */}
           {detail.entries.length > 0 && (
-            <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5">
+            <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
               <CardHeader className="pb-3">
                 <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                  <Target className="h-5 w-5 text-[#0d9488]" />
+                  <Target className="h-5 w-5 text-primary" />
                   {isDa ? 'Budgetdetaljer' : 'Budget Details'}
                   <Badge variant="outline" className="text-xs font-normal">
                     {detail.budget.year}
@@ -1129,7 +1129,7 @@ export function BudgetPage({ user }: { user: User }) {
             <Card className="info-box-primary">
               <CardContent className="p-4">
                 <div className="flex items-start gap-3">
-                  <Info className="h-5 w-5 shrink-0 mt-0.5 text-[#0d9488] dark:text-[#2dd4bf]" />
+                  <Info className="h-5 w-5 shrink-0 mt-0.5 text-primary dark:text-primary" />
                   <div className="text-sm text-gray-700 dark:text-gray-300">
                     <p className="font-medium mb-1">{isDa ? 'Noter' : 'Notes'}</p>
                     <p>{detail.budget.notes}</p>
@@ -1143,7 +1143,7 @@ export function BudgetPage({ user }: { user: User }) {
           <Card className="info-box-primary">
             <CardContent className="p-4">
               <div className="flex items-start gap-3">
-                <Info className="h-5 w-5 shrink-0 mt-0.5 text-[#0d9488] dark:text-[#2dd4bf]" />
+                <Info className="h-5 w-5 shrink-0 mt-0.5 text-primary dark:text-primary" />
                 <div className="text-sm text-gray-700 dark:text-gray-300 space-y-1">
                   <p>
                     {isDa
@@ -1163,7 +1163,7 @@ export function BudgetPage({ user }: { user: User }) {
           <DialogHeader>
             <DialogTitle className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Plus className="h-5 w-5 text-[#0d9488]" />
+                <Plus className="h-5 w-5 text-primary" />
                 {isDa ? 'Opret nyt budget' : 'Create New Budget'}
               </div>
               <ClearFormButton
@@ -1299,7 +1299,7 @@ export function BudgetPage({ user }: { user: User }) {
             <Button
               onClick={() => guardWriteAccess(isDa ? 'Opret budget' : 'Create budget', handleCreate)}
               disabled={saving || !formName.trim() || !formYear}
-              className="bg-[#0d9488] hover:bg-[#0f766e] text-white gap-2"
+              className="bg-primary hover:bg-[#0f766e] text-white gap-2"
             >
               {saving && <Loader2 className="h-4 w-4 animate-spin" />}
               {isDa ? 'Opret budget' : 'Create Budget'}
@@ -1314,7 +1314,7 @@ export function BudgetPage({ user }: { user: User }) {
           <DialogHeader>
             <DialogTitle className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Target className="h-5 w-5 text-[#0d9488]" />
+                <Target className="h-5 w-5 text-primary" />
                 {isDa ? 'Rediger budget' : 'Edit Budget'} — {formYear}
               </div>
               <ClearFormButton
@@ -1437,7 +1437,7 @@ export function BudgetPage({ user }: { user: User }) {
             <Button
               onClick={handleEditSave}
               disabled={saving}
-              className="bg-[#0d9488] hover:bg-[#0f766e] text-white gap-2"
+              className="bg-primary hover:bg-[#0f766e] text-white gap-2"
             >
               {saving && <Loader2 className="h-4 w-4 animate-spin" />}
               {isDa ? 'Gem ændringer' : 'Save Changes'}
