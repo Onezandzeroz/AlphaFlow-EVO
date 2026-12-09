@@ -92,7 +92,7 @@ function getBackupTypeBadge(backupType: string) {
     case 'weekly':
       return 'bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400 border-amber-500/20';
     case 'monthly':
-      return 'bg-[#0d9488]/10 text-[#0d9488] dark:bg-[#0d9488]/20 dark:text-[#2dd4bf] border-[#0d9488]/20';
+      return 'bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary border-primary/20';
     case 'manual':
       return 'bg-violet-500/10 text-violet-600 dark:bg-violet-500/20 dark:text-violet-400 border-violet-500/20';
     default:
@@ -518,14 +518,14 @@ export function BackupPage({ user }: BackupPageProps) {
         { type: 'Timesvis', backupType: 'hourly', count: 24, period: '25 timer', color: 'bg-sky-500/10 text-sky-600 dark:bg-sky-500/20 dark:text-sky-400' },
         { type: 'Daglig', backupType: 'daily', count: 30, period: '31 dage', color: 'bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400' },
         { type: 'Ugentlig', backupType: 'weekly', count: 52, period: '53 uger', color: 'bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400' },
-        { type: 'Månedlig', backupType: 'monthly', count: 60, period: '1 år', color: 'bg-[#0d9488]/10 text-[#0d9488] dark:bg-[#0d9488]/20 dark:text-[#2dd4bf]' },
+        { type: 'Månedlig', backupType: 'monthly', count: 60, period: '1 år', color: 'bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary' },
       ];
     }
     return [
       { type: 'Hourly', backupType: 'hourly', count: 24, period: '25 hours', color: 'bg-sky-500/10 text-sky-600 dark:bg-sky-500/20 dark:text-sky-400' },
       { type: 'Daily', backupType: 'daily', count: 30, period: '31 days', color: 'bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400' },
       { type: 'Weekly', backupType: 'weekly', count: 52, period: '53 weeks', color: 'bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400' },
-      { type: 'Monthly', backupType: 'monthly', count: 60, period: '1 year', color: 'bg-[#0d9488]/10 text-[#0d9488] dark:bg-[#0d9488]/20 dark:text-[#2dd4bf]' },
+      { type: 'Monthly', backupType: 'monthly', count: 60, period: '1 year', color: 'bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary' },
     ];
   }, [language]);
 
@@ -616,7 +616,7 @@ export function BackupPage({ user }: BackupPageProps) {
           <Button
             onClick={() => guardWriteAccess(language === 'da' ? 'Opret backup' : 'Create backup', handleCreateBackup)}
             disabled={isCreating}
-            className="bg-[#0d9488] hover:bg-[#0f766e] text-white border border-[#0d9488] gap-2 font-medium transition-all lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm"
+            className="bg-primary hover:bg-[#0f766e] text-white border border-primary gap-2 font-medium transition-all lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm"
           >
             {isCreating ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -813,11 +813,11 @@ export function BackupPage({ user }: BackupPageProps) {
       </Card>
 
       {/* Compliance Banner — desktop only */}
-      <Card className="hidden lg:block relative overflow-hidden border-2 border-[#0d9488]/20 dark:border-[#0d9488]/30 shadow-xl">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-[#0d9488]/10 to-transparent rounded-full blur-3xl transform translate-x-1/3 -translate-y-1/3" />
+      <Card className="hidden lg:block relative overflow-hidden border-2 border-primary/20 dark:border-primary/30 shadow-xl">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-primary/10 to-transparent rounded-full blur-3xl transform translate-x-1/3 -translate-y-1/3" />
         <CardContent className="relative p-3 sm:p-6">
           <div className="flex items-start gap-3">
-            <div className="h-10 w-10 sm:h-14 sm:w-14 rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#0d9488] to-[#2dd4bf] flex items-center justify-center shrink-0 shadow-lg">
+            <div className="h-10 w-10 sm:h-14 sm:w-14 rounded-xl sm:rounded-2xl bg-gradient-to-br from-primary to-primary flex items-center justify-center shrink-0 shadow-lg">
               <Shield className="h-5 w-5 sm:h-7 sm:w-7 text-white" />
             </div>
             <div className="flex-1 min-w-0">
@@ -825,12 +825,12 @@ export function BackupPage({ user }: BackupPageProps) {
                 <h3 className="text-sm sm:text-lg font-bold text-gray-900 dark:text-white">
                   {language === 'da' ? 'Bogføringsloven §15' : 'Danish Bookkeeping Act §15'}
                 </h3>
-                <Badge className="bg-[#0d9488]/10 text-[#0d9488] border-[#0d9488]/20 dark:bg-[#0d9488]/20 dark:text-[#2dd4bf] dark:border-[#0d9488]/30 text-[10px] sm:text-xs">
+                <Badge className="bg-primary/10 text-primary border-primary/20 dark:bg-primary/20 dark:text-primary dark:border-primary/30 text-[10px] sm:text-xs">
                   {language === 'da' ? 'Lovkrav' : 'Legal Requirement'}
                 </Badge>
                 <div className="hidden sm:block" />
-                <div className="sm:hidden ml-auto flex items-center gap-1 px-2 py-1 rounded-lg bg-[#0d9488]/5 dark:bg-[#0d9488]/10 shrink-0">
-                  <p className="text-sm font-bold text-[#0d9488] dark:text-[#2dd4bf]">5</p>
+                <div className="sm:hidden ml-auto flex items-center gap-1 px-2 py-1 rounded-lg bg-primary/5 dark:bg-primary/10 shrink-0">
+                  <p className="text-sm font-bold text-primary dark:text-primary">5</p>
                   <p className="text-[9px] text-gray-500 dark:text-gray-400 uppercase">
                     {language === 'da' ? 'år' : 'yr'}
                   </p>
@@ -843,8 +843,8 @@ export function BackupPage({ user }: BackupPageProps) {
               </p>
             </div>
             <div className="hidden md:flex items-center gap-2 shrink-0">
-              <div className="text-center px-3 py-2 rounded-lg bg-[#0d9488]/5 dark:bg-[#0d9488]/10">
-                <p className="text-lg font-bold text-[#0d9488] dark:text-[#2dd4bf]">5</p>
+              <div className="text-center px-3 py-2 rounded-lg bg-primary/5 dark:bg-primary/10">
+                <p className="text-lg font-bold text-primary dark:text-primary">5</p>
                 <p className="text-[10px] text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                   {language === 'da' ? 'År opbevaring' : 'Years Retention'}
                 </p>
@@ -877,7 +877,7 @@ export function BackupPage({ user }: BackupPageProps) {
                   className={`relative border-2 border-dashed rounded-xl p-4 sm:p-6 text-center transition-colors cursor-pointer ${
                     importFile
                       ? 'border-green-400 dark:border-green-500 bg-green-50 dark:bg-green-900/10'
-                      : 'border-gray-300 dark:border-gray-600 hover:border-[#0d9488] dark:hover:border-[#2dd4bf] hover:bg-gray-50 dark:hover:bg-white/5'
+                      : 'border-gray-300 dark:border-gray-600 hover:border-primary dark:hover:border-primary hover:bg-gray-50 dark:hover:bg-white/5'
                   }`}
                   onClick={() => {
                     const input = document.createElement('input');
@@ -1117,7 +1117,7 @@ export function BackupPage({ user }: BackupPageProps) {
             {/* Total Backups */}
             <div className="text-center">
               <div className="mx-auto h-8 w-8 rounded-full stat-icon-primary flex items-center justify-center mb-1">
-                <Database className="h-3.5 w-3.5 text-[#0d9488] dark:text-[#2dd4bf]" />
+                <Database className="h-3.5 w-3.5 text-primary dark:text-primary" />
               </div>
               <p className="text-base font-bold text-gray-900 dark:text-white">
                 {stats.totalBackups}
@@ -1189,7 +1189,7 @@ export function BackupPage({ user }: BackupPageProps) {
                 <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1">{stats.totalBackups}</p>
               </div>
               <div className="h-12 w-12 rounded-full stat-icon-primary flex items-center justify-center">
-                <Database className="h-6 w-6 text-[#0d9488] dark:text-[#2dd4bf]" />
+                <Database className="h-6 w-6 text-primary dark:text-primary" />
               </div>
             </div>
             {stats.failedCount > 0 && (
@@ -1248,14 +1248,14 @@ export function BackupPage({ user }: BackupPageProps) {
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
             <CardTitle className="text-sm sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-              <CalendarClock className="h-4 w-4 sm:h-5 sm:w-5 text-[#0d9488]" />
+              <CalendarClock className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
               {language === 'da' ? 'Opbevaringspolitik' : 'Retention Policy'}
             </CardTitle>
             {schedulerStatus?.lastAutoBackup && (
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger>
-                    <span className="inline-flex items-center gap-1 text-[10px] sm:text-xs text-[#0d9488] dark:text-[#2dd4bf] font-medium">
+                    <span className="inline-flex items-center gap-1 text-[10px] sm:text-xs text-primary dark:text-primary font-medium">
                       <CheckCircle2 className="h-3 w-3" />
                       <span className="hidden sm:inline">
                         {language === 'da' ? 'Seneste auto' : 'Last auto'}: {formatDistanceToNow(new Date(schedulerStatus.lastAutoBackup.at), { addSuffix: true })}
@@ -1292,7 +1292,7 @@ export function BackupPage({ user }: BackupPageProps) {
                         <p className="text-lg sm:text-2xl font-bold text-gray-900 dark:text-white">
                           {hasAuto ? (
                             <span>
-                              <span className={autoInfo.count > 0 ? 'text-[#0d9488] dark:text-[#2dd4bf]' : ''}>
+                              <span className={autoInfo.count > 0 ? 'text-primary dark:text-primary' : ''}>
                                 {autoInfo.count}
                               </span>
                               <span className="text-sm font-normal text-gray-400 dark:text-gray-500">/{policy.count}</span>
@@ -1305,7 +1305,7 @@ export function BackupPage({ user }: BackupPageProps) {
                           {language === 'da' ? 'kopier' : 'backups'}
                         </p>
                         {hasAuto && (
-                          <p className="text-[9px] sm:text-[10px] text-[#0d9488] dark:text-[#2dd4bf] mt-0.5 font-medium truncate">
+                          <p className="text-[9px] sm:text-[10px] text-primary dark:text-primary mt-0.5 font-medium truncate">
                             <Clock className="h-2.5 w-2.5 inline mr-0.5 -mt-px" />
                             {formatDistanceToNow(new Date(autoInfo.lastAt!), { addSuffix: true })}
                           </p>
@@ -1343,7 +1343,7 @@ export function BackupPage({ user }: BackupPageProps) {
             })}
           </div>
           <div className="mt-3 flex items-start gap-2 text-xs text-gray-500 dark:text-gray-400 info-box-primary rounded-lg p-3">
-            <Info className="h-4 w-4 shrink-0 mt-0.5 text-[#0d9488] dark:text-[#2dd4bf]" />
+            <Info className="h-4 w-4 shrink-0 mt-0.5 text-primary dark:text-primary" />
             <div className="space-y-1">
               <p>
                 {language === 'da'
@@ -1354,7 +1354,7 @@ export function BackupPage({ user }: BackupPageProps) {
                 <div className="flex flex-wrap gap-x-3 gap-y-1 mt-1.5 pt-1.5 border-t border-gray-200/50 dark:border-white/5">
                   {schedulerStatus.schedules.map((s) => (
                     <span key={s.type} className="inline-flex items-center gap-1 text-[10px]">
-                      <Zap className="h-2.5 w-2.5 text-[#0d9488]/60 dark:text-[#2dd4bf]/60" />
+                      <Zap className="h-2.5 w-2.5 text-primary/60 dark:text-primary/60" />
                       <span className="font-medium text-gray-500 dark:text-gray-400">{s.type}:</span>
                       <span className="text-gray-400 dark:text-gray-500">{s.humanReadable}</span>
                     </span>
@@ -1369,7 +1369,7 @@ export function BackupPage({ user }: BackupPageProps) {
       {/* Data Snapshot — export/import side by side */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Tenant Snapshot Export */}
-        <Card className="relative overflow-hidden border-2 border-[#0d9488]/20 dark:border-[#0d9488]/30 shadow-xl">
+        <Card className="relative overflow-hidden border-2 border-primary/20 dark:border-primary/30 shadow-xl">
           <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-[#14b8a6]/10 to-transparent rounded-full blur-3xl transform translate-x-1/3 -translate-y-1/3" />
           <CardContent className="relative p-3 sm:p-6">
             <div className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-4">
@@ -1381,7 +1381,7 @@ export function BackupPage({ user }: BackupPageProps) {
                   <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">
                     {language === 'da' ? 'Data Snapshot' : 'Data Snapshot'}
                   </h3>
-                  <Badge className="bg-[#14b8a6]/10 text-[#0d9488] border-[#14b8a6]/20 dark:bg-[#14b8a6]/20 dark:text-[#2dd4bf] dark:border-[#14b8a6]/30">
+                  <Badge className="bg-[#14b8a6]/10 text-primary border-[#14b8a6]/20 dark:bg-[#14b8a6]/20 dark:text-primary dark:border-[#14b8a6]/30">
                     {language === 'da' ? 'Portabel' : 'Portable'}
                   </Badge>
                 </div>
@@ -1408,7 +1408,7 @@ export function BackupPage({ user }: BackupPageProps) {
                       { label: language === 'da' ? 'Medlemmer' : 'Members', value: exportSummary.members },
                     ].map((item) => (
                       <div key={item.label} className="text-center px-2 py-1.5 rounded-lg bg-[#14b8a6]/5 dark:bg-[#14b8a6]/10">
-                        <p className="text-sm font-bold text-[#0d9488] dark:text-[#2dd4bf]">{item.value}</p>
+                        <p className="text-sm font-bold text-primary dark:text-primary">{item.value}</p>
                         <p className="text-[10px] text-gray-500 dark:text-gray-400">{item.label}</p>
                       </div>
                     ))}
@@ -1416,7 +1416,7 @@ export function BackupPage({ user }: BackupPageProps) {
                 )}
 
                 <div className="mt-3 flex items-start gap-2 text-xs text-gray-500 dark:text-gray-400 info-box-turquoise rounded-lg p-3">
-                  <Info className="h-4 w-4 shrink-0 mt-0.5 text-[#14b8a6] dark:text-[#2dd4bf]" />
+                  <Info className="h-4 w-4 shrink-0 mt-0.5 text-[#14b8a6] dark:text-primary" />
                   <p>
                     {language === 'da'
                       ? 'Indeholder: virksomhedsindstillinger, kontoplan, kontakter, posteringer, fakturaer, journalposter (inkl. bilag), perioder, budgetter, bankudtog, tilbagevendende poster og teammedlemmer.'
@@ -1455,7 +1455,7 @@ export function BackupPage({ user }: BackupPageProps) {
               <Button
                 onClick={handleExportTenantSnapshot}
                 disabled={isExporting}
-                className="bg-gradient-to-r from-[#14b8a6] to-[#0d9488] hover:from-[#0d9488] hover:to-[#0f766e] text-white gap-2 shadow-md hover:shadow-lg transition-all font-medium"
+                className="bg-gradient-to-r from-[#14b8a6] to-[#0d9488] hover:from-primary hover:to-[#0f766e] text-white gap-2 shadow-md hover:shadow-lg transition-all font-medium"
               >
                 {isExporting ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -1676,7 +1676,7 @@ export function BackupPage({ user }: BackupPageProps) {
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
             <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-              <FileArchive className="h-5 w-5 text-[#0d9488]" />
+              <FileArchive className="h-5 w-5 text-primary" />
               {language === 'da' ? 'Sikkerhedskopier' : 'Backups'}
               <Badge variant="outline" className="text-xs font-normal">
                 {backups.length}
@@ -1686,7 +1686,7 @@ export function BackupPage({ user }: BackupPageProps) {
               variant="ghost"
               size="sm"
               onClick={fetchBackups}
-              className="gap-1 text-gray-500 hover:text-[#0d9488] dark:text-gray-400"
+              className="gap-1 text-gray-500 hover:text-primary dark:text-gray-400"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               {language === 'da' ? 'Opdater' : 'Refresh'}
@@ -1746,7 +1746,7 @@ export function BackupPage({ user }: BackupPageProps) {
                     ) : backup.backupType === 'manual' ? (
                       <HardDrive className="h-4 w-4 sm:h-5 sm:w-5 text-violet-600 dark:text-violet-400" />
                     ) : (
-                      <Database className="h-4 w-4 sm:h-5 sm:w-5 text-[#0d9488] dark:text-[#2dd4bf]" />
+                      <Database className="h-4 w-4 sm:h-5 sm:w-5 text-primary dark:text-primary" />
                     )}
                   </div>
 
@@ -1783,7 +1783,7 @@ export function BackupPage({ user }: BackupPageProps) {
                                 size="sm"
                                 onClick={() => handleDownload(backup)}
                                 disabled={isDownloading === backup.id || backup.status !== 'completed'}
-                                className="text-gray-400 hover:text-[#0d9488] dark:hover:text-[#2dd4bf]"
+                                className="text-gray-400 hover:text-primary dark:hover:text-primary"
                               >
                                 {isDownloading === backup.id ? (
                                   <Loader2 className="h-4 w-4 animate-spin" />
