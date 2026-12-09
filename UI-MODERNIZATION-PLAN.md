@@ -306,9 +306,12 @@ Status legend: `—` not started · `🔧` in progress · `✅` done (with date)
 | 2026-12-09 | Phase 3a | Chart ramp swapped to colorblind-safe order in both themes. NOTE: inert until chart files reference `var(--chart-N)` — series hexes are hardcoded (~300 refs across 6 chart files); per-chart wiring = Phase 3b with the verification loop | 6d8f14e | Survey: 157× #0d9488, 87× #2dd4bf + old ramp hexes |
 | 2026-12-09 | Phase 3b | All chart series wired to `var(--chart-N)`: dashboard (VAT donuts theme-aware for the first time; input donut offset by 2 ramp slots), budget (chart-4 vs chart-1), forecast (1/2), waterfall (positive chart-1, negative destructive), vat-report + expense-analysis arrays. Modulo-safety fix for shortened arrays | 9cb9bec, 589e0f3 | Verified: captures dashboard/budget/reports light+dark |
 | 2026-12-09 | Phase 3c | Shared theme-aware chart tooltip (chart-tooltip.ts, popover tokens); dashboard + vat-report adopt it; budget already used the target pattern. Custom tooltips (waterfall/expense) adopt during screen passes | 00a603e | Phase 3 complete |
-| 2026-12-09 | Phase 5.11 | **BUG FIX**: /contacts deep-link 404 since v.1 — rewrite exclusion \ prefix-matched \; now \. Baseline contacts shots are 404 pages (future diffs large by design). Screen pass: 39 tokens | 0271771 | All five probe routes 200 |
+| 2026-12-09 | Phase 5.11 | **BUG FIX**: /contacts deep-link 404 since v.1 — rewrite exclusion `contact` prefix-matched `contacts`; now `contact(?!s)`. Baseline contacts shots are 404 pages (future diffs large by design). Screen pass: 39 tokens | 0271771 | All five probe routes 200 |
 | 2026-12-09 | Phase 5.12 | Projects + project-detail: 9 tokens, 1 lift removed | (same commit) | — |
-| 2026-12-09 | Phase 5.11.5 |  Budget: 23 fragments → tokens, 8 lifts removed | (5.10 commit) | — |
+| 2026-12-09 | Phase 5.13 | Annual report + year-end closing: 100 fragments → tokens, 15 lifts removed | feb6654 | UI-only — iXBRL builder logic untouched (G1) |
+| 2026-12-09 | Phase 5.14 | Exports/Backup/Audit log: 124 fragments → tokens | 98ed629 | — |
+| 2026-12-09 | Phase 5.15+5.16 | Settings hub/company/e-invoice/oversight: 87 fragments → tokens, 12 lifts removed; login/register forms: 18 fragments → tokens | ec7e324 | Copy residuals: untranslated relative-time strings; mobile settings 16px overflow still open |
+| 2026-12-09 | Phase 5.10 | Budget: 23 fragments → tokens, 8 lifts removed | 3809eda | — |
 | 2026-12-09 | Phase 5.9 | Cash flow + forecast: 31 fragments → tokens, 10 lifts removed | (5.9 commit) | — |
 | 2026-12-09 | Phase 5.8 | Ledger/fiscal-periods/recurring: 51 teal fragments → tokens | (5.8 commit) | — |
 | 2026-12-09 | Phase 5.7 | Chart of accounts + posting guide: 70 teal fragments → tokens | (5.7 commit) | — |
