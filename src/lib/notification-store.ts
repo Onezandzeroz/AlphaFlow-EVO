@@ -60,7 +60,7 @@ function getBroadcastChannel(): BroadcastChannel | null {
 
 // ─── Socket.IO client (cross-device real-time sync via WebSocket) ────
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+ 
 let socketInstance: any = null;
 let socketConnecting = false;
 let currentSocketUserId: string | null = null;

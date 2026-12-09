@@ -239,9 +239,9 @@ function getActionBadgeStyle(action: string): string {
     case 'REGISTER':
       return 'bg-green-500/10 text-green-600 dark:bg-green-500/20 dark:text-green-400 border-green-500/20';
     case 'BACKUP_CREATE':
-      return 'bg-[#0d9488]/10 text-[#0d9488] dark:bg-[#0d9488]/20 dark:text-[#2dd4bf] border-[#0d9488]/20';
+      return 'bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary border-primary/20';
     case 'BACKUP_RESTORE':
-      return 'bg-[#0d9488]/10 text-[#0d9488] dark:bg-[#0d9488]/20 dark:text-[#2dd4bf] border-[#0d9488]/20';
+      return 'bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary border-primary/20';
     default:
       return 'bg-gray-500/10 text-gray-600 dark:bg-gray-500/20 dark:text-gray-400 border-gray-500/20';
   }
@@ -884,7 +884,7 @@ export function AuditLogPage({ user }: AuditLogPageProps) {
               <Button
                 variant="link"
                 onClick={() => fetchLogs(page)}
-                className="text-[#0d9488] mt-2"
+                className="text-primary mt-2"
               >
                 {isDanish ? 'Prøv igen' : 'Try Again'}
               </Button>
@@ -908,7 +908,7 @@ export function AuditLogPage({ user }: AuditLogPageProps) {
                 <Button
                   variant="link"
                   onClick={clearFilters}
-                  className="text-[#0d9488] mt-2"
+                  className="text-primary mt-2"
                 >
                   {isDanish ? 'Ryd filtre' : 'Clear Filters'}
                 </Button>
@@ -1057,7 +1057,7 @@ export function AuditLogPage({ user }: AuditLogPageProps) {
                                     variant="ghost"
                                     size="sm"
                                     onClick={() => setDetailLog(log)}
-                                    className="text-gray-400 hover:text-[#0d9488] dark:hover:text-[#2dd4bf]"
+                                    className="text-gray-400 hover:text-primary dark:hover:text-primary"
                                   >
                                     <Eye className="h-4 w-4" />
                                   </Button>
@@ -1199,7 +1199,7 @@ export function AuditLogPage({ user }: AuditLogPageProps) {
                     disabled={isLoading}
                     className={
                       pageNum === page
-                        ? 'bg-[#0d9488] hover:bg-[#0d9488]/90 text-white min-w-[36px]'
+                        ? 'bg-primary hover:bg-primary/90 text-white min-w-[36px]'
                         : 'min-w-[36px] dark:text-gray-300'
                     }
                   >
@@ -1374,14 +1374,14 @@ export function AuditLogPage({ user }: AuditLogPageProps) {
             return (
               <>
                 {/* ── Gradient Accent Bar ──────────────────────────── */}
-                <div className="h-1.5 w-full bg-gradient-to-r from-[#0d9488] via-teal-400 to-emerald-400 shrink-0" />
+                <div className="h-1.5 w-full bg-gradient-to-r from-primary via-teal-400 to-emerald-400 shrink-0" />
 
                 <div className="px-6 py-5 space-y-5">
                   {/* ── Header ────────────────────────────────────── */}
                   <div>
                     <DialogHeader>
                       <DialogTitle className="dark:text-white flex items-center gap-2.5 text-lg">
-                        <Shield className="h-5 w-5 text-[#0d9488]" />
+                        <Shield className="h-5 w-5 text-primary" />
                         {isDanish ? 'Logdetaljer' : 'Log Entry Details'}
                       </DialogTitle>
                       <DialogDescription className="sr-only">
@@ -1423,12 +1423,12 @@ export function AuditLogPage({ user }: AuditLogPageProps) {
                           ?? null;
                         if (!voucherNo) return null;
                         return (
-                          <div className="flex items-center gap-2.5 sm:col-span-2 bg-[#0d9488]/5 dark:bg-[#0d9488]/10 border border-[#0d9488]/20 dark:border-[#0d9488]/30 rounded-lg px-3 py-2">
-                            <FileText className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf] shrink-0" />
+                          <div className="flex items-center gap-2.5 sm:col-span-2 bg-primary/5 dark:bg-primary/10 border border-primary/20 dark:border-primary/30 rounded-lg px-3 py-2">
+                            <FileText className="h-4 w-4 text-primary dark:text-primary shrink-0" />
                             <span className="text-xs text-gray-500 dark:text-gray-400 min-w-[100px]">
                               {isDanish ? 'Bilagsnr. / Transaktionsnr.' : 'Voucher / Transaction no.'}
                             </span>
-                            <span className="text-base font-bold text-[#0d9488] dark:text-[#2dd4bf] tabular-nums">
+                            <span className="text-base font-bold text-primary dark:text-primary tabular-nums">
                               {String(voucherNo)}
                             </span>
                           </div>

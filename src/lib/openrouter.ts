@@ -203,7 +203,7 @@ export async function callOpenRouter(
       }
       waitMs = Math.min(waitMs, MAX_BACKOFF_MS);
 
-      // eslint-disable-next-line no-console
+       
       console.log(
         `[OpenRouter] [${typed.kind}]${typed.status ? ` (HTTP ${typed.status})` : ''} on attempt ${attempt + 1}/${MAX_RETRIES + 1}` +
         (typed.retryAfterSeconds ? ` (retry_after=${typed.retryAfterSeconds}s)` : '') +

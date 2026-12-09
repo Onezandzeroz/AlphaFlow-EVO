@@ -174,7 +174,7 @@ function TwoFactorPrompt({ email, onSuccess, onBack }: { email: string; onSucces
           <button
             type="button"
             onClick={() => { setUseBackup(true); setError(''); }}
-            className="w-full text-center text-xs text-gray-500 hover:text-[#0d9488] dark:text-gray-400 dark:hover:text-teal-400 transition-colors"
+            className="w-full text-center text-xs text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-teal-400 transition-colors"
           >
             {isDanish ? 'Brug backup-kode i stedet' : 'Use backup code instead'}
           </button>
@@ -226,7 +226,7 @@ function TwoFactorPrompt({ email, onSuccess, onBack }: { email: string; onSucces
           <button
             type="button"
             onClick={() => { setUseBackup(false); setError(''); }}
-            className="w-full text-center text-xs text-gray-500 hover:text-[#0d9488] dark:text-gray-400 dark:hover:text-teal-400 transition-colors"
+            className="w-full text-center text-xs text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-teal-400 transition-colors"
           >
             {isDanish ? 'Tilbage til app-kode' : 'Back to app code'}
           </button>
@@ -417,7 +417,7 @@ export function LoginForm({ onSuccess, onSwitchToRegister }: LoginFormProps) {
           <ResponsiveCheckbox
             checked={rememberMe}
             onCheckedChange={(checked) => setRememberMe(checked)}
-            className="h-[18px] w-[18px] rounded-[5px] border-2 border-gray-300 data-[state=checked]:bg-[#0d9488] data-[state=checked]:border-[#0d9488] data-[state=unchecked]:bg-white data-[state=unchecked]:hover:border-[#0d9488]/50 transition-all duration-150"
+            className="h-[18px] w-[18px] rounded-[5px] border-2 border-gray-300 data-[state=checked]:bg-primary data-[state=checked]:border-primary data-[state=unchecked]:bg-white data-[state=unchecked]:hover:border-primary/50 transition-all duration-150"
           />
           <span className="text-[13px] text-gray-600 group-hover:text-gray-800 transition-colors select-none leading-none">
             {t('rememberMe')}
@@ -426,7 +426,7 @@ export function LoginForm({ onSuccess, onSwitchToRegister }: LoginFormProps) {
         <button
           type="button"
           onClick={() => setShowForgotPassword(true)}
-          className="text-[13px] text-[#0d9488] hover:text-[#0f766e] font-medium transition-colors whitespace-nowrap leading-none"
+          className="text-[13px] text-primary hover:text-primary font-medium transition-colors whitespace-nowrap leading-none"
         >
           {t('forgotPassword')}
         </button>
@@ -453,11 +453,11 @@ export function LoginForm({ onSuccess, onSwitchToRegister }: LoginFormProps) {
       {/* Trust indicators */}
       <div className="flex items-center justify-center gap-4 pt-1">
         <div className="flex items-center gap-1.5 text-[11px] text-gray-400 dark:text-gray-500 bg-gray-50/60 dark:bg-white/5 px-2.5 py-1 rounded-full border border-gray-200/40 dark:border-gray-700">
-          <Shield className="h-3 w-3 text-[#0d9488]" />
+          <Shield className="h-3 w-3 text-primary" />
           <span>{t('gdprCompatible')}</span>
         </div>
         <div className="flex items-center gap-1.5 text-[11px] text-gray-400 dark:text-gray-500 bg-gray-50/60 dark:bg-white/5 px-2.5 py-1 rounded-full border border-gray-200/40 dark:border-gray-700">
-          <Lock className="h-3 w-3 text-[#0d9488]" />
+          <Lock className="h-3 w-3 text-primary" />
           <span>{t('sslEncrypted')}</span>
         </div>
       </div>
@@ -477,7 +477,7 @@ export function LoginForm({ onSuccess, onSwitchToRegister }: LoginFormProps) {
         <button
           type="button"
           onClick={onSwitchToRegister}
-          className="text-[#0d9488] hover:text-[#0f766e] font-medium transition-colors"
+          className="text-primary hover:text-primary font-medium transition-colors"
         >
           {t('createOne')}
         </button>

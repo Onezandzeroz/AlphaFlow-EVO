@@ -1002,11 +1002,11 @@ ${hasVAT ? `<h2>${isDa ? 'Moms' : 'VAT'}</h2>
           {/* Summary Cards */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4">
             {/* Net Result */}
-            <Card className="stat-card card-hover-lift border-0 shadow-lg">
+            <Card className="stat-card border-0 shadow-lg">
               <CardContent className="p-4">
                 <div className="flex items-center gap-2 mb-1">
-                  <div className="h-8 w-8 rounded-lg bg-[#0d9488]/10 flex items-center justify-center">
-                    <TrendingUp className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+                  <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                    <TrendingUp className="h-4 w-4 text-primary dark:text-primary" />
                   </div>
                   <span className="text-xs font-medium text-gray-500 dark:text-gray-400">
                     {language === 'da' ? 'Årets resultat' : 'Net Result'}
@@ -1019,7 +1019,7 @@ ${hasVAT ? `<h2>${isDa ? 'Moms' : 'VAT'}</h2>
             </Card>
 
             {/* Total Revenue */}
-            <Card className="stat-card card-hover-lift border-0 shadow-lg">
+            <Card className="stat-card border-0 shadow-lg">
               <CardContent className="p-4">
                 <div className="flex items-center gap-2 mb-1">
                   <div className="h-8 w-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
@@ -1036,7 +1036,7 @@ ${hasVAT ? `<h2>${isDa ? 'Moms' : 'VAT'}</h2>
             </Card>
 
             {/* Total Expenses */}
-            <Card className="stat-card card-hover-lift border-0 shadow-lg">
+            <Card className="stat-card border-0 shadow-lg">
               <CardContent className="p-4">
                 <div className="flex items-center gap-2 mb-1">
                   <div className="h-8 w-8 rounded-lg bg-amber-500/10 flex items-center justify-center">
@@ -1053,11 +1053,11 @@ ${hasVAT ? `<h2>${isDa ? 'Moms' : 'VAT'}</h2>
             </Card>
 
             {/* Net VAT */}
-            <Card className="stat-card card-hover-lift border-0 shadow-lg">
+            <Card className="stat-card border-0 shadow-lg">
               <CardContent className="p-4">
                 <div className="flex items-center gap-2 mb-1">
-                  <div className="h-8 w-8 rounded-lg bg-[#0d9488]/10 flex items-center justify-center">
-                    <BarChart3 className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+                  <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                    <BarChart3 className="h-4 w-4 text-primary dark:text-primary" />
                   </div>
                   <span className="text-xs font-medium text-gray-500 dark:text-gray-400">
                     {language === 'da' ? 'Net moms' : 'Net VAT'}
@@ -1071,10 +1071,10 @@ ${hasVAT ? `<h2>${isDa ? 'Moms' : 'VAT'}</h2>
           </div>
 
           {/* Export & Status Card */}
-          <Card className="stat-card card-hover-lift border-0 shadow-lg">
+          <Card className="stat-card border-0 shadow-lg">
             <CardHeader className="pb-2">
               <CardTitle className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                <FileSpreadsheet className="h-5 w-5 text-[#0d9488]" />
+                <FileSpreadsheet className="h-5 w-5 text-primary" />
                 {language === 'da' ? 'Eksport af årsregnskab' : 'Annual Report Export'}
               </CardTitle>
             </CardHeader>
@@ -1112,10 +1112,10 @@ ${hasVAT ? `<h2>${isDa ? 'Moms' : 'VAT'}</h2>
 
           {/* Balance Sheet Summary */}
           {balanceData && (
-            <Card className="stat-card card-hover-lift border-0 shadow-lg">
+            <Card className="stat-card border-0 shadow-lg">
               <CardHeader className="pb-2">
                 <CardTitle className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                  <BarChart3 className="h-5 w-5 text-[#0d9488]" />
+                  <BarChart3 className="h-5 w-5 text-primary" />
                   {language === 'da' ? 'Balance (resumé)' : 'Balance Sheet (Summary)'}
                 </CardTitle>
               </CardHeader>
@@ -1141,7 +1141,7 @@ ${hasVAT ? `<h2>${isDa ? 'Moms' : 'VAT'}</h2>
                     <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">
                       {language === 'da' ? 'Egenkapital' : 'Equity'}
                     </p>
-                    <p className="text-lg font-bold text-[#0d9488] dark:text-[#2dd4bf] tabular-nums">
+                    <p className="text-lg font-bold text-primary dark:text-primary tabular-nums">
                       {tc(balanceData.equity)}
                     </p>
                   </div>
@@ -1165,7 +1165,7 @@ ${hasVAT ? `<h2>${isDa ? 'Moms' : 'VAT'}</h2>
           />
 
           {/* Period Selector */}
-          <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5">
+          <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
             <CardContent className="p-4">
               <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-end">
                 <div className="flex-1 grid grid-cols-2 gap-4">
@@ -1223,22 +1223,22 @@ ${hasVAT ? `<h2>${isDa ? 'Moms' : 'VAT'}</h2>
           {/* Current Period VAT Summary */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 lg:gap-4">
             {/* Output VAT */}
-            <Card className="stat-card card-hover-lift overflow-hidden">
-              <div className="bg-gradient-to-r from-[#0d9488]/8 to-transparent dark:from-[#0d9488]/15 px-4 pt-4 pb-3">
+            <Card className="stat-card overflow-hidden">
+              <div className="bg-gradient-to-r from-primary/8 to-transparent dark:from-primary/15 px-4 pt-4 pb-3">
                 <div className="flex items-center gap-2 mb-1">
-                  <TrendingUp className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+                  <TrendingUp className="h-4 w-4 text-primary dark:text-primary" />
                   <span className="text-xs font-medium text-gray-500 dark:text-gray-400">
                     {language === 'da' ? 'Udgående moms' : 'Output VAT'}
                   </span>
                 </div>
-                <p className="text-2xl font-bold text-[#0d9488] dark:text-[#2dd4bf] tabular-nums">
+                <p className="text-2xl font-bold text-primary dark:text-primary tabular-nums">
                   {tc(currentVatData?.outputVat ?? 0)}
                 </p>
               </div>
             </Card>
 
             {/* Input VAT */}
-            <Card className="stat-card card-hover-lift overflow-hidden">
+            <Card className="stat-card overflow-hidden">
               <div className="bg-gradient-to-r from-amber-500/8 to-transparent dark:from-amber-500/15 px-4 pt-4 pb-3">
                 <div className="flex items-center gap-2 mb-1">
                   <TrendingDown className="h-4 w-4 text-amber-600 dark:text-amber-400" />
@@ -1253,7 +1253,7 @@ ${hasVAT ? `<h2>${isDa ? 'Moms' : 'VAT'}</h2>
             </Card>
 
             {/* Net VAT Payable */}
-            <Card className="stat-card card-hover-lift overflow-hidden">
+            <Card className="stat-card overflow-hidden">
               <div className="bg-gradient-to-r from-emerald-500/8 to-transparent dark:from-emerald-500/15 px-4 pt-4 pb-3">
                 <div className="flex items-center gap-2 mb-1">
                   <BarChart3 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
@@ -1269,10 +1269,10 @@ ${hasVAT ? `<h2>${isDa ? 'Moms' : 'VAT'}</h2>
           </div>
 
           {/* Previous Submissions Table */}
-          <Card className="stat-card card-hover-lift border-0 shadow-lg">
+          <Card className="stat-card border-0 shadow-lg">
             <CardHeader className="pb-2">
               <CardTitle className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                <History className="h-5 w-5 text-[#0d9488]" />
+                <History className="h-5 w-5 text-primary" />
                 {language === 'da' ? 'Tidligere indberetninger' : 'Previous Submissions'}
               </CardTitle>
             </CardHeader>
@@ -1323,7 +1323,7 @@ ${hasVAT ? `<h2>${isDa ? 'Moms' : 'VAT'}</h2>
                           <TableCell className="py-2.5 px-3 text-sm font-medium text-gray-900 dark:text-white">
                             {sub.year} — {getPeriodLabel(sub.period)}
                           </TableCell>
-                          <TableCell className="py-2.5 px-3 text-sm text-right font-medium text-[#0d9488] dark:text-[#2dd4bf] tabular-nums">
+                          <TableCell className="py-2.5 px-3 text-sm text-right font-medium text-primary dark:text-primary tabular-nums">
                             {tc(sub.outputVat)}
                           </TableCell>
                           <TableCell className="py-2.5 px-3 text-sm text-right font-medium text-amber-600 dark:text-amber-400 tabular-nums">
@@ -1364,7 +1364,7 @@ ${hasVAT ? `<h2>${isDa ? 'Moms' : 'VAT'}</h2>
                                   href={sub.deepLink}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 text-xs text-[#0d9488] hover:text-[#0d7c66] dark:text-[#2dd4bf] dark:hover:text-[#5eead4] font-medium transition-colors"
+                                  className="inline-flex items-center gap-1 text-xs text-primary hover:text-[#0d7c66] dark:text-primary dark:hover:text-[#5eead4] font-medium transition-colors"
                                   title={language === 'da' ? 'Godkend i TastSelv Erhverv med MitID' : 'Approve in TastSelv Erhverv with MitID'}
                                 >
                                   <ExternalLink className="h-3 w-3" />
@@ -1405,7 +1405,7 @@ ${hasVAT ? `<h2>${isDa ? 'Moms' : 'VAT'}</h2>
                                 <Button
                                   size="sm"
                                   variant="ghost"
-                                  className="h-6 px-2 text-xs gap-1 text-[#0d9488] hover:text-[#0d7c66] dark:text-[#2dd4bf] dark:hover:text-[#5eead4]"
+                                  className="h-6 px-2 text-xs gap-1 text-primary hover:text-[#0d7c66] dark:text-primary dark:hover:text-[#5eead4]"
                                   disabled={fetchingReceiptFor === sub.id}
                                   onClick={() => handleDownloadReceiptPdf(sub.id, sub.year, sub.period)}
                                 >
@@ -1449,11 +1449,11 @@ ${hasVAT ? `<h2>${isDa ? 'Moms' : 'VAT'}</h2>
 
           {/* ═══ Deep Link Banner (shown after successful submission) ═══ */}
           {lastSubmissionResult?.status === 'SUBMITTED' && lastSubmissionResult?.deepLink && (
-            <Card className="stat-card border-[#0d9488]/30 bg-[#0d9488]/5 dark:bg-[#0d9488]/10">
+            <Card className="stat-card border-primary/30 bg-primary/5 dark:bg-primary/10">
               <CardContent className="p-4">
                 <div className="flex items-start gap-3">
-                  <div className="h-10 w-10 rounded-lg bg-[#0d9488]/15 flex items-center justify-center shrink-0">
-                    <ExternalLink className="h-5 w-5 text-[#0d9488]" />
+                  <div className="h-10 w-10 rounded-lg bg-primary/15 flex items-center justify-center shrink-0">
+                    <ExternalLink className="h-5 w-5 text-primary" />
                   </div>
                   <div className="flex-1">
                     <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-1">
@@ -1477,7 +1477,7 @@ ${hasVAT ? `<h2>${isDa ? 'Moms' : 'VAT'}</h2>
                       href={lastSubmissionResult.deepLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0d9488] hover:bg-[#0d7c66] text-white text-sm font-medium transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary hover:bg-[#0d7c66] text-white text-sm font-medium transition-colors"
                     >
                       <ExternalLink className="h-4 w-4" />
                       {language === 'da' ? 'Gå til TastSelv Erhverv' : 'Go to TastSelv Erhverv'}
@@ -1489,10 +1489,10 @@ ${hasVAT ? `<h2>${isDa ? 'Moms' : 'VAT'}</h2>
           )}
 
           {/* ═══ Moms pr. sats (VAT Breakdown Tables) — flyttet fra Momsafregning ═══ */}
-          <Card className="stat-card card-hover-lift">
+          <Card className="stat-card">
             <CardHeader>
               <CardTitle className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                <Calculator className="h-5 w-5 text-[#0d9488]" />
+                <Calculator className="h-5 w-5 text-primary" />
                 {language === 'da' ? 'Moms pr. sats' : 'VAT per Rate'}
               </CardTitle>
             </CardHeader>
@@ -1502,7 +1502,7 @@ ${hasVAT ? `<h2>${isDa ? 'Moms' : 'VAT'}</h2>
                   {/* Output VAT Table */}
                   {outputVATBreakdown.length > 0 && (
                     <div>
-                      <h4 className="text-sm font-medium text-[#0d9488] dark:text-[#2dd4bf] mb-2 flex items-center gap-1">
+                      <h4 className="text-sm font-medium text-primary dark:text-primary mb-2 flex items-center gap-1">
                         <ArrowUpCircle className="h-4 w-4" />
                         {language === 'da' ? 'Udgående moms (salg)' : 'Output VAT (Sales)'}
                       </h4>
@@ -1521,7 +1521,7 @@ ${hasVAT ? `<h2>${isDa ? 'Moms' : 'VAT'}</h2>
                                   {item.code ? `${item.code} · ${item.rate}%` : `${item.rate}%`}
                                 </Badge>
                               </TableCell>
-                              <TableCell className="text-right py-2 w-[30%] font-medium text-[#0d9488] dark:text-[#2dd4bf]">
+                              <TableCell className="text-right py-2 w-[30%] font-medium text-primary dark:text-primary">
                                 {tc(item.netAmount)}
                               </TableCell>
                             </TableRow>
@@ -1567,7 +1567,7 @@ ${hasVAT ? `<h2>${isDa ? 'Moms' : 'VAT'}</h2>
                   <div className="pt-2 border-t border-gray-200 dark:border-gray-700 space-y-1 text-sm">
                     <div className="flex justify-between">
                       <span className="text-gray-600 dark:text-gray-400">{t('outputVAT')}:</span>
-                      <span className="font-medium text-[#0d9488] dark:text-[#2dd4bf]">{tc(vatTotals.outputVAT)}</span>
+                      <span className="font-medium text-primary dark:text-primary">{tc(vatTotals.outputVAT)}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-600 dark:text-gray-400">{t('inputVAT')}:</span>
@@ -1577,7 +1577,7 @@ ${hasVAT ? `<h2>${isDa ? 'Moms' : 'VAT'}</h2>
                       <span className="text-gray-900 dark:text-white">
                         {vatTotals.netPayable >= 0 ? t('toPay') : t('toRefund')}:
                       </span>
-                      <span className={vatTotals.netPayable >= 0 ? 'text-green-600 dark:text-green-400' : 'text-[#0d9488] dark:text-[#2dd4bf]'}>
+                      <span className={vatTotals.netPayable >= 0 ? 'text-green-600 dark:text-green-400' : 'text-primary dark:text-primary'}>
                         {tc(Math.abs(vatTotals.netPayable))}
                       </span>
                     </div>
@@ -1616,25 +1616,25 @@ ${hasVAT ? `<h2>${isDa ? 'Moms' : 'VAT'}</h2>
 
                 return (
                   <Collapsible key={entry.year}>
-                    <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5 overflow-hidden">
+                    <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5 overflow-hidden">
                       {/* ── Header row ── */}
                       <CollapsibleTrigger asChild>
                         <CardHeader className="cursor-pointer hover:bg-gray-50/50 dark:hover:bg-white/[0.02] transition-colors pb-3">
                           <div className="flex items-center justify-between gap-3 w-full">
                             <div className="flex items-center gap-3 min-w-0">
-                              <div className={`h-10 w-10 rounded-xl flex items-center justify-center shrink-0 ${hasFinancial ? 'bg-[#0d9488]/10' : 'bg-gray-100 dark:bg-gray-800'}`}>
-                                <BarChart3 className={`h-5 w-5 ${hasFinancial ? 'text-[#0d9488] dark:text-[#2dd4bf]' : 'text-gray-400 dark:text-gray-500'}`} />
+                              <div className={`h-10 w-10 rounded-xl flex items-center justify-center shrink-0 ${hasFinancial ? 'bg-primary/10' : 'bg-gray-100 dark:bg-gray-800'}`}>
+                                <BarChart3 className={`h-5 w-5 ${hasFinancial ? 'text-primary dark:text-primary' : 'text-gray-400 dark:text-gray-500'}`} />
                               </div>
                               <div className="min-w-0">
                                 <CardTitle className="text-base font-bold text-gray-900 dark:text-white flex flex-wrap items-center gap-2">
                                   {isDa ? `Årsregnskab ${entry.year}` : `Annual Report ${entry.year}`}
                                   {hasFinancial && hasVAT && (
-                                    <Badge className="bg-[#0d9488]/10 text-[#0d9488] dark:bg-[#2dd4bf]/10 dark:text-[#2dd4bf] border-[#0d9488]/20 text-[10px]">
+                                    <Badge className="bg-primary/10 text-primary dark:bg-primary/10 dark:text-primary border-primary/20 text-[10px]">
                                       {isDa ? 'Årsregnskab + Moms' : 'Report + VAT'}
                                     </Badge>
                                   )}
                                   {hasFinancial && !hasVAT && (
-                                    <Badge className="bg-[#0d9488]/10 text-[#0d9488] dark:bg-[#2dd4bf]/10 dark:text-[#2dd4bf] border-[#0d9488]/20 text-[10px]">
+                                    <Badge className="bg-primary/10 text-primary dark:bg-primary/10 dark:text-primary border-primary/20 text-[10px]">
                                       {isDa ? 'Årsregnskab' : 'Annual Report'}
                                     </Badge>
                                   )}
@@ -1729,7 +1729,7 @@ ${hasVAT ? `<h2>${isDa ? 'Moms' : 'VAT'}</h2>
                                   {hasVAT && (
                                     <div className="rounded-lg bg-white dark:bg-white/[0.03] border border-gray-100 dark:border-white/5 p-2.5 text-center">
                                       <p className="text-[10px] text-gray-400 uppercase tracking-wide">{isDa ? 'Net moms' : 'Net VAT'}</p>
-                                      <p className="text-sm font-bold text-[#0d9488] dark:text-[#2dd4bf] tabular-nums">{tc(netVAT)}</p>
+                                      <p className="text-sm font-bold text-primary dark:text-primary tabular-nums">{tc(netVAT)}</p>
                                     </div>
                                   )}
                                   <div className="rounded-lg bg-white dark:bg-white/[0.03] border border-gray-100 dark:border-white/5 p-2.5 text-center">
@@ -1776,7 +1776,7 @@ ${hasVAT ? `<h2>${isDa ? 'Moms' : 'VAT'}</h2>
               })}
             </div>
           ) : (
-            <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5">
+            <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
               <CardContent className="py-12 text-center">
                 <History className="h-10 w-10 mb-3 mx-auto opacity-50 text-gray-400" />
                 <p className="text-sm text-gray-500 dark:text-gray-400">

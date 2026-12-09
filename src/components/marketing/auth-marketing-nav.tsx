@@ -29,7 +29,7 @@ export function AuthMarketingNav() {
         <a
           key={link.href}
           href={link.href}
-          className="px-2.5 sm:px-3 py-1.5 rounded-lg text-[12px] sm:text-[13px] font-medium text-gray-500 hover:text-[#0d9488] hover:bg-[#0d9488]/5 transition-all duration-150"
+          className="px-2.5 sm:px-3 py-1.5 rounded-lg text-[12px] sm:text-[13px] font-medium text-gray-500 hover:text-primary hover:bg-primary/5 transition-all duration-150"
         >
           {link.label}
         </a>

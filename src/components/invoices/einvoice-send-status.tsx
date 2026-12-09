@@ -367,7 +367,7 @@ export function EInvoiceSendStatus({ invoiceId }: EInvoiceSendStatusProps) {
       <Card className="stat-card border-0 shadow-lg">
         <CardContent className="p-4 lg:p-6">
           <div className="flex items-center justify-center py-8">
-            <Loader2 className="h-5 w-5 text-[#0d9488] animate-spin" />
+            <Loader2 className="h-5 w-5 text-primary animate-spin" />
           </div>
         </CardContent>
       </Card>

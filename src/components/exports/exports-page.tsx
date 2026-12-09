@@ -741,7 +741,7 @@ export function ExportsPage({ user }: ExportsPageProps) {
         <label className="text-xs font-medium text-gray-500 dark:text-gray-400">{t('saftPeriodType')}</label>
         <Select value={pType} onValueChange={onTypeChange}>
           <SelectTrigger className="w-44 bg-white dark:bg-[#1a1f1e] border-gray-200 dark:border-gray-700">
-            <CalendarDays className="h-4 w-4 text-[#0d9488] mr-2" />
+            <CalendarDays className="h-4 w-4 text-primary mr-2" />
             <SelectValue />
           </SelectTrigger>
           <SelectContent className="bg-white dark:bg-[#1a1f1e]">
@@ -815,7 +815,7 @@ export function ExportsPage({ user }: ExportsPageProps) {
             <Popover>
               <PopoverTrigger asChild>
                 <Button variant="outline" className="w-36 justify-start text-left font-normal bg-white dark:bg-[#1a1f1e] border-gray-200 dark:border-gray-700">
-                  <Calendar className="mr-2 h-4 w-4 text-[#0d9488]" />
+                  <Calendar className="mr-2 h-4 w-4 text-primary" />
                   {pCustomFrom ? format(pCustomFrom, DK_DATE_SHORT, { locale: da }) : '...'}
                 </Button>
               </PopoverTrigger>
@@ -834,7 +834,7 @@ export function ExportsPage({ user }: ExportsPageProps) {
             <Popover>
               <PopoverTrigger asChild>
                 <Button variant="outline" className="w-36 justify-start text-left font-normal bg-white dark:bg-[#1a1f1e] border-gray-200 dark:border-gray-700">
-                  <Calendar className="mr-2 h-4 w-4 text-[#0d9488]" />
+                  <Calendar className="mr-2 h-4 w-4 text-primary" />
                   {pCustomTo ? format(pCustomTo, DK_DATE_SHORT, { locale: da }) : '...'}
                 </Button>
               </PopoverTrigger>
@@ -858,7 +858,7 @@ export function ExportsPage({ user }: ExportsPageProps) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="h-10 w-10 animate-spin text-[#0d9488]" />
+          <Loader2 className="h-10 w-10 animate-spin text-primary" />
           <p className="text-gray-500 dark:text-gray-400">{t('loading')}</p>
         </div>
       </div>
@@ -877,7 +877,7 @@ export function ExportsPage({ user }: ExportsPageProps) {
         <CardContent className="p-4 pb-2 lg:pb-4">
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
             <div className="flex items-center gap-4">
-              <Calendar className="h-5 w-5 text-[#0d9488]" />
+              <Calendar className="h-5 w-5 text-primary" />
               <div className="space-y-3">
                 {renderPeriodSelector(
                   periodType, periodYear, periodMonth, periodQuarter,
@@ -889,17 +889,17 @@ export function ExportsPage({ user }: ExportsPageProps) {
             </div>
           </div>
           <div className="mt-2 ml-9">
-            <p className="text-sm font-semibold text-[#0d9488]">{mainPeriodLabel}</p>
+            <p className="text-sm font-semibold text-primary">{mainPeriodLabel}</p>
           </div>
         </CardContent>
       </Card>
 
       {/* SAF-T Export - Featured */}
-      <Card className="relative overflow-hidden border-2 border-[#0d9488]/20 dark:border-[#0d9488]/30 shadow-xl">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-[#0d9488]/10 to-[#0d9488]/5 rounded-full blur-3xl transform translate-x-1/3 -translate-y-1/3" />
+      <Card className="relative overflow-hidden border-2 border-primary/20 dark:border-primary/30 shadow-xl">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-primary/10 to-primary/5 rounded-full blur-3xl transform translate-x-1/3 -translate-y-1/3" />
         <CardContent className="relative p-4 sm:p-6">
           <div className="flex flex-col lg:flex-row lg:items-start gap-4 lg:gap-6">
-            <div className="h-16 w-16 rounded-2xl bg-gradient-to-br from-[#0d9488] to-[#0d9488] flex items-center justify-center shrink-0 shadow-lg">
+            <div className="h-16 w-16 rounded-2xl bg-gradient-to-br from-primary to-primary flex items-center justify-center shrink-0 shadow-lg">
               <Shield className="h-8 w-8 text-white" />
             </div>
             <div className="flex-1 min-w-0">
@@ -907,7 +907,7 @@ export function ExportsPage({ user }: ExportsPageProps) {
                 <h3 className="text-xl font-bold text-gray-900 dark:text-white">
                   {t('saftExport')}
                 </h3>
-                <Badge className="bg-[#0d9488]/10 text-[#0d9488] border-[#0d9488]/20">
+                <Badge className="bg-primary/10 text-primary border-primary/20">
                   {t('officialFormat')}
                 </Badge>
               </div>
@@ -981,7 +981,7 @@ export function ExportsPage({ user }: ExportsPageProps) {
                   )
                 ) : (
                   <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
-                    <Clock className="h-4 w-4 text-[#0d9488]" />
+                    <Clock className="h-4 w-4 text-primary" />
                     {effectiveSaftLabel}
                   </div>
                 )}
@@ -1003,7 +1003,7 @@ export function ExportsPage({ user }: ExportsPageProps) {
                   <DialogContent className="bg-white dark:bg-[#1a1f1e] max-w-5xl max-h-[90vh] overflow-hidden flex flex-col">
                     <DialogHeader className="shrink-0">
                       <DialogTitle className="flex items-center gap-2 text-xl dark:text-white">
-                        <Shield className="h-5 w-5 text-[#0d9488]" />
+                        <Shield className="h-5 w-5 text-primary" />
                         {t('saftFileGeneration')}
                       </DialogTitle>
                       <DialogDescription className="dark:text-gray-400">
@@ -1018,9 +1018,9 @@ export function ExportsPage({ user }: ExportsPageProps) {
                     {/* Step: Select */}
                     {saftStep === 'select' && (
                       <div className="space-y-6 py-4">
-                        <div className="bg-gradient-to-br from-[#0d9488]/5 to-[#0d9488]/5 dark:from-[#0d9488]/10 dark:to-[#0d9488]/10 rounded-xl p-4 sm:p-6 border border-[#0d9488]/20">
+                        <div className="bg-gradient-to-br from-primary/5 to-primary/5 dark:from-primary/10 dark:to-primary/10 rounded-xl p-4 sm:p-6 border border-primary/20">
                           <h4 className="font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-                            <Sparkles className="h-4 w-4 text-[#0d9488]" />
+                            <Sparkles className="h-4 w-4 text-primary" />
                             {t('readyToGenerate')}
                           </h4>
                           <div className="grid grid-cols-2 gap-4 text-sm">
@@ -1046,7 +1046,7 @@ export function ExportsPage({ user }: ExportsPageProps) {
                         </div>
 
                         <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
-                          <CheckCircle2 className="h-4 w-4 text-[#0d9488]" />
+                          <CheckCircle2 className="h-4 w-4 text-primary" />
                           {t('compliantWith')}
                         </div>
 
@@ -1067,7 +1067,7 @@ export function ExportsPage({ user }: ExportsPageProps) {
                     {(saftStep === 'validating' || saftStep === 'generating') && (
                       <div className="space-y-6 py-8">
                         <div className="text-center">
-                          <div className="inline-flex items-center justify-center h-16 w-16 rounded-full bg-gradient-to-br from-[#0d9488] to-[#0d9488] mb-4">
+                          <div className="inline-flex items-center justify-center h-16 w-16 rounded-full bg-gradient-to-br from-primary to-primary mb-4">
                             <Loader2 className="h-8 w-8 text-white animate-spin" />
                           </div>
                           <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
@@ -1095,13 +1095,13 @@ export function ExportsPage({ user }: ExportsPageProps) {
                             saftValidation.hasErrors 
                               ? 'bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800' 
                               : saftValidation.hasWarnings
-                                ? 'bg-[#0d9488]/5 dark:bg-[#0d9488]/10 border border-[#0d9488]/20'
+                                ? 'bg-primary/5 dark:bg-primary/10 border border-primary/20'
                                 : 'bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800'
                           }`}>
                             {saftValidation.hasErrors ? (
                               <XCircle className="h-5 w-5 text-red-500 shrink-0" />
                             ) : saftValidation.hasWarnings ? (
-                              <Info className="h-5 w-5 text-[#0d9488] shrink-0" />
+                              <Info className="h-5 w-5 text-primary shrink-0" />
                             ) : (
                               <CheckCircle className="h-5 w-5 text-green-500 shrink-0" />
                             )}
@@ -1110,7 +1110,7 @@ export function ExportsPage({ user }: ExportsPageProps) {
                                 saftValidation.hasErrors 
                                   ? 'text-red-700 dark:text-red-400' 
                                   : saftValidation.hasWarnings
-                                    ? 'text-[#0d9488] dark:text-[#2dd4bf]'
+                                    ? 'text-primary dark:text-primary'
                                     : 'text-green-700 dark:text-green-400'
                               }`}>
                                 {saftValidation.hasErrors 
@@ -1140,7 +1140,7 @@ export function ExportsPage({ user }: ExportsPageProps) {
                                 <Button
                                   size="sm"
                                   onClick={downloadSAFT}
-                                  className="h-7 gap-1.5 text-xs bg-[#0d9488] hover:bg-[#0d9488]/90 text-white"
+                                  className="h-7 gap-1.5 text-xs bg-primary hover:bg-primary/90 text-white"
                                 >
                                   <Download className="h-3 w-3" />
                                   {language === 'da' ? 'Download .xml' : 'Download .xml'}
@@ -1172,7 +1172,7 @@ export function ExportsPage({ user }: ExportsPageProps) {
                     {/* Step: Complete */}
                     {saftStep === 'complete' && (
                       <div className="space-y-6 py-8 text-center">
-                        <div className="inline-flex items-center justify-center h-16 w-16 rounded-full bg-gradient-to-br from-[#0d9488] to-[#0d9488] mb-4">
+                        <div className="inline-flex items-center justify-center h-16 w-16 rounded-full bg-gradient-to-br from-primary to-primary mb-4">
                           <CheckCircle className="h-8 w-8 text-white" />
                         </div>
                         <h4 className="text-lg font-semibold text-gray-900 dark:text-white">
@@ -1231,7 +1231,7 @@ export function ExportsPage({ user }: ExportsPageProps) {
           <CardContent className="p-4 sm:p-6 flex flex-col h-full">
             <div className="flex items-start gap-4 flex-1">
               <div className="h-12 w-12 rounded-xl stat-icon-emerald flex items-center justify-center shrink-0">
-                <FileSpreadsheet className="h-6 w-6 text-[#0d9488]" />
+                <FileSpreadsheet className="h-6 w-6 text-primary" />
               </div>
               <div className="flex-1 min-w-0">
                 <h3 className="font-semibold text-gray-900 dark:text-white">
@@ -1265,7 +1265,7 @@ export function ExportsPage({ user }: ExportsPageProps) {
           <CardContent className="p-4 sm:p-6 flex flex-col h-full">
             <div className="flex items-start gap-4 flex-1">
               <div className="h-12 w-12 rounded-xl stat-icon-blue flex items-center justify-center shrink-0">
-                <FileText className="h-6 w-6 text-[#2dd4bf]" />
+                <FileText className="h-6 w-6 text-primary" />
               </div>
               <div className="flex-1 min-w-0">
                 <h3 className="font-semibold text-gray-900 dark:text-white">
@@ -1299,7 +1299,7 @@ export function ExportsPage({ user }: ExportsPageProps) {
           <CardContent className="p-4 sm:p-6 flex flex-col h-full">
             <div className="flex items-start gap-4 flex-1">
               <div className="h-12 w-12 rounded-xl stat-icon-violet flex items-center justify-center shrink-0">
-                <Archive className="h-6 w-6 text-[#0d9488]" />
+                <Archive className="h-6 w-6 text-primary" />
               </div>
               <div className="flex-1 min-w-0">
                 <h3 className="font-semibold text-gray-900 dark:text-white">

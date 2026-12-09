@@ -420,9 +420,9 @@ export function MasonryLayout({
                 return (
                   <div
                     key="__placeholder__"
-                    className="border-2 border-dashed border-[#0d9488]/50 rounded-xl bg-[#0d9488]/5 dark:bg-[#0d9488]/10 flex items-center justify-center min-h-[120px] animate-pulse"
+                    className="border-2 border-dashed border-primary/50 rounded-xl bg-primary/5 dark:bg-primary/10 flex items-center justify-center min-h-[120px] animate-pulse"
                   >
-                    <div className="flex flex-col items-center gap-2 text-[#0d9488]/60 dark:text-[#2dd4bf]/60">
+                    <div className="flex flex-col items-center gap-2 text-primary/60 dark:text-primary/60">
                       <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                       </svg>

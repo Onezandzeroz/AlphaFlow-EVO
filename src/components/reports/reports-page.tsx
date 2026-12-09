@@ -442,7 +442,7 @@ export function ReportsPage({ user }: ReportsPageProps) {
         action={
           <Button
             onClick={handleRefresh}
-            className="bg-[#0d9488] hover:bg-[#0f766e] text-white border border-[#0d9488] gap-2 font-medium transition-all lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm"
+            className="bg-primary hover:bg-[#0f766e] text-white border border-primary gap-2 font-medium transition-all lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm"
           >
             {isLoadingIncome || isLoadingBalance ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -487,7 +487,7 @@ export function ReportsPage({ user }: ReportsPageProps) {
               <div className="col-span-2 sm:col-span-1">
                 <Button
                   onClick={handleRefresh}
-                  className="w-full gap-2 bg-[#0d9488] hover:bg-[#0f766e] text-white font-medium"
+                  className="w-full gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium"
                 >
                   {isLoadingIncome || isLoadingBalance ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -519,7 +519,7 @@ export function ReportsPage({ user }: ReportsPageProps) {
                 </p>
               </div>
               <div className="h-9 w-9 sm:h-12 sm:w-12 rounded-full stat-icon-primary flex items-center justify-center">
-                <TrendingUp className="h-4 w-4 sm:h-6 sm:w-6 text-[#0d9488] dark:text-[#2dd4bf]" />
+                <TrendingUp className="h-4 w-4 sm:h-6 sm:w-6 text-primary dark:text-primary" />
               </div>
             </div>
             <div className="mt-1.5 sm:mt-3 flex items-center text-xs sm:text-sm text-gray-500 dark:text-gray-400">
@@ -673,13 +673,13 @@ export function ReportsPage({ user }: ReportsPageProps) {
             </SelectContent>
           </Select>
           {activeTab === 'income-statement' && incomeData && (
-            <Button onClick={handleExportIncomeCSV} className="w-full gap-2 bg-[#0d9488] hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-[#0d9488]/20 transition-all">
+            <Button onClick={handleExportIncomeCSV} className="w-full gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-primary/20 transition-all">
               <Download className="h-4 w-4" />
               {language === 'da' ? 'Eksporter CSV' : 'Export CSV'}
             </Button>
           )}
           {activeTab === 'balance-sheet' && balanceData && (
-            <Button onClick={handleExportBalanceCSV} className="w-full gap-2 bg-[#0d9488] hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-[#0d9488]/20 transition-all">
+            <Button onClick={handleExportBalanceCSV} className="w-full gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-primary/20 transition-all">
               <Download className="h-4 w-4" />
               {language === 'da' ? 'Eksporter CSV' : 'Export CSV'}
             </Button>
@@ -698,13 +698,13 @@ export function ReportsPage({ user }: ReportsPageProps) {
             </TabsTrigger>
           </TabsList>
           {activeTab === 'income-statement' && incomeData && (
-            <Button onClick={handleExportIncomeCSV} className="gap-2 bg-[#0d9488] hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-[#0d9488]/20 transition-all">
+            <Button onClick={handleExportIncomeCSV} className="gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-primary/20 transition-all">
               <Download className="h-4 w-4" />
               {language === 'da' ? 'Eksporter CSV' : 'Export CSV'}
             </Button>
           )}
           {activeTab === 'balance-sheet' && balanceData && (
-            <Button onClick={handleExportBalanceCSV} className="gap-2 bg-[#0d9488] hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-[#0d9488]/20 transition-all">
+            <Button onClick={handleExportBalanceCSV} className="gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-primary/20 transition-all">
               <Download className="h-4 w-4" />
               {language === 'da' ? 'Eksporter CSV' : 'Export CSV'}
             </Button>
@@ -722,16 +722,16 @@ export function ReportsPage({ user }: ReportsPageProps) {
                     <div className="absolute bottom-1 left-4 w-28 h-20 rounded-lg bg-gray-150 dark:bg-gray-750 border border-gray-200 dark:border-gray-700 transform rotate-1" />
                     <div className="absolute bottom-2 left-6 w-28 h-20 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden">
                       <div className="p-2.5">
-                        <div className="w-12 h-1.5 rounded bg-[#0d9488]/30 mb-2" />
+                        <div className="w-12 h-1.5 rounded bg-primary/30 mb-2" />
                         <div className="w-16 h-1 rounded bg-gray-200 dark:bg-gray-700 mb-1.5" />
                         <div className="w-14 h-1 rounded bg-gray-200 dark:bg-gray-700 mb-1.5" />
                         <div className="w-full h-px bg-gray-100 dark:bg-gray-700 my-1.5" />
                         <div className="flex justify-end">
-                          <div className="w-8 h-1.5 rounded bg-[#0d9488]/40" />
+                          <div className="w-8 h-1.5 rounded bg-primary/40" />
                         </div>
                       </div>
                     </div>
-                    <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-gradient-to-br from-[#0d9488] to-[#2dd4bf] flex items-center justify-center shadow-lg">
+                    <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-gradient-to-br from-primary to-primary flex items-center justify-center shadow-lg">
                       <FileText className="h-4 w-4 text-white" />
                     </div>
                   </div>
@@ -775,7 +775,7 @@ export function ReportsPage({ user }: ReportsPageProps) {
               <CardHeader className="pb-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2 flex-wrap">
-                    <FileText className="h-5 w-5 text-[#0d9488]" />
+                    <FileText className="h-5 w-5 text-primary" />
                     {language === 'da' ? 'Resultatopgørelse' : 'Income Statement'}
                     <Badge variant="outline" className="text-xs font-normal">
                       {incomeData.period.from} — {incomeData.period.to}
@@ -906,9 +906,9 @@ export function ReportsPage({ user }: ReportsPageProps) {
                       </TableRow>
 
                       {/* ── Operating Result ── */}
-                      <TableRow className="bg-[#e6f7f3] dark:bg-[#0d9488]/10 hover:bg-[#e6f7f3] dark:hover:bg-[#0d9488]/10">
+                      <TableRow className="bg-[#e6f7f3] dark:bg-primary/10 hover:bg-[#e6f7f3] dark:hover:bg-primary/10">
                         <TableCell className="font-bold text-gray-900 dark:text-white text-sm sm:text-base">
-                          <span className="flex items-center gap-2 text-[#0d9488] dark:text-[#2dd4bf]">
+                          <span className="flex items-center gap-2 text-primary dark:text-primary">
                             <span className="w-2 h-2 rounded-full bg-current" />
                             {language === 'da' ? 'Driftsresultat (EBIT)' : 'Operating Result (EBIT)'}
                           </span>
@@ -995,16 +995,16 @@ export function ReportsPage({ user }: ReportsPageProps) {
                     <div className="absolute bottom-1 left-4 w-28 h-20 rounded-lg bg-gray-150 dark:bg-gray-750 border border-gray-200 dark:border-gray-700 transform rotate-1" />
                     <div className="absolute bottom-2 left-6 w-28 h-20 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden">
                       <div className="p-2.5">
-                        <div className="w-12 h-1.5 rounded bg-[#0d9488]/30 mb-2" />
+                        <div className="w-12 h-1.5 rounded bg-primary/30 mb-2" />
                         <div className="w-16 h-1 rounded bg-gray-200 dark:bg-gray-700 mb-1.5" />
                         <div className="w-14 h-1 rounded bg-gray-200 dark:bg-gray-700 mb-1.5" />
                         <div className="w-full h-px bg-gray-100 dark:bg-gray-700 my-1.5" />
                         <div className="flex justify-end">
-                          <div className="w-8 h-1.5 rounded bg-[#0d9488]/40" />
+                          <div className="w-8 h-1.5 rounded bg-primary/40" />
                         </div>
                       </div>
                     </div>
-                    <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-gradient-to-br from-[#0d9488] to-[#2dd4bf] flex items-center justify-center shadow-lg">
+                    <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-gradient-to-br from-primary to-primary flex items-center justify-center shadow-lg">
                       <Scale className="h-4 w-4 text-white" />
                     </div>
                   </div>
@@ -1048,7 +1048,7 @@ export function ReportsPage({ user }: ReportsPageProps) {
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                    <Scale className="h-5 w-5 text-[#0d9488]" />
+                    <Scale className="h-5 w-5 text-primary" />
                     {language === 'da' ? 'Balance' : 'Balance Sheet'}
                     <Badge variant="outline" className="text-xs font-normal">
                       {language === 'da' ? 'Pr.' : 'As of'} {balanceData.asOf}
@@ -1336,9 +1336,9 @@ export function ReportsPage({ user }: ReportsPageProps) {
                       </TableRow>
 
                       {/* ── Total Liabilities + Equity ── */}
-                      <TableRow className="bg-[#e6f7f3] dark:bg-[#0d9488]/10 hover:bg-[#e6f7f3] dark:hover:bg-[#0d9488]/10 font-bold">
+                      <TableRow className="bg-[#e6f7f3] dark:bg-primary/10 hover:bg-[#e6f7f3] dark:hover:bg-primary/10 font-bold">
                         <TableCell className="text-gray-900 dark:text-white text-sm sm:text-base">
-                          <span className="flex items-center gap-2 text-[#0d9488] dark:text-[#2dd4bf]">
+                          <span className="flex items-center gap-2 text-primary dark:text-primary">
                             {language === 'da' ? 'TOTAL PASSIVER + EGENKAPITAL' : 'TOTAL LIABILITIES + EQUITY'}
                           </span>
                         </TableCell>
@@ -1385,7 +1385,7 @@ export function ReportsPage({ user }: ReportsPageProps) {
       <Card className="info-box-primary">
         <CardContent className="p-4">
           <div className="flex items-start gap-3">
-            <Info className="h-5 w-5 shrink-0 mt-0.5 text-[#0d9488] dark:text-[#2dd4bf]" />
+            <Info className="h-5 w-5 shrink-0 mt-0.5 text-primary dark:text-primary" />
             <div className="text-sm text-gray-700 dark:text-gray-300 space-y-1">
               <p>
                 {language === 'da'
@@ -1412,16 +1412,16 @@ export function ReportsPage({ user }: ReportsPageProps) {
               <div className="absolute bottom-1 left-4 w-28 h-20 rounded-lg bg-gray-150 dark:bg-gray-750 border border-gray-200 dark:border-gray-700 transform rotate-1" />
               <div className="absolute bottom-2 left-6 w-28 h-20 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden">
                 <div className="p-2.5">
-                  <div className="w-12 h-1.5 rounded bg-[#0d9488]/30 mb-2" />
+                  <div className="w-12 h-1.5 rounded bg-primary/30 mb-2" />
                   <div className="w-16 h-1 rounded bg-gray-200 dark:bg-gray-700 mb-1.5" />
                   <div className="w-14 h-1 rounded bg-gray-200 dark:bg-gray-700 mb-1.5" />
                   <div className="w-full h-px bg-gray-100 dark:bg-gray-700 my-1.5" />
                   <div className="flex justify-end">
-                    <div className="w-8 h-1.5 rounded bg-[#0d9488]/40" />
+                    <div className="w-8 h-1.5 rounded bg-primary/40" />
                   </div>
                 </div>
               </div>
-              <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-gradient-to-br from-[#0d9488] to-[#2dd4bf] flex items-center justify-center shadow-lg">
+              <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-gradient-to-br from-primary to-primary flex items-center justify-center shadow-lg">
                 <BarChart3 className="h-4 w-4 text-white" />
               </div>
             </div>

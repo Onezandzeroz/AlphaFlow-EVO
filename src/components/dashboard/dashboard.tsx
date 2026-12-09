@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useMemo, useRef, type ReactNode } from 'react';
+import { CHART_TOOLTIP_CONTENT_STYLE } from '@/components/shared/chart-tooltip';
 import { User, useAuthStore } from '@/lib/auth-store';
 import { useTranslation } from '@/lib/use-translation';
 import { getRelativeDate } from '@/lib/date-utils';
@@ -206,16 +207,14 @@ interface DashboardProps {
 
 // ─── Constants ────────────────────────────────────────────────────
 
-const COLORS = ['#0d9488', '#7c9a82', '#d4915c', '#6366f1', '#c9928f', '#7dabb5'];
-const VAT_OUTPUT_COLORS = ['#0d9488', '#7c9a82', '#c9a87c', '#9490e8', '#c9928f', '#7dabb5'];
-const VAT_INPUT_COLORS = ['#c9a87c', '#5eead4', '#6a66d8', '#8a6644', '#0f766e', '#d4a574'];
+// Chart series colors follow the DS 2.0 ramp via CSS vars (DESIGN-SYSTEM
+// §3.1) — theme-aware: slices/strokes re-resolve per light/dark. Recharts
+// props accept var() (presentation attributes resolve in modern browsers).
+const COLORS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)'];
+const VAT_OUTPUT_COLORS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)'];
+const VAT_INPUT_COLORS = ['var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)', 'var(--chart-1)', 'var(--chart-2)'];
 
-const chartTooltipStyle = {
-  backgroundColor: 'rgba(0, 0, 0, 0.9)',
-  border: 'none',
-  borderRadius: '8px',
-  color: 'white',
-};
+const chartTooltipStyle = CHART_TOOLTIP_CONTENT_STYLE;
 
 
 // ─── Label helpers ────────────────────────────────────────────────
@@ -786,9 +785,9 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
         icon: Zap,
         done: hasEInvoiceSetup,
         action: () => onNavigate?.('settings-edelivery'),
-        gradient: 'from-[#0d9488] to-[#2dd4bf]',
+        gradient: 'from-primary to-primary',
         iconBg: 'bg-[#f0fdfa] dark:bg-[#042f2e]',
-        iconColor: 'text-[#0d9488] dark:text-[#2dd4bf]',
+        iconColor: 'text-primary dark:text-primary',
         completeGradient: 'from-[#22c55e] to-[#4ade80]',
       });
     }
@@ -1093,7 +1092,7 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
       },
       EQUITY: {
         label: language === 'da' ? 'Egenkapital' : 'Equity',
-        className: 'bg-[#e6f7f3] text-[#0d9488] dark:bg-[#1a2e2b] dark:text-[#2dd4bf]',
+        className: 'bg-[#e6f7f3] text-primary dark:bg-[#1a2e2b] dark:text-primary',
       },
       REVENUE: {
         label: language === 'da' ? 'Indtægt' : 'Revenue',
@@ -1315,7 +1314,7 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="h-10 w-10 animate-spin text-[#0d9488]" />
+          <Loader2 className="h-10 w-10 animate-spin text-primary" />
           <p className="text-gray-500 dark:text-gray-400">{t('loading')}</p>
         </div>
       </div>
@@ -1332,10 +1331,10 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
       descDa: 'Registrér salg eller køb',
       descEn: 'Record a sale or purchase',
       icon: ArrowDownLeft,
-      color: 'text-[#0d9488] dark:text-[#2dd4bf]',
+      color: 'text-primary dark:text-primary',
       bgColor: 'bg-white dark:bg-[#1a2e2b]',
       iconBgColor: 'bg-[#ccfbf1] dark:bg-[#134e4a]',
-      hoverGradient: 'hover:from-[#0d9488] hover:to-[#0f766e] hover:text-white hover:border-[#0d9488]/50 dark:hover:from-[#2dd4bf] dark:hover:to-[#0d9488] dark:hover:border-[#2dd4bf]/50',
+      hoverGradient: 'hover:from-primary hover:to-[#0f766e] hover:text-white hover:border-primary/50 dark:hover:from-primary dark:hover:to-primary dark:hover:border-primary/50',
     },
     {
       key: 'invoices',
@@ -1417,7 +1416,7 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
       {isEmptyState && (
         <div className="space-y-4 sm:space-y-6">
           {/* Hero Section — welcome text + ambient video + demo button */}
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0d9488] via-[#14b8a6] to-[#5eead4] dark:from-[#0f766e] dark:via-[#0d6058] dark:to-[#0d9488] min-h-[180px] sm:min-h-[220px] text-white">
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary via-[#14b8a6] to-[#5eead4] dark:from-[#0f766e] dark:via-[#0d6058] dark:to-primary min-h-[180px] sm:min-h-[220px] text-white">
             {/* Background video — right half of banner, left edge faded to 0% */}
             <div className="absolute inset-y-0 right-0 w-1/2 overflow-hidden rounded-r-2xl">
               {onboardingVideoExists && (
@@ -1472,7 +1471,7 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
               <div className="shrink-0 flex items-end justify-center sm:justify-end pb-0">
                 <Button
                   variant="outline"
-                  className="gap-2 px-5 py-2.5 border-2 border-[#0d9488] bg-[#0d9488] hover:bg-[#0f766e] text-white font-semibold rounded-xl transition-all duration-300 lg:border-white/40 lg:bg-white/15 lg:backdrop-blur-md lg:hover:bg-white/25 lg:hover:border-white/60 shadow-lg shadow-black/20"
+                  className="gap-2 px-5 py-2.5 border-2 border-primary bg-primary hover:bg-[#0f766e] text-white font-semibold rounded-xl transition-all duration-300 lg:border-white/40 lg:bg-white/15 lg:backdrop-blur-md lg:hover:bg-white/25 lg:hover:border-white/60 shadow-lg shadow-black/20"
                   onClick={handleLoadDemoData}
                   disabled={isSeeding}
                 >
@@ -1630,7 +1629,7 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
             variant="ghost"
             size="sm"
             onClick={() => setIsDragMode(!isDragMode)}
-            className={`gap-1.5 text-xs font-medium shrink-0 h-8 px-3 ${isDragMode ? 'bg-[#0d9488]/10 text-[#0d9488] hover:bg-[#0d9488]/20 dark:bg-[#2dd4bf]/10 dark:text-[#2dd4bf] dark:hover:bg-[#2dd4bf]/20' : 'text-muted-foreground hover:text-foreground hover:bg-muted'}`}
+            className={`gap-1.5 text-xs font-medium shrink-0 h-8 px-3 ${isDragMode ? 'bg-primary/10 text-primary hover:bg-primary/20 dark:bg-primary/10 dark:text-primary dark:hover:bg-primary/20' : 'text-muted-foreground hover:text-foreground hover:bg-muted'}`}
           >
             <GripVertical className="h-3.5 w-3.5" />
             {isDragMode ? (language === 'da' ? 'Færdig' : 'Done') : (language === 'da' ? 'Flyt' : 'Move')}
@@ -1696,9 +1695,9 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
           {/* ─── KPI Revenue (Omsætning) ─────────────────────────── */}
           {isWidgetVisible('kpi-revenue') && (
           <div data-widget-id="kpi-revenue">
-              <Card className="stat-card card-hover-lift overflow-hidden">
+              <Card className="stat-card overflow-hidden">
                 {/* Header with total */}
-                <div className="bg-gradient-to-r from-green-500/8 to-transparent dark:from-green-500/15 px-4 sm:px-5 pt-4 pb-3">
+                <div className="border-b border-border px-4 sm:px-5 pt-4 pb-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <div className="h-8 w-8 rounded-lg bg-green-500/10 flex items-center justify-center">
@@ -1737,7 +1736,7 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
                     <div className="h-[50px]">
                       <ResponsiveContainer width="100%" height="100%">
                         <AreaChart data={monthlyRevenueChart.slice(-6)}>
-                          <Area type="linear" dataKey="revenue" stroke="#7c9a82" fill="#7c9a82" fillOpacity={0.15} strokeWidth={2} dot={false} />
+                          <Area type="linear" dataKey="revenue" stroke="var(--chart-1)" fill="var(--chart-1)" fillOpacity={0.15} strokeWidth={2} dot={false} />
                         </AreaChart>
                       </ResponsiveContainer>
                     </div>
@@ -1754,14 +1753,14 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
           {/* ─── KPI Operating Result (Driftsresultat) ──────────────── */}
           {isWidgetVisible('kpi-operating-result') && (
           <div data-widget-id="kpi-operating-result">
-              <Card className="stat-card card-hover-lift overflow-hidden">
+              <Card className="stat-card overflow-hidden">
                 {/* Header with total */}
-                <div className={`bg-gradient-to-r ${incomeStatement && incomeStatement.operatingResult >= 0 ? 'from-[#0d9488]/8 to-transparent dark:from-[#0d9488]/15' : 'from-red-500/8 to-transparent dark:from-red-500/15'} px-4 sm:px-5 pt-4 pb-3`}>
+                <div className={`bg-gradient-to-r ${incomeStatement && incomeStatement.operatingResult >= 0 ? 'from-primary/8 to-transparent dark:from-primary/15' : 'from-red-500/8 to-transparent dark:from-red-500/15'} px-4 sm:px-5 pt-4 pb-3`}>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <div className={`h-8 w-8 rounded-lg flex items-center justify-center ${incomeStatement && incomeStatement.operatingResult >= 0 ? 'bg-[#0d9488]/10' : 'bg-red-500/10'}`}>
+                      <div className={`h-8 w-8 rounded-lg flex items-center justify-center ${incomeStatement && incomeStatement.operatingResult >= 0 ? 'bg-primary/10' : 'bg-red-500/10'}`}>
                         {incomeStatement && incomeStatement.operatingResult >= 0
-                          ? <Scale className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+                          ? <Scale className="h-4 w-4 text-primary dark:text-primary" />
                           : <TrendingDown className="h-4 w-4 text-red-600 dark:text-red-400" />
                         }
                       </div>
@@ -1782,7 +1781,7 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
                       </Badge>
                     )}
                   </div>
-                  <p className={`text-xl sm:text-2xl font-bold mt-1.5 tabular-nums ${incomeStatement && incomeStatement.operatingResult >= 0 ? 'text-[#0d9488] dark:text-[#2dd4bf]' : 'text-red-600 dark:text-red-400'}`}>
+                  <p className={`text-xl sm:text-2xl font-bold mt-1.5 tabular-nums ${incomeStatement && incomeStatement.operatingResult >= 0 ? 'text-primary dark:text-primary' : 'text-red-600 dark:text-red-400'}`}>
                     {tc(incomeStatement?.operatingResult || 0)}
                   </p>
                 </div>
@@ -1810,7 +1809,7 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
           {/* ─── P&L Summary ──────────────────────────────────── */}
           {isWidgetVisible('pnl-result') && incomeStatement && (
           <div data-widget-id="pnl-result">
-              <Card className="stat-card card-hover-lift overflow-hidden flex flex-col">
+              <Card className="stat-card overflow-hidden flex flex-col">
                 {/* Header with total */}
                 <div className={`bg-gradient-to-r ${incomeStatement.netResult >= 0 ? 'from-green-500/8 to-transparent dark:from-green-500/15' : 'from-red-500/8 to-transparent dark:from-red-500/15'} px-4 sm:px-5 pt-4 pb-3`}>
                   <div className="flex items-center justify-between">
@@ -1916,13 +1915,13 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
           {/* ─── Cash Position ────────────────────────────────── */}
           {isWidgetVisible('cash-position') && balanceSheet && (
           <div data-widget-id="cash-position">
-              <Card className="stat-card card-hover-lift overflow-hidden">
+              <Card className="stat-card overflow-hidden">
                 {/* Header with total */}
-                <div className="bg-gradient-to-r from-[#0d9488]/8 to-transparent dark:from-[#0d9488]/15 px-4 sm:px-5 pt-4 pb-3">
+                <div className="border-b border-border px-4 sm:px-5 pt-4 pb-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <div className="h-8 w-8 rounded-lg bg-[#0d9488]/10 flex items-center justify-center">
-                        <Wallet className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+                      <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                        <Wallet className="h-4 w-4 text-primary dark:text-primary" />
                       </div>
                       <div>
                         <h3 className="text-sm font-semibold text-gray-900 dark:text-white">
@@ -1942,7 +1941,7 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
                       }
                     </Badge>
                   </div>
-                  <p className="text-xl sm:text-2xl font-bold text-[#0d9488] dark:text-[#2dd4bf] mt-1.5 tabular-nums">
+                  <p className="text-xl sm:text-2xl font-bold text-primary dark:text-primary mt-1.5 tabular-nums">
                     {dateRange
                       ? tc(incomeStatement?.netResult ?? 0)
                       : tc(balanceSheet.equity.totalEquity)}
@@ -1973,7 +1972,7 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
                           <div
                             className={`h-full rounded-full transition-all duration-500 ease-out ${
                               (balanceSheet.equity.totalEquity / balanceSheet.assets.totalAssets) * 100 > 50
-                                ? 'bg-gradient-to-r from-emerald-400 to-[#0d9488] dark:from-emerald-500 dark:to-[#2dd4bf]'
+                                ? 'bg-gradient-to-r from-emerald-400 to-primary dark:from-emerald-500 dark:to-primary'
                                 : (balanceSheet.equity.totalEquity / balanceSheet.assets.totalAssets) * 100 > 30
                                   ? 'bg-gradient-to-r from-amber-400 to-amber-500 dark:from-amber-500 dark:to-amber-400'
                                   : 'bg-gradient-to-r from-red-400 to-rose-500 dark:from-red-500 dark:to-rose-400'
@@ -1993,11 +1992,11 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
 
                       {/* Balance Sheet Summary */}
                       <div className="grid grid-cols-2 gap-2 pt-1">
-                        <div className="rounded-lg bg-[#0d9488]/5 dark:bg-[#2dd4bf]/10 p-2.5 text-center">
+                        <div className="rounded-lg bg-primary/5 dark:bg-primary/10 p-2.5 text-center">
                           <p className="text-[10px] font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">
                             {language === 'da' ? 'Aktiver' : 'Assets'}
                           </p>
-                          <p className="text-sm font-bold text-[#0d9488] dark:text-[#2dd4bf] tabular-nums mt-0.5">
+                          <p className="text-sm font-bold text-primary dark:text-primary tabular-nums mt-0.5">
                             {tc(balanceSheet.assets.totalAssets)}
                           </p>
                         </div>
@@ -2043,8 +2042,8 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
             <Card className="stat-card overflow-hidden flex flex-col">
                 <div className="flex items-center justify-between px-4 sm:px-5 pt-4 pb-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="h-8 w-8 rounded-lg bg-[#0d9488]/10 dark:bg-[#2dd4bf]/15 flex items-center justify-center">
-                      <Gauge className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+                    <div className="h-8 w-8 rounded-lg bg-primary/10 dark:bg-primary/15 flex items-center justify-center">
+                      <Gauge className="h-4 w-4 text-primary dark:text-primary" />
                     </div>
                     <div>
                       <p className="text-sm font-semibold text-gray-900 dark:text-white">
@@ -2288,8 +2287,8 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
             <Card className="stat-card overflow-hidden">
               <div className="flex items-center justify-between px-4 sm:px-5 pt-4 pb-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="h-8 w-8 rounded-lg bg-[#0d9488]/10 dark:bg-[#2dd4bf]/15 flex items-center justify-center">
-                    <BarChart3 className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+                  <div className="h-8 w-8 rounded-lg bg-primary/10 dark:bg-primary/15 flex items-center justify-center">
+                    <BarChart3 className="h-4 w-4 text-primary dark:text-primary" />
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-gray-900 dark:text-white">
@@ -2327,8 +2326,8 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
                         }}
                         wrapperStyle={{ fontSize: '11px', color: 'var(--muted-foreground)' }}
                       />
-                      <Bar dataKey="revenue" fill="#7c9a82" radius={[3, 3, 0, 0]} name="revenue" />
-                      <Bar dataKey="expenses" fill="#c9928f" radius={[3, 3, 0, 0]} name="expenses" />
+                      <Bar dataKey="revenue" fill="var(--chart-1)" radius={[3, 3, 0, 0]} name="revenue" />
+                      <Bar dataKey="expenses" fill="var(--chart-2)" radius={[3, 3, 0, 0]} name="expenses" />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -2343,8 +2342,8 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
           <Card className="stat-card">
             <div className="flex items-center justify-between px-4 sm:px-5 pt-4 pb-3">
               <div className="flex items-center gap-2.5">
-                <div className="h-8 w-8 rounded-lg bg-[#0d9488]/10 flex items-center justify-center">
-                  <Zap className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+                <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                  <Zap className="h-4 w-4 text-primary dark:text-primary" />
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-gray-900 dark:text-white">
@@ -2366,14 +2365,13 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
                       onClick={() => {
                         onNavigate?.(action.key);
                       }}
-                      className={`relative flex items-center gap-3 p-4 sm:p-5 min-h-[80px] rounded-2xl sm:rounded-xl
-                        bg-gradient-to-br ${action.bgColor}
-                        border border-gray-200/60 dark:border-gray-700/40
-                        backdrop-blur-sm
-                        transition-all duration-300 ease-out
-                        hover:shadow-lg hover:-translate-y-0.5 hover:scale-[1.02]
+                      className={`relative flex items-center gap-3 p-4 sm:p-5 min-h-[80px] rounded-xl
+                        ${action.bgColor}
+                        border border-border
+                        transition-all duration-200 ease-out
+                        hover:border-primary/60 hover:shadow-sm
                         group cursor-pointer
-                        ${action.hoverGradient}
+                        touch-feedback
                       `}
                     >
                       <div className={`h-10 w-10 rounded-xl ${action.iconBgColor} flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-white/20 dark:group-hover:bg-white/10`}
@@ -2401,13 +2399,13 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
           {/* ─── SAF-T Export Widget ────────────────────────────── */}
           {isWidgetVisible('saft-export') && (
           <div data-widget-id="saft-export">
-          <Card className="stat-card card-hover-lift overflow-hidden cursor-pointer hover:shadow-lg transition-all" onClick={() => onNavigate?.('exports')}>
+          <Card className="stat-card overflow-hidden cursor-pointer hover:shadow-lg transition-all" onClick={() => onNavigate?.('exports')}>
             {/* Header */}
-            <div className="bg-gradient-to-r from-[#0d9488]/8 to-transparent dark:from-[#0d9488]/15 px-4 sm:px-5 pt-4 pb-3">
+            <div className="border-b border-border px-4 sm:px-5 pt-4 pb-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="h-8 w-8 rounded-lg bg-[#0d9488]/10 flex items-center justify-center">
-                    <Shield className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+                  <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                    <Shield className="h-4 w-4 text-primary dark:text-primary" />
                   </div>
                   <div>
                     <h3 className="text-sm font-semibold text-gray-900 dark:text-white">
@@ -2433,7 +2431,7 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
                     ? 'Generer din SAF-T fil til Skattestyrelsen'
                     : 'Generate your SAF-T file for the Danish Tax Authority'}
                 </p>
-                <Button variant="outline" size="sm" className="gap-2 border-[#0d9488]/30 text-[#0d9488] hover:bg-[#0d9488]/10 dark:border-[#2dd4bf]/30 dark:text-[#2dd4bf] dark:hover:bg-[#2dd4bf]/10 shrink-0">
+                <Button variant="outline" size="sm" className="gap-2 border-primary/30 text-primary hover:bg-primary/10 dark:border-primary/30 dark:text-primary dark:hover:bg-primary/10 shrink-0">
                   <FileText className="h-4 w-4" />
                   {language === 'da' ? 'Generer' : 'Generate'}
                 </Button>
@@ -2446,13 +2444,13 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
           {/* ─── Invoice Overview Widget ────────────────────────── */}
           {isWidgetVisible('invoice-overview') && (invoices.length > 0 || receivedInvoices.length > 0) && (
           <div data-widget-id="invoice-overview">
-            <Card className="stat-card card-hover-lift overflow-hidden flex flex-col">
+            <Card className="stat-card overflow-hidden flex flex-col">
               {/* Header */}
-              <div className="bg-gradient-to-r from-[#0d9488]/8 to-transparent dark:from-[#0d9488]/15 px-4 sm:px-5 pt-4 pb-3">
+              <div className="border-b border-border px-4 sm:px-5 pt-4 pb-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <div className="h-8 w-8 rounded-lg bg-[#0d9488]/10 flex items-center justify-center">
-                      <FileText className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+                    <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                      <FileText className="h-4 w-4 text-primary dark:text-primary" />
                     </div>
                     <div>
                       <h3 className="text-sm font-semibold text-gray-900 dark:text-white">
@@ -2524,17 +2522,17 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
                   </div>
 
                   {/* Total */}
-                  <div className="rounded-xl bg-[#0d9488]/5 dark:bg-[#2dd4bf]/10 border border-[#0d9488]/20 dark:border-[#2dd4bf]/20 p-3">
+                  <div className="rounded-xl bg-primary/5 dark:bg-primary/10 border border-primary/20 dark:border-primary/20 p-3">
                     <div className="flex items-center gap-1.5 mb-1">
-                      <TrendingUp className="h-3.5 w-3.5 text-[#0d9488] dark:text-[#2dd4bf]" />
-                      <span className="text-[10px] uppercase tracking-wider font-medium text-[#0d9488] dark:text-[#2dd4bf]">
+                      <TrendingUp className="h-3.5 w-3.5 text-primary dark:text-primary" />
+                      <span className="text-[10px] uppercase tracking-wider font-medium text-primary dark:text-primary">
                         {language === 'da' ? 'Total' : 'Total'}
                       </span>
                     </div>
                     <p className="text-lg font-bold text-gray-900 dark:text-white tabular-nums">
                       {invoices.filter(i => i.status !== 'CANCELLED' && i.status !== 'DRAFT').length}
                     </p>
-                    <p className="text-xs font-semibold text-[#0d9488] dark:text-[#2dd4bf] tabular-nums">
+                    <p className="text-xs font-semibold text-primary dark:text-primary tabular-nums">
                       {tc(invoiceStats.outstandingTotal + invoiceStats.paidTotal)}
                     </p>
                   </div>
@@ -2544,7 +2542,7 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
                 {receivedInvoices.length > 0 && (
                   <div className="mt-3 pt-3 border-t border-gray-100 dark:border-white/5">
                     <div className="flex items-center gap-1.5 mb-2">
-                      <Inbox className="h-3.5 w-3.5 text-[#0d9488] dark:text-[#2dd4bf]" />
+                      <Inbox className="h-3.5 w-3.5 text-primary dark:text-primary" />
                       <span className="text-[10px] uppercase tracking-wider font-medium text-gray-500 dark:text-gray-400">
                         {language === 'da' ? 'Modtagne e-fakturaer' : 'Received e-invoices'}
                       </span>
@@ -2563,17 +2561,17 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
                         </p>
                       </div>
                       {/* Posted */}
-                      <div className="rounded-xl bg-[#0d9488]/5 dark:bg-[#2dd4bf]/10 border border-[#0d9488]/20 dark:border-[#2dd4bf]/20 p-3">
+                      <div className="rounded-xl bg-primary/5 dark:bg-primary/10 border border-primary/20 dark:border-primary/20 p-3">
                         <div className="flex items-center gap-1.5 mb-1">
-                          <CheckCircle className="h-3.5 w-3.5 text-[#0d9488] dark:text-[#2dd4bf]" />
-                          <span className="text-[10px] uppercase tracking-wider font-medium text-[#0d9488] dark:text-[#2dd4bf]">
+                          <CheckCircle className="h-3.5 w-3.5 text-primary dark:text-primary" />
+                          <span className="text-[10px] uppercase tracking-wider font-medium text-primary dark:text-primary">
                             {language === 'da' ? 'Bogførte' : 'Posted'}
                           </span>
                         </div>
                         <p className="text-lg font-bold text-gray-900 dark:text-white tabular-nums">
                           {receivedInvoiceStats.postedCount}
                         </p>
-                        <p className="text-xs font-semibold text-[#0d9488] dark:text-[#2dd4bf] tabular-nums">
+                        <p className="text-xs font-semibold text-primary dark:text-primary tabular-nums">
                           {tc(receivedInvoiceStats.postedTotal)}
                         </p>
                       </div>
@@ -2588,9 +2586,9 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
           {/* ─── VAT Output Card ────────────────────────────────── */}
           {isWidgetVisible('vat-output') && (
           <div data-widget-id="vat-output">
-              <Card className="stat-card card-hover-lift overflow-hidden">
+              <Card className="stat-card overflow-hidden">
                 {/* Header with total */}
-                <div className="bg-gradient-to-r from-green-500/8 to-transparent dark:from-green-500/15 px-4 sm:px-5 pt-4 pb-3">
+                <div className="border-b border-border px-4 sm:px-5 pt-4 pb-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <div className="h-8 w-8 rounded-lg bg-green-500/10 flex items-center justify-center">
@@ -2654,11 +2652,11 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
                             {outputVATBreakdown.map((item) => (
                               <TableRow key={`out-${item.code || item.rate}`} className="border-b border-gray-50 dark:border-gray-800/50">
                                 <TableCell className="py-1.5">
-                                  <Badge variant="outline" className="text-[#0d9488] border-[#0d9488]/30 bg-[#0d9488]/5 text-[11px] font-medium">
+                                  <Badge variant="outline" className="text-primary border-primary/30 bg-primary/5 text-[11px] font-medium">
                                     {item.code ? `${item.code} · ${item.rate}%` : `${item.rate}%`}
                                   </Badge>
                                 </TableCell>
-                                <TableCell className="text-right py-1.5 font-medium text-[#0d9488] dark:text-[#2dd4bf] tabular-nums text-xs">
+                                <TableCell className="text-right py-1.5 font-medium text-primary dark:text-primary tabular-nums text-xs">
                                   {tc(item.totalVAT)}
                                 </TableCell>
                               </TableRow>
@@ -2680,7 +2678,7 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
           {/* ─── VAT Input Card ─────────────────────────────────── */}
           {isWidgetVisible('vat-input') && (
           <div data-widget-id="vat-input">
-              <Card className="stat-card card-hover-lift overflow-hidden">
+              <Card className="stat-card overflow-hidden">
                 {/* Header with total — gylden orange tema for Indgående moms */}
                 <div className="bg-gradient-to-r from-amber-500/8 to-transparent dark:from-amber-500/15 px-4 sm:px-5 pt-4 pb-3">
                   <div className="flex items-center justify-between">
@@ -2775,8 +2773,8 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
             <Card className="stat-card overflow-hidden">
               <div className="flex items-center justify-between px-4 sm:px-5 pt-4 pb-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="h-8 w-8 rounded-lg bg-[#0d9488]/10 flex items-center justify-center">
-                    <TrendingUp className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+                  <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                    <TrendingUp className="h-4 w-4 text-primary dark:text-primary" />
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-gray-900 dark:text-white">
@@ -2805,8 +2803,8 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
                           }}
                           wrapperStyle={{ fontSize: '11px', color: 'var(--muted-foreground)' }}
                         />
-                        <Bar dataKey="revenue" fill="#7c9a82" radius={[4, 4, 0, 0]} name="revenue" />
-                        <Bar dataKey="expenses" fill="#c9928f" radius={[4, 4, 0, 0]} name="expenses" />
+                        <Bar dataKey="revenue" fill="var(--chart-1)" radius={[4, 4, 0, 0]} name="revenue" />
+                        <Bar dataKey="expenses" fill="var(--chart-2)" radius={[4, 4, 0, 0]} name="expenses" />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -2836,8 +2834,8 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
             <Card className="stat-card overflow-hidden">
               <div className="flex items-center justify-between px-4 sm:px-5 pt-4 pb-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="h-8 w-8 rounded-lg bg-[#0d9488]/10 flex items-center justify-center">
-                    <BarChart3 className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+                  <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                    <BarChart3 className="h-4 w-4 text-primary dark:text-primary" />
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-gray-900 dark:text-white">
@@ -2864,19 +2862,19 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
                       />
                       <defs>
                         <linearGradient id="netGradient" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#0d9488" stopOpacity={0.25} />
-                          <stop offset="95%" stopColor="#0d9488" stopOpacity={0.03} />
+                          <stop offset="5%" stopColor="var(--chart-1)" stopOpacity={0.25} />
+                          <stop offset="95%" stopColor="var(--chart-1)" stopOpacity={0.03} />
                         </linearGradient>
                       </defs>
                       <Area
                         type="linear"
                         dataKey="net"
-                        stroke="#0d9488"
+                        stroke="var(--chart-1)"
                         fill="url(#netGradient)"
                         strokeWidth={2}
                         name="net"
-                        dot={{ r: 4, fill: '#0d9488', stroke: '#fff', strokeWidth: 2 }}
-                        activeDot={{ r: 6, fill: '#0d9488', stroke: '#fff', strokeWidth: 2 }}
+                        dot={{ r: 4, fill: 'var(--chart-1)', stroke: 'var(--card)', strokeWidth: 2 }}
+                        activeDot={{ r: 6, fill: 'var(--chart-1)', stroke: 'var(--card)', strokeWidth: 2 }}
                       />
                     </AreaChart>
                   </ResponsiveContainer>
@@ -2927,13 +2925,13 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
             <Card className="stat-card overflow-hidden">
               <div className="flex items-center justify-between px-4 sm:px-5 pt-4 pb-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="h-8 w-8 rounded-lg bg-[#0d9488]/10 dark:bg-[#2dd4bf]/15 flex items-center justify-center">
-                    <Wand2 className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+                  <div className="h-8 w-8 rounded-lg bg-primary/10 dark:bg-primary/15 flex items-center justify-center">
+                    <Wand2 className="h-4 w-4 text-primary dark:text-primary" />
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-gray-900 dark:text-white flex items-center gap-1.5">
                       {language === 'da' ? 'AI-kategorisering' : 'AI Categorization'}
-                      <Sparkles className="h-3 w-3 text-[#0d9488] dark:text-[#2dd4bf]" />
+                      <Sparkles className="h-3 w-3 text-primary dark:text-primary" />
                     </p>
                     <p className="text-[10px] text-gray-400 dark:text-gray-500">
                       {language === 'da' ? 'Automatisk forslag til konti' : 'Automatic account suggestions'}
@@ -2943,7 +2941,7 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-xs text-[#0d9488] dark:text-[#2dd4bf] hover:bg-[#0d9488]/10 dark:hover:bg-[#2dd4bf]/10"
+                  className="text-xs text-primary dark:text-primary hover:bg-primary/10 dark:hover:bg-primary/10"
                   onClick={() => onNavigate?.('transactions')}
                 >
                   {language === 'da' ? 'Vis alle' : 'View all'}
@@ -2965,8 +2963,8 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
             <Card className="stat-card overflow-hidden">
               <div className="flex items-center justify-between px-4 sm:px-5 pt-4 pb-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="h-8 w-8 rounded-lg bg-[#0d9488]/10 flex items-center justify-center">
-                    <PenLine className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+                  <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                    <PenLine className="h-4 w-4 text-primary dark:text-primary" />
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-gray-900 dark:text-white">
@@ -2980,7 +2978,7 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-xs text-[#0d9488] dark:text-[#2dd4bf] hover:bg-[#0d9488]/10 dark:hover:bg-[#2dd4bf]/10"
+                  className="text-xs text-primary dark:text-primary hover:bg-primary/10 dark:hover:bg-primary/10"
                   onClick={() => onNavigate?.('journal')}
                 >
                   {language === 'da' ? 'Vis alle' : 'View all'}
@@ -3007,8 +3005,8 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
                           className="flex items-center gap-3 p-3 rounded-xl bg-gray-50/50 dark:bg-gray-800/50 hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 cursor-pointer group hover:shadow-sm"
                           onClick={() => onNavigate?.('journal')}
                         >
-                          <div className="h-9 w-9 rounded-lg bg-[#e6f7f3] dark:bg-[#1a2e2b] flex items-center justify-center shrink-0 group-hover:bg-[#0d9488]/10 dark:group-hover:bg-[#2dd4bf]/10 transition-colors">
-                            <PenLine className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+                          <div className="h-9 w-9 rounded-lg bg-[#e6f7f3] dark:bg-[#1a2e2b] flex items-center justify-center shrink-0 group-hover:bg-primary/10 dark:group-hover:bg-primary/10 transition-colors">
+                            <PenLine className="h-4 w-4 text-primary dark:text-primary" />
                           </div>
                           <div className="flex-1 min-w-0">
                             <p className="font-medium text-sm text-gray-900 dark:text-white truncate">
@@ -3058,8 +3056,8 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
             <Card className="stat-card overflow-hidden">
               <div className="flex items-center justify-between px-4 sm:px-5 pt-4 pb-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="h-8 w-8 rounded-lg bg-[#0d9488]/10 flex items-center justify-center">
-                    <Activity className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+                  <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                    <Activity className="h-4 w-4 text-primary dark:text-primary" />
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-gray-900 dark:text-white">
@@ -3074,7 +3072,7 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
                   variant="ghost"
                     size="sm"
                     onClick={() => onNavigate?.('journal')}
-                    className="gap-1.5 text-xs text-[#0d9488] dark:text-[#2dd4bf] hover:bg-[#f0fdf9] dark:hover:bg-[#1a2e2b]"
+                    className="gap-1.5 text-xs text-primary dark:text-primary hover:bg-[#f0fdf9] dark:hover:bg-[#1a2e2b]"
                   >
                     {language === 'da' ? 'Vis alle' : 'View All'}
                     <ChevronRight className="h-3.5 w-3.5" />
@@ -3137,7 +3135,7 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
                                   : 'text-red-600 dark:text-red-400'
                               }`} />
                             ) : (
-                              <PenLine className="h-3.5 w-3.5 text-[#0d9488] dark:text-[#2dd4bf]" />
+                              <PenLine className="h-3.5 w-3.5 text-primary dark:text-primary" />
                             )}
                           </div>
                           <div className="flex-1 min-w-0">
@@ -3238,13 +3236,13 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
           {/* ─── Account Balance Overview ───────────────────────── */}
           {isWidgetVisible('active-accounts') && topAccounts.length > 0 && (
           <div data-widget-id="active-accounts">
-            <Card className="stat-card card-hover-lift overflow-hidden">
+            <Card className="stat-card overflow-hidden">
               {/* Header */}
-              <div className="bg-gradient-to-r from-[#0d9488]/8 to-transparent dark:from-[#0d9488]/15 px-4 sm:px-5 pt-4 pb-3">
+              <div className="border-b border-border px-4 sm:px-5 pt-4 pb-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <div className="h-8 w-8 rounded-lg bg-[#0d9488]/10 flex items-center justify-center">
-                      <BarChart3 className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+                    <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                      <BarChart3 className="h-4 w-4 text-primary dark:text-primary" />
                     </div>
                     <div>
                       <h3 className="text-sm font-semibold text-gray-900 dark:text-white">

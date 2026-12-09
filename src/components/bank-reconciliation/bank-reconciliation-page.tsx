@@ -979,7 +979,7 @@ export function BankReconciliationPage({ user }: BankReconciliationPageProps) {
             <Button
               onClick={handleRunAiMatch}
               disabled={isAiMatching}
-              className="gap-2 bg-transparent text-[#0d9488] border border-[#0d9488]/40 hover:bg-[#0d9488] hover:text-white dark:text-[#2dd4bf] dark:border-[#2dd4bf]/40 dark:hover:bg-[#2dd4bf] dark:hover:text-[#0d9488] lg:text-white lg:border-white/40 lg:hover:bg-white/20 font-medium transition-all"
+              className="gap-2 bg-transparent text-primary border-primary/40 hover:bg-primary hover:text-primary-foreground lg:text-white lg:border-white/40 lg:hover:bg-white/20 font-medium transition-all"
               title={language === 'da' ? 'Kør AI-matchning på alle uafstemte linjer' : 'Run AI matching on all unmatched lines'}
             >
               {isAiMatching ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
@@ -991,14 +991,14 @@ export function BankReconciliationPage({ user }: BankReconciliationPageProps) {
             </Button>
             <Button
               onClick={() => setImportDialogOpen(true)}
-              className="gap-2 bg-[#0d9488] hover:bg-[#0f766e] text-white border border-[#0d9488] font-medium transition-all lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm"
+              className="gap-2 bg-primary hover:bg-primary/80 text-white border border-primary font-medium transition-all lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm"
             >
               <Upload className="h-4 w-4" />
               {language === 'da' ? 'Importer CSV' : 'Import CSV'}
             </Button>
             <Button
               onClick={() => fetchAndSetLoading(true)}
-              className="gap-2 bg-[#0d9488] hover:bg-[#0f766e] text-white border border-[#0d9488] font-medium transition-all lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm"
+              className="gap-2 bg-primary hover:bg-primary/80 text-white border border-primary font-medium transition-all lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm"
               disabled={isRefreshing}
             >
               <RefreshCw className={`h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`} />
@@ -1096,7 +1096,7 @@ export function BankReconciliationPage({ user }: BankReconciliationPageProps) {
                   </p>
                 </div>
                 <div className="h-9 w-9 sm:h-12 sm:w-12 rounded-full stat-icon-primary flex items-center justify-center">
-                  <FileText className="h-4 w-4 sm:h-6 sm:w-6 text-[#0d9488] dark:text-[#2dd4bf]" />
+                  <FileText className="h-4 w-4 sm:h-6 sm:w-6 text-primary dark:text-primary" />
                 </div>
               </div>
               <div className="mt-1.5 sm:mt-3 flex items-center text-xs sm:text-sm text-gray-500 dark:text-gray-400">
@@ -1257,7 +1257,7 @@ export function BankReconciliationPage({ user }: BankReconciliationPageProps) {
             </p>
             <Button
               onClick={() => setImportDialogOpen(true)}
-              className="gap-2 bg-[#0d9488] hover:bg-[#0f766e] text-white font-medium"
+              className="gap-2 bg-primary hover:bg-primary/80 text-white font-medium"
             >
               <Upload className="h-4 w-4" />
               {language === 'da' ? 'Importer kontoudtog' : 'Import statement'}
@@ -1271,7 +1271,7 @@ export function BankReconciliationPage({ user }: BankReconciliationPageProps) {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-              <FileText className="h-5 w-5 text-[#0d9488]" />
+              <FileText className="h-5 w-5 text-primary" />
               {language === 'da' ? 'Bankkontoudtog' : 'Bank Statements'}
               <Badge variant="outline" className="text-xs font-normal">
                 {filteredStatements.length}{' '}
@@ -1507,7 +1507,7 @@ export function BankReconciliationPage({ user }: BankReconciliationPageProps) {
                                             <div className="flex items-center gap-2 pt-1">
                                               <Button
                                                 size="sm"
-                                                className="h-8 flex-1 gap-1 bg-[#0d9488] hover:bg-[#0f766e] text-white"
+                                                className="h-8 flex-1 gap-1 bg-primary hover:bg-primary/80 text-white"
                                                 disabled={acceptingLineId === line.id}
                                                 onClick={() => handleAcceptAi(line)}
                                               >
@@ -1577,7 +1577,7 @@ export function BankReconciliationPage({ user }: BankReconciliationPageProps) {
                                         <Button
                                           variant="ghost"
                                           size="sm"
-                                          className="h-7 px-2 text-[11px] gap-1 text-[#0d9488] hover:text-[#0f766e] hover:bg-[#0d9488]/10"
+                                          className="h-7 px-2 text-[11px] gap-1 text-primary hover:text-primary hover:bg-primary/10"
                                           onClick={() => openMatchDialog(line)}
                                           title={language === 'da' ? 'Match manuelt i stedet' : 'Match manually instead'}
                                         >
@@ -1589,7 +1589,7 @@ export function BankReconciliationPage({ user }: BankReconciliationPageProps) {
                                       <Button
                                         variant="ghost"
                                         size="sm"
-                                        className="h-7 px-2 text-[11px] gap-1 text-[#0d9488] hover:text-[#0f766e] hover:bg-[#0d9488]/10"
+                                        className="h-7 px-2 text-[11px] gap-1 text-primary hover:text-primary hover:bg-primary/10"
                                         onClick={() => openMatchDialog(line)}
                                       >
                                         <Link2 className="h-3 w-3" />
@@ -1617,7 +1617,7 @@ export function BankReconciliationPage({ user }: BankReconciliationPageProps) {
         <DialogContent className="sm:max-w-xl">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Upload className="h-5 w-5 text-[#0d9488]" />
+              <Upload className="h-5 w-5 text-primary" />
               {language === 'da'
                 ? 'Importer bankkontoudtog'
                 : 'Import Bank Statement'}
@@ -1652,7 +1652,7 @@ export function BankReconciliationPage({ user }: BankReconciliationPageProps) {
                 onDragOver={handleDragOver}
                 onDrop={handleDrop}
                 onClick={() => fileInputRef.current?.click()}
-                className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-6 text-center cursor-pointer hover:border-[#0d9488] dark:hover:border-[#2dd4bf] transition-colors"
+                className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-6 text-center cursor-pointer hover:border-primary transition-colors"
               >
                 <input
                   ref={fileInputRef}
@@ -1663,7 +1663,7 @@ export function BankReconciliationPage({ user }: BankReconciliationPageProps) {
                 />
                 {isParsing ? (
                   <div className="flex flex-col items-center gap-2">
-                    <Loader2 className="h-8 w-8 text-[#0d9488] animate-spin" />
+                    <Loader2 className="h-8 w-8 text-primary animate-spin" />
                     <p className="text-sm text-gray-500 dark:text-gray-400">
                       {language === 'da' ? 'Analyserer fil...' : 'Parsing file...'}
                     </p>
@@ -1759,7 +1759,7 @@ export function BankReconciliationPage({ user }: BankReconciliationPageProps) {
             <Button
               onClick={handleImport}
               disabled={!importBankAccount || importParsedLines.length === 0 || isImporting}
-              className="gap-2 bg-[#0d9488] hover:bg-[#0f766e] text-white font-medium"
+              className="gap-2 bg-primary hover:bg-primary/80 text-white font-medium"
             >
               {isImporting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -1777,7 +1777,7 @@ export function BankReconciliationPage({ user }: BankReconciliationPageProps) {
         <DialogContent className="sm:max-w-3xl lg:max-w-4xl">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Link2 className="h-5 w-5 text-[#0d9488]" />
+              <Link2 className="h-5 w-5 text-primary" />
               {language === 'da' ? 'Match banklinje' : 'Match Bank Line'}
             </DialogTitle>
             <DialogDescription>
@@ -1839,14 +1839,14 @@ export function BankReconciliationPage({ user }: BankReconciliationPageProps) {
               {/* Candidate lines */}
               <div className="space-y-2">
                 <h4 className="text-sm font-semibold text-gray-900 dark:text-white flex items-center gap-1.5">
-                  <ArrowUpDown className="h-4 w-4 text-[#0d9488]" />
+                  <ArrowUpDown className="h-4 w-4 text-primary" />
                   {language === 'da'
                     ? 'Forslag fra finansjournal'
                     : 'Journal Entry Candidates'}
                 </h4>
                 {isLoadingCandidates ? (
                   <div className="flex items-center justify-center py-8">
-                    <Loader2 className="h-6 w-6 text-[#0d9488] animate-spin" />
+                    <Loader2 className="h-6 w-6 text-primary animate-spin" />
                   </div>
                 ) : candidateLines.length === 0 ? (
                   <div className="flex flex-col items-center justify-center py-8 text-center">
@@ -1883,7 +1883,7 @@ export function BankReconciliationPage({ user }: BankReconciliationPageProps) {
                             key={candidate.id}
                             className={`cursor-pointer transition-colors ${
                               selectedCandidateId === candidate.id
-                                ? 'bg-[#0d9488]/5 dark:bg-[#0d9488]/10'
+                                ? 'bg-primary/5 dark:bg-primary/10'
                                 : 'hover:bg-gray-50 dark:hover:bg-white/5'
                             }`}
                             onClick={() => setSelectedCandidateId(candidate.id)}
@@ -1892,7 +1892,7 @@ export function BankReconciliationPage({ user }: BankReconciliationPageProps) {
                               <div
                                 className={`h-4 w-4 rounded-full border-2 flex items-center justify-center ${
                                   selectedCandidateId === candidate.id
-                                    ? 'border-[#0d9488] bg-[#0d9488]'
+                                    ? 'border-primary bg-primary'
                                     : 'border-gray-300 dark:border-white/20'
                                 }`}
                               >
@@ -1982,7 +1982,7 @@ export function BankReconciliationPage({ user }: BankReconciliationPageProps) {
             <Button
               onClick={handleConfirmMatch}
               disabled={!selectedCandidateId || isMatching}
-              className="gap-2 bg-[#0d9488] hover:bg-[#0f766e] text-white font-medium"
+              className="gap-2 bg-primary hover:bg-primary/80 text-white font-medium"
             >
               {isMatching ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -2045,7 +2045,7 @@ export function BankReconciliationPage({ user }: BankReconciliationPageProps) {
       <Card className="info-box-primary">
         <CardContent className="p-4">
           <div className="flex items-start gap-3">
-            <Info className="h-5 w-5 shrink-0 mt-0.5 text-[#0d9488] dark:text-[#2dd4bf]" />
+            <Info className="h-5 w-5 shrink-0 mt-0.5 text-primary dark:text-primary" />
             <div className="text-sm text-gray-700 dark:text-gray-300 space-y-1">
               <p>
                 {language === 'da'

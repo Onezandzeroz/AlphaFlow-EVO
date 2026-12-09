@@ -264,7 +264,7 @@ export function ReceiptScanner({
                 type="button"
                 onClick={handleUse}
                 style={{ touchAction: 'manipulation' }}
-                className="cursor-pointer flex-1 flex items-center justify-center gap-2 h-12 rounded-xl bg-[#0d9488] hover:bg-[#0f766e] active:bg-[#0a7c72] text-white font-semibold text-sm shadow-lg shadow-teal-600/20 active:scale-[0.97] transition-all"
+                className="cursor-pointer flex-1 flex items-center justify-center gap-2 h-12 rounded-xl bg-primary hover:bg-[#0f766e] active:bg-[#0a7c72] text-white font-semibold text-sm shadow-lg shadow-teal-600/20 active:scale-[0.97] transition-all"
               >
                 <CheckCircle className="h-5 w-5" />
                 <span>{t('useThisReceipt')}</span>
@@ -273,7 +273,7 @@ export function ReceiptScanner({
                 type="button"
                 onClick={retake}
                 style={{ touchAction: 'manipulation' }}
-                className="cursor-pointer flex items-center justify-center gap-1 h-12 px-4 sm:px-5 rounded-xl border border-gray-300 dark:border-white/15 bg-white dark:bg-white/10 text-[#0d9488] dark:text-[#2dd4bf] font-medium text-sm active:scale-[0.97] transition-all shrink-0 min-w-[48px]"
+                className="cursor-pointer flex items-center justify-center gap-1 h-12 px-4 sm:px-5 rounded-xl border border-gray-300 dark:border-white/15 bg-white dark:bg-white/10 text-primary dark:text-primary font-medium text-sm active:scale-[0.97] transition-all shrink-0 min-w-[48px]"
               >
                 <RotateCcw className="h-4 w-4" />
                 <span className="hidden sm:inline">{t('tryAgain')}</span>

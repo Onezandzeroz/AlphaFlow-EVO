@@ -1152,7 +1152,7 @@ export function ProjectDetail({ projectId, user, onBack }: ProjectDetailProps) {
             <Button variant="outline" onClick={() => { clearEditDraft(); setIsEditOpen(false); }} disabled={isSaving}>
               {isDa ? 'Annuller' : 'Cancel'}
             </Button>
-            <Button onClick={handleSave} disabled={isSaving} className="bg-[#0d9488] hover:bg-[#0f766e] text-white gap-1.5">
+            <Button onClick={handleSave} disabled={isSaving} className="bg-primary hover:bg-[#0f766e] text-white gap-1.5">
               {isSaving && <Loader2 className="h-4 w-4 animate-spin" />}
               {isSaving ? (isDa ? 'Gemmer...' : 'Saving...') : (isDa ? 'Gem' : 'Save')}
             </Button>

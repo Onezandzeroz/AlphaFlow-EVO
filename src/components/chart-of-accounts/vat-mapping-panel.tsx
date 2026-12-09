@@ -272,7 +272,7 @@ export function VATMappingPanel() {
         key={code.standardCode}
         className={`flex items-start gap-2 p-2.5 rounded-lg transition-colors ${
           isMapped
-            ? 'bg-[#0d9488]/5 hover:bg-[#0d9488]/10'
+            ? 'bg-primary/5 hover:bg-primary/10'
             : 'bg-gray-50/50 dark:bg-white/[0.02] hover:bg-gray-50 dark:hover:bg-white/[0.04]'
         }`}
       >
@@ -280,7 +280,7 @@ export function VATMappingPanel() {
           variant="outline"
           className={`shrink-0 font-mono text-xs min-w-[48px] justify-center ${
             isMapped
-              ? 'bg-[#0d9488]/10 text-[#0d9488] border-[#0d9488]/30'
+              ? 'bg-primary/10 text-primary border-primary/30'
               : 'bg-gray-100 dark:bg-white/5 text-gray-500'
           }`}
         >
@@ -289,7 +289,7 @@ export function VATMappingPanel() {
 
         {isMapped ? (
           <div className="flex items-center gap-1 shrink-0">
-            <ArrowRightLeft className="h-3 w-3 text-[#0d9488]" />
+            <ArrowRightLeft className="h-3 w-3 text-primary" />
             <Badge variant="outline" className="shrink-0 font-mono text-xs min-w-[36px] justify-center bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 border-green-200 dark:border-green-800/30">
               {code.alphaFlowCode}
             </Badge>
@@ -331,7 +331,7 @@ export function VATMappingPanel() {
           </Badge>
         )}
 
-        {isMapped && <CheckCircle2 className="h-3.5 w-3.5 text-[#0d9488] shrink-0" />}
+        {isMapped && <CheckCircle2 className="h-3.5 w-3.5 text-primary shrink-0" />}
       </div>
     );
   };
@@ -359,7 +359,7 @@ export function VATMappingPanel() {
         {mappedOfficial ? (
           <div className="flex items-center gap-1 shrink-0">
             <ArrowRightLeft className="h-3 w-3 text-purple-500" />
-            <Badge variant="outline" className="shrink-0 font-mono text-xs min-w-[48px] justify-center bg-[#0d9488]/10 text-[#0d9488] border-[#0d9488]/30">
+            <Badge variant="outline" className="shrink-0 font-mono text-xs min-w-[48px] justify-center bg-primary/10 text-primary border-primary/30">
               {mappedOfficial.standardCode}
             </Badge>
           </div>
@@ -391,7 +391,7 @@ export function VATMappingPanel() {
             </p>
           )}
           {mappedOfficial && (
-            <p className="text-[10px] text-[#0d9488] dark:text-[#2dd4bf] mt-0.5 line-clamp-1">
+            <p className="text-[10px] text-primary dark:text-primary mt-0.5 line-clamp-1">
               {mappedOfficial.heading}
             </p>
           )}
@@ -431,7 +431,7 @@ export function VATMappingPanel() {
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div>
           <h3 className="text-base font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-            <Percent className="h-4 w-4 text-[#0d9488]" />
+            <Percent className="h-4 w-4 text-primary" />
             {isDanish ? 'Momskode Mapping' : 'VAT Code Mapping'}
           </h3>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
@@ -443,7 +443,7 @@ export function VATMappingPanel() {
         <Button
           size="sm"
           onClick={openCreateDialog}
-          className="bg-[#0d9488] hover:bg-[#0d7c66] text-white"
+          className="bg-primary hover:bg-[#0d7c66] text-white"
         >
           <Plus className="h-4 w-4 mr-1" />
           {isDanish ? 'Tilføj momssats' : 'Add VAT rate'}
@@ -451,10 +451,10 @@ export function VATMappingPanel() {
       </div>
 
       {/* Info */}
-      <Card className="stat-card bg-[#0d9488]/5 border-[#0d9488]/20">
+      <Card className="stat-card bg-primary/5 border-primary/20">
         <CardContent className="p-3">
           <div className="flex items-start gap-2">
-            <Info className="h-4 w-4 text-[#0d9488] shrink-0 mt-0.5" />
+            <Info className="h-4 w-4 text-primary shrink-0 mt-0.5" />
             <p className="text-xs text-gray-600 dark:text-gray-400">
               {isDanish
                 ? `Systemet konverterer automatisk interne momskoder til SKATs officielle momskoder ved e-invoicing og momsindberetning. Du kan tilføje egne momssatser (f.eks. 5% kunstneres førstegangssalg, 20% leasingbiler) og mappe dem til officielle koder. Vejledning fra Excel-arket vises som tooltip.`
@@ -676,7 +676,7 @@ export function VATMappingPanel() {
             <Button
               onClick={handleSaveCustom}
               disabled={isSavingCustom || !formCode.trim() || !formName.trim()}
-              className="bg-[#0d9488] hover:bg-[#0d7c66] text-white"
+              className="bg-primary hover:bg-[#0d7c66] text-white"
             >
               {isSavingCustom ? (
                 <span className="animate-pulse">{isDanish ? 'Gemmer…' : 'Saving…'}</span>

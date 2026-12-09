@@ -990,10 +990,10 @@ export function OversightSettings() {
                                       key={opt.id}
                                       onClick={() => handleSetPlanTier(tenant, opt.id)}
                                       disabled={subscriptionLoading === tenant.id || isActive}
-                                      className={`gap-2 text-sm ${isActive ? 'font-semibold text-[#0d9488]' : ''}`}
+                                      className={`gap-2 text-sm ${isActive ? 'font-semibold text-primary' : ''}`}
                                     >
                                       {isActive
-                                        ? <CheckCircle2 className="h-3.5 w-3.5 text-[#0d9488]" />
+                                        ? <CheckCircle2 className="h-3.5 w-3.5 text-primary" />
                                         : <CreditCard className="h-3.5 w-3.5 text-gray-400" />
                                       }
                                       {isDa ? opt.da : opt.en}
@@ -1064,7 +1064,7 @@ export function OversightSettings() {
 
           {unverifiedLoading ? (
             <div className="flex items-center justify-center py-8">
-              <Loader2 className="h-5 w-5 text-[#0d9488] animate-spin" />
+              <Loader2 className="h-5 w-5 text-primary animate-spin" />
             </div>
           ) : unverifiedUsers.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-8 text-center gap-2">

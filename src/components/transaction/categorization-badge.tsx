@@ -140,7 +140,7 @@ export function CategorizationBadge({ description, onApply, compact = false }: C
               </p>
             )}
             {onApply && (
-              <p className="text-[10px] text-[#0d9488] dark:text-[#2dd4bf] font-medium">
+              <p className="text-[10px] text-primary dark:text-primary font-medium">
                 {language === 'da' ? 'Klik for at anvende' : 'Click to apply'}
               </p>
             )}
@@ -191,7 +191,7 @@ export function CategorizationSuggestionsList({ descriptions }: { descriptions: 
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-4">
-        <Loader2 className="h-5 w-5 animate-spin text-[#0d9488]" />
+        <Loader2 className="h-5 w-5 animate-spin text-primary" />
       </div>
     );
   }
@@ -213,13 +213,13 @@ export function CategorizationSuggestionsList({ descriptions }: { descriptions: 
             key={idx}
             className="flex items-center gap-2 p-2 rounded-lg bg-gray-50/80 dark:bg-gray-800/50 text-xs"
           >
-            <Sparkles className="h-3 w-3 text-[#0d9488] dark:text-[#2dd4bf] shrink-0" />
+            <Sparkles className="h-3 w-3 text-primary dark:text-primary shrink-0" />
             <span className="flex-1 truncate text-gray-600 dark:text-gray-400 min-w-0">
               {result.description}
             </span>
             <Badge
               variant="outline"
-              className="text-[9px] px-1.5 py-0 shrink-0 bg-[#f0fdf9] dark:bg-[#1a2e2b] border-[#0d9488]/20 dark:border-[#2dd4bf]/20 text-[#0d9488] dark:text-[#2dd4bf] gap-0.5"
+              className="text-[9px] px-1.5 py-0 shrink-0 bg-[#f0fdf9] dark:bg-[#1a2e2b] border-primary/20 dark:border-primary/20 text-primary dark:text-primary gap-0.5"
             >
               {top.accountNumber} {language === 'da' ? top.accountName : top.accountNameEn}
               <span className="opacity-60 ml-0.5">{confidencePercent}%</span>

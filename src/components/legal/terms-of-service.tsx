@@ -706,7 +706,7 @@ export function TermsOfServicePage({ onBack }: TermsOfServicePageProps) {
   return (
     <div className="min-h-[100dvh] flex flex-col bg-[#f8faf9] light-forced login-mesh">
       {/* Decorative background blobs */}
-      <div className="login-shape-3 absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-gradient-to-br from-[#0d9488]/[0.04] to-[#7c9a82]/[0.03] rounded-full blur-3xl pointer-events-none" />
+      <div className="login-shape-3 absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-gradient-to-br from-primary/[0.04] to-[#7c9a82]/[0.03] rounded-full blur-3xl pointer-events-none" />
 
       {/* ─── Sticky Header ─── */}
       <header
@@ -722,7 +722,7 @@ export function TermsOfServicePage({ onBack }: TermsOfServicePageProps) {
             <div className="flex items-center gap-3">
               <button
                 onClick={handleBack}
-                className="flex items-center justify-center h-9 w-9 rounded-xl bg-white/70 hover:bg-white border border-[#e2e8e6]/80 hover:border-[#0d9488]/30 text-gray-600 hover:text-[#0d9488] transition-all duration-150 shadow-sm hover:shadow-md"
+                className="flex items-center justify-center h-9 w-9 rounded-xl bg-white/70 hover:bg-white border border-[#e2e8e6]/80 hover:border-primary/30 text-gray-600 hover:text-primary transition-all duration-150 shadow-sm hover:shadow-md"
                 aria-label={content.backLabel}
               >
                 <ArrowLeft className="h-4 w-4" />
@@ -740,7 +740,7 @@ export function TermsOfServicePage({ onBack }: TermsOfServicePageProps) {
             {/* Right: Language toggle */}
             <button
               onClick={toggleLanguage}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/70 hover:bg-white border border-[#e2e8e6]/80 hover:border-[#0d9488]/30 text-sm font-medium text-gray-600 hover:text-[#0d9488] transition-all duration-150 shadow-sm hover:shadow-md"
+              className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/70 hover:bg-white border border-[#e2e8e6]/80 hover:border-primary/30 text-sm font-medium text-gray-600 hover:text-primary transition-all duration-150 shadow-sm hover:shadow-md"
               aria-label={language === 'da' ? 'Switch to English' : 'Skift til dansk'}
             >
               <Languages className="h-4 w-4" />
@@ -765,8 +765,8 @@ export function TermsOfServicePage({ onBack }: TermsOfServicePageProps) {
           <div className="mb-8 sm:mb-10">
             {/* Decorative icon */}
             <div className="mb-5">
-              <div className="h-14 w-14 rounded-2xl bg-gradient-to-br from-[#0d9488]/10 to-[#2dd4bf]/5 border border-[#0d9488]/10 flex items-center justify-center">
-                <Scale className="h-7 w-7 text-[#0d9488]" />
+              <div className="h-14 w-14 rounded-2xl bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/10 flex items-center justify-center">
+                <Scale className="h-7 w-7 text-primary" />
               </div>
             </div>
 
@@ -790,7 +790,7 @@ export function TermsOfServicePage({ onBack }: TermsOfServicePageProps) {
             aria-label={content.tocLabel}
           >
             <h2 className="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-4 flex items-center gap-2">
-              <FileText className="h-4 w-4 text-[#0d9488]" />
+              <FileText className="h-4 w-4 text-primary" />
               {content.tocLabel}
             </h2>
             <ul className="space-y-1">
@@ -798,13 +798,13 @@ export function TermsOfServicePage({ onBack }: TermsOfServicePageProps) {
                 <li key={item.id}>
                   <button
                     onClick={() => scrollToSection(item.id)}
-                    className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-sm text-gray-600 hover:text-[#0d9488] hover:bg-[#f0fdf9] transition-all duration-150 group"
+                    className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-sm text-gray-600 hover:text-primary hover:bg-[#f0fdf9] transition-all duration-150 group"
                   >
-                    <span className="text-[#0d9488]/60 group-hover:text-[#0d9488] transition-colors">
+                    <span className="text-primary/60 group-hover:text-primary transition-colors">
                       {item.icon}
                     </span>
                     <span className="flex-1 font-medium">{item.title[language]}</span>
-                    <ChevronRight className="h-3.5 w-3.5 text-gray-300 group-hover:text-[#0d9488]/60 transition-colors" />
+                    <ChevronRight className="h-3.5 w-3.5 text-gray-300 group-hover:text-primary/60 transition-colors" />
                   </button>
                 </li>
               ))}
@@ -844,7 +844,7 @@ export function TermsOfServicePage({ onBack }: TermsOfServicePageProps) {
                       <div className="border-t border-[#e2e8e6]/80 bg-[#f0fdf9]/40 p-5 sm:p-6 space-y-4">
                         {/* Company name */}
                         <div className="flex items-start gap-3">
-                          <Building2 className="h-5 w-5 text-[#0d9488] mt-0.5 flex-shrink-0" />
+                          <Building2 className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
                           <div>
                             <p className="text-sm font-semibold text-gray-900">{content.contact.company}</p>
                             <p className="text-sm text-gray-600 whitespace-pre-line mt-0.5">{content.contact.address}</p>
@@ -852,32 +852,32 @@ export function TermsOfServicePage({ onBack }: TermsOfServicePageProps) {
                         </div>
                         {/* CVR */}
                         <div className="flex items-center gap-3">
-                          <Shield className="h-5 w-5 text-[#0d9488] flex-shrink-0" />
+                          <Shield className="h-5 w-5 text-primary flex-shrink-0" />
                           <p className="text-sm text-gray-600">{content.contact.cvr}</p>
                         </div>
                         {/* Phone */}
                         <div className="flex items-center gap-3">
-                          <Phone className="h-5 w-5 text-[#0d9488] flex-shrink-0" />
+                          <Phone className="h-5 w-5 text-primary flex-shrink-0" />
                           <a
                             href={`tel:${content.contact.phone}`}
-                            className="text-sm text-[#0d9488] hover:text-[#0f766e] font-medium transition-colors"
+                            className="text-sm text-primary hover:text-primary font-medium transition-colors"
                           >
                             {content.contact.phone}
                           </a>
                         </div>
                         {/* Email */}
                         <div className="flex items-center gap-3">
-                          <Mail className="h-5 w-5 text-[#0d9488] flex-shrink-0" />
+                          <Mail className="h-5 w-5 text-primary flex-shrink-0" />
                           <a
                             href={`mailto:${content.contact.email}`}
-                            className="text-sm text-[#0d9488] hover:text-[#0f766e] font-medium transition-colors"
+                            className="text-sm text-primary hover:text-primary font-medium transition-colors"
                           >
                             {content.contact.email}
                           </a>
                         </div>
                         {/* Website */}
                         <div className="flex items-center gap-3">
-                          <ExternalLink className="h-5 w-5 text-[#0d9488] flex-shrink-0" />
+                          <ExternalLink className="h-5 w-5 text-primary flex-shrink-0" />
                           <span className="text-sm text-gray-600">{content.contact.website}</span>
                         </div>
                       </div>
@@ -896,7 +896,7 @@ export function TermsOfServicePage({ onBack }: TermsOfServicePageProps) {
           </article>
 
           {/* ─── Bottom CTA ─── */}
-          <div className="mt-12 rounded-2xl bg-gradient-to-br from-[#0d9488]/[0.06] to-[#2dd4bf]/[0.03] border border-[#0d9488]/10 p-6 sm:p-8 text-center">
+          <div className="mt-12 rounded-2xl bg-gradient-to-br from-primary/[0.06] to-primary/[0.03] border border-primary/10 p-6 sm:p-8 text-center">
             <p className="text-sm text-gray-600 mb-1">
               {language === 'da'
                 ? 'Har du spørgsmål til vores Forretningsbetingelser?'
@@ -904,7 +904,7 @@ export function TermsOfServicePage({ onBack }: TermsOfServicePageProps) {
             </p>
             <a
               href={`mailto:${content.contact.email}`}
-              className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#0d9488] hover:text-[#0f766e] transition-colors"
+              className="inline-flex items-center gap-2 text-[15px] font-semibold text-primary hover:text-primary transition-colors"
             >
               <Mail className="h-4 w-4" />
               {content.contact.email}
@@ -918,7 +918,7 @@ export function TermsOfServicePage({ onBack }: TermsOfServicePageProps) {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="sidebar-brand-badge mx-auto mb-2 w-fit">
             <span>Powered by</span>
-            <span className="text-[#0d9488] font-semibold">AlphaAi Consult ApS</span>
+            <span className="text-primary font-semibold">AlphaAi Consult ApS</span>
           </div>
           <p className="text-[11px] text-gray-400 text-center">
             &copy; {new Date().getFullYear()} {content.footerText}

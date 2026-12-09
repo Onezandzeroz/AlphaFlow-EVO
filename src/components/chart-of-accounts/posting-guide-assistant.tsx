@@ -692,18 +692,18 @@ export function PostingGuideAssistant({ user }: PostingGuideAssistantProps) {
         rel="noopener noreferrer"
         className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-gray-50 dark:hover:bg-white/[0.03] transition-colors group"
       >
-        <div className="h-7 w-7 rounded-md bg-[#0d9488]/10 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#0d9488]/20 transition-colors">
-          <Icon className="h-3.5 w-3.5 text-[#0d9488]" />
+        <div className="h-7 w-7 rounded-md bg-primary/10 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-primary/20 transition-colors">
+          <Icon className="h-3.5 w-3.5 text-primary" />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-medium text-gray-900 dark:text-white group-hover:text-[#0d9488] dark:group-hover:text-[#2dd4bf] transition-colors">
+          <p className="text-sm font-medium text-gray-900 dark:text-white group-hover:text-primary dark:group-hover:text-primary transition-colors">
             {isDanish ? ref.title : ref.descriptionEn}
           </p>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 leading-relaxed">
             {isDanish ? ref.description : ref.descriptionEn}
           </p>
         </div>
-        <ArrowUpRight className="h-3.5 w-3.5 text-gray-300 group-hover:text-[#0d9488] shrink-0 mt-1 transition-colors" />
+        <ArrowUpRight className="h-3.5 w-3.5 text-gray-300 group-hover:text-primary shrink-0 mt-1 transition-colors" />
       </a>
     );
   };
@@ -713,7 +713,7 @@ export function PostingGuideAssistant({ user }: PostingGuideAssistantProps) {
       {/* Header */}
       <div>
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-          <Lightbulb className="h-5 w-5 text-[#0d9488]" />
+          <Lightbulb className="h-5 w-5 text-primary" />
           {isDanish ? 'Bogføringsguide' : 'Posting Guide'}
         </h3>
         <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
@@ -731,7 +731,7 @@ export function PostingGuideAssistant({ user }: PostingGuideAssistantProps) {
             onClick={() => { setActiveCategory(cat.category); setSearchQuery(''); }}
             className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors ${
               activeCategory === cat.category
-                ? 'bg-[#0d9488] text-white'
+                ? 'bg-primary text-white'
                 : 'bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-white/10'
             }`}
           >
@@ -766,8 +766,8 @@ export function PostingGuideAssistant({ user }: PostingGuideAssistantProps) {
               <Card key={`${cat.category}-${idx}`} className="stat-card border shadow-sm dark:border dark:border-white/5 overflow-hidden flex flex-col hover:shadow-md transition-shadow">
                 {/* Icon + title header */}
                 <div className="flex items-center gap-2.5 px-4 pt-4 pb-2">
-                  <div className="h-9 w-9 rounded-lg bg-[#0d9488]/10 flex items-center justify-center shrink-0">
-                    <Icon className="h-4 w-4 text-[#0d9488]" />
+                  <div className="h-9 w-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                    <Icon className="h-4 w-4 text-primary" />
                   </div>
                   <h4 className="text-sm font-semibold text-gray-900 dark:text-white leading-tight">
                     {isDanish ? rule.title : rule.titleEn}
@@ -826,7 +826,7 @@ export function PostingGuideAssistant({ user }: PostingGuideAssistantProps) {
                           href={rule.linkUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-[11px] text-[#0d9488] hover:text-[#0d7c66] dark:text-[#2dd4bf] dark:hover:text-[#5eead4] font-medium transition-colors"
+                          className="inline-flex items-center gap-1 text-[11px] text-primary hover:text-[#0d7c66] dark:text-primary dark:hover:text-[#5eead4] font-medium transition-colors"
                         >
                           {isDanish ? rule.linkLabel : rule.linkLabelEn}
                           <ArrowUpRight className="h-3 w-3" />
@@ -837,7 +837,7 @@ export function PostingGuideAssistant({ user }: PostingGuideAssistantProps) {
                         <button
                           type="button"
                           onClick={() => askHermesAboutRule(rule)}
-                          className="inline-flex items-center gap-1 text-[11px] text-[#0d9488] hover:text-[#0d7c66] dark:text-[#2dd4bf] dark:hover:text-[#5eead4] font-medium transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1 text-[11px] text-primary hover:text-[#0d7c66] dark:text-primary dark:hover:text-[#5eead4] font-medium transition-colors cursor-pointer"
                           title={isDanish ? 'Spørg Hermes om denne bogføringsregel' : 'Ask Hermes about this posting rule'}
                         >
                           <Sparkles className="h-3 w-3" />
@@ -862,7 +862,7 @@ export function PostingGuideAssistant({ user }: PostingGuideAssistantProps) {
       <Card className="stat-card border-0 shadow-sm dark:border dark:border-white/5">
         <CardHeader className="pb-2 pt-4 px-5">
           <CardTitle className="text-sm font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-            <ExternalLink className="h-4 w-4 text-[#0d9488]" />
+            <ExternalLink className="h-4 w-4 text-primary" />
             {isDanish ? 'Officiel konteringsvejledning' : 'Official posting guide'}
           </CardTitle>
         </CardHeader>
@@ -903,14 +903,14 @@ export function PostingGuideAssistant({ user }: PostingGuideAssistantProps) {
       </Card>
 
       {/* Custom guide note */}
-      <Card className="stat-card bg-[#0d9488]/5 border-[#0d9488]/20">
+      <Card className="stat-card bg-primary/5 border-primary/20">
         <CardContent className="p-4">
           <div className="flex items-start gap-3">
-            <div className="h-8 w-8 rounded-lg bg-[#0d9488]/10 flex items-center justify-center shrink-0 mt-0.5">
-              <HelpCircle className="h-4 w-4 text-[#0d9488]" />
+            <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
+              <HelpCircle className="h-4 w-4 text-primary" />
             </div>
             <div className="text-xs text-gray-600 dark:text-gray-400 space-y-1">
-              <p className="font-medium text-[#0d9488] dark:text-[#2dd4bf]">
+              <p className="font-medium text-primary dark:text-primary">
                 {isDanish ? 'Tilføj din egen konteringsvejledning' : 'Add your own posting guide'}
               </p>
               <p>

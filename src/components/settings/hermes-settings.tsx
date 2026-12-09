@@ -333,7 +333,7 @@ export function HermesSettings({ user }: HermesSettingsProps) {
       {/* ── Main Grid ── */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
         {/* ── Data Access Card ── */}
-        <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5">
+        <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
           <CardHeader className="pb-4">
             <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
               <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center shrink-0">
@@ -376,7 +376,7 @@ export function HermesSettings({ user }: HermesSettingsProps) {
         </Card>
 
         {/* ── Knowledge Card ── */}
-        <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5">
+        <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
           <CardHeader className="pb-4">
             <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
               <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-amber-500 to-yellow-500 flex items-center justify-center shrink-0">
@@ -413,7 +413,7 @@ export function HermesSettings({ user }: HermesSettingsProps) {
       {isSuperDev && <HermesSkillsAdmin />}
 
       {/* ── Capabilities Card ── */}
-      <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5">
+      <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
         <CardHeader className="pb-4">
           <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
             <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center shrink-0">

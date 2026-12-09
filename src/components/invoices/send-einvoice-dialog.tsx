@@ -293,7 +293,7 @@ export function SendEInvoiceDialog({
       setPreflightResult(null);
       setPreflightDismissed(false);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [channel, activeScheme, endpointInfo.identifier, endpointInfo.nhrScheme, isEInvoiceChannel, apConnected, hasEndpoint]);
 
   // ── Fetch XML preview (before early return) ──
@@ -457,23 +457,23 @@ export function SendEInvoiceDialog({
       <DialogContent className="sm:max-w-lg w-[95vw] p-0 gap-0 overflow-hidden bg-white dark:bg-[#1a1f1e] rounded-2xl shadow-2xl border border-gray-200 dark:border-white/10">
         <div className="w-full overflow-hidden">
           {/* ── Header ── */}
-          <div className="bg-gradient-to-r from-[#0d9488] to-[#14b8a6] dark:from-[#0f766e] dark:to-[#0d9488] px-6 py-5">
+          <div className="border-b border-border px-6 py-5">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+              <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                 {isSent ? (
-                  <CheckCircle2 className="h-5 w-5 text-white" />
+                  <CheckCircle2 className="h-5 w-5 text-primary" />
                 ) : (
-                  <Send className="h-5 w-5 text-white" />
+                  <Send className="h-5 w-5 text-primary" />
                 )}
               </div>
               <div>
-                <h2 className="text-lg font-semibold text-white">
+                <h2 className="text-lg font-semibold text-foreground">
                   {isSent
                     ? (isDa ? `E-${docNounDa} sendt` : `E-${docNounEn} sent`)
                     : (isDa ? `Send e-${docNounDa}` : `Send e-${docNounEn}`)
                   }
                 </h2>
-                <p className="text-sm text-white/80 mt-0.5">
+                <p className="text-sm text-muted-foreground mt-0.5">
                   {isDa
                     ? `${docNounDaCap} ${invoice.invoiceNumber} — ${invoice.customerName}`
                     : `${docNounEnCap} ${invoice.invoiceNumber} — ${invoice.customerName}`
@@ -641,7 +641,7 @@ export function SendEInvoiceDialog({
 
             {/* Invoice info badges */}
             <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="secondary" className="text-xs font-medium gap-1 bg-[#0d9488]/10 text-[#0d9488] border border-[#0d9488]/20">
+              <Badge variant="secondary" className="text-xs font-medium gap-1 bg-primary/10 text-primary border border-primary/20">
                 <FileText className="h-3 w-3" />
                 {invoice.invoiceNumber}
               </Badge>
@@ -820,7 +820,7 @@ export function SendEInvoiceDialog({
                   <div className="mt-2 space-y-2">
                     {!showXmlPreview ? null : isLoadingXml ? (
                       <div className="flex items-center justify-center py-8">
-                        <Loader2 className="h-5 w-5 text-[#0d9488] animate-spin" />
+                        <Loader2 className="h-5 w-5 text-primary animate-spin" />
                       </div>
                     ) : xmlPreview ? (
                       <pre className="text-xs bg-gray-50 dark:bg-white/5 rounded-lg p-3 overflow-auto max-h-64 font-mono whitespace-pre-wrap break-all text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-white/10">
@@ -884,7 +884,7 @@ export function SendEInvoiceDialog({
               <Button
                 onClick={handleSend}
                 disabled={isSending || !canSend}
-                className="bg-[#0d9488] hover:bg-[#0f766e] text-white gap-2 min-w-[140px]"
+                className="bg-primary hover:bg-[#0f766e] text-white gap-2 min-w-[140px]"
               >
                 {isSending ? (
                   <Loader2 className="h-4 w-4 animate-spin" />

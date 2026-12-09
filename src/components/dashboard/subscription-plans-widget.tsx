@@ -157,15 +157,15 @@ function WidgetPlanCard({
     >
       {/* Icon */}
       <div className={`rounded-xl flex items-center justify-center mb-3 ${isMobile ? 'h-12 w-12' : 'h-10 w-10 sm:h-12 sm:w-12'}
-        bg-[#2dd4bf]/10`}
+        bg-primary/10`}
       >
-        <Lock className={`text-[#2dd4bf] ${isMobile ? 'h-6 w-6' : 'h-5 w-5 sm:h-6 sm:w-6'}`} />
+        <Lock className={`text-primary ${isMobile ? 'h-6 w-6' : 'h-5 w-5 sm:h-6 sm:w-6'}`} />
       </div>
 
       {/* Plan name */}
       <p className={`font-bold uppercase tracking-wider mb-1.5
         ${isMobile ? 'text-sm' : 'text-xs sm:text-sm'}
-        text-[#2dd4bf]`}
+        text-primary`}
       >
         {plan.name}
       </p>
@@ -201,7 +201,7 @@ function WidgetPlanCard({
         {plan.features.map((feat, i) => (
           <li key={i} className="flex items-start gap-2">
             <Check className={`shrink-0 mt-0.5 ${isMobile ? 'h-4 w-4' : 'h-3.5 w-3.5'}
-              text-[#2dd4bf]/80`}
+              text-primary/80`}
             />
             <span className={`text-white/55 leading-snug ${isMobile ? 'text-xs' : 'text-[10px] sm:text-xs'}`}>
               {isDa ? feat.da : feat.en}
@@ -222,7 +222,7 @@ function WidgetPlanCard({
           rounded-xl font-semibold
           transition-all duration-200 hover:shadow-md active:scale-[0.97]
           ${isMobile ? 'h-12 text-sm mt-3' : 'h-10 sm:h-11 px-3 sm:px-4 text-xs sm:text-sm'}
-          bg-[#0d9488]/80 hover:bg-[#0d9488] text-white/90 hover:text-white border border-[#0d9488]/40`}
+          bg-primary/80 hover:bg-primary text-white/90 hover:text-white border border-primary/40`}
       >
         <span>{isDa ? plan.ctaDa : plan.ctaEn}</span>
         <ArrowRight className={`opacity-70 group-hover:opacity-100 transition-opacity ${isMobile ? 'h-4 w-4' : 'h-3 w-3 sm:h-3.5 sm:w-3.5'}`} />
@@ -355,7 +355,7 @@ function WidgetCarousel({
             className={`
               transition-all duration-300 rounded-full
               ${i === activeIndex
-                ? 'w-7 h-2.5 bg-[#2dd4bf] shadow-sm shadow-[#2dd4bf]/30'
+                ? 'w-7 h-2.5 bg-primary shadow-sm shadow-primary/30'
                 : 'w-2.5 h-2.5 bg-white/20 hover:bg-white/40'
               }
             `}
@@ -399,13 +399,13 @@ export function SubscriptionPlansWidget() {
       />
 
       {/* Decorative glow orbs */}
-      <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-[#0d9488]/[0.07] blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-[#2dd4bf]/[0.05] blur-3xl pointer-events-none" />
+      <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-primary/[0.07] blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-primary/[0.05] blur-3xl pointer-events-none" />
 
       {/* Header */}
       <div className="relative pt-5 sm:pt-8 pb-3 sm:pb-5 px-5 sm:px-6 text-center">
         <div className="flex items-center justify-center gap-2 mb-2">
-          <span className="text-[#2dd4bf] text-xs font-medium tracking-widest uppercase opacity-80">
+          <span className="text-primary text-xs font-medium tracking-widest uppercase opacity-80">
             .TBKEY
           </span>
         </div>

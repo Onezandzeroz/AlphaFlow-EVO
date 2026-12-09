@@ -116,7 +116,7 @@ export function ProfitLossWaterfall({ dateRange }: ProfitLossWaterfallProps) {
     return (
       <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg p-3">
         <p className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">{data.fullName}</p>
-        <p className={`text-sm font-bold tabular-nums ${data.amount >= 0 ? 'text-[#0d9488]' : 'text-[#dc4a45]'}`}>
+        <p className={`text-sm font-bold tabular-nums ${data.amount >= 0 ? 'text-primary' : 'text-[#dc4a45]'}`}>
           {data.amount >= 0 ? '+' : ''}{tc(data.amount)}
         </p>
       </div>
@@ -127,7 +127,7 @@ export function ProfitLossWaterfall({ dateRange }: ProfitLossWaterfallProps) {
     return (
       <Card className="stat-card">
         <CardContent className="p-4 sm:p-6 flex items-center justify-center min-h-[200px]">
-          <Loader2 className="h-6 w-6 animate-spin text-[#0d9488]" />
+          <Loader2 className="h-6 w-6 animate-spin text-primary" />
         </CardContent>
       </Card>
     );
@@ -141,8 +141,8 @@ export function ProfitLossWaterfall({ dateRange }: ProfitLossWaterfallProps) {
     <Card className="stat-card overflow-hidden">
       <div className="flex items-center justify-between px-4 sm:px-5 pt-4 pb-3">
         <div className="flex items-center gap-2.5">
-          <div className="h-8 w-8 rounded-lg bg-[#0d9488]/10 dark:bg-[#2dd4bf]/15 flex items-center justify-center">
-            <TrendingUp className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+          <div className="h-8 w-8 rounded-lg bg-primary/10 dark:bg-primary/15 flex items-center justify-center">
+            <TrendingUp className="h-4 w-4 text-primary dark:text-primary" />
           </div>
           <div>
             <h3 className="text-sm font-semibold text-gray-900 dark:text-white">{language === 'da' ? 'Resultatopgørelse' : 'Profit & Loss'}</h3>
@@ -170,7 +170,7 @@ export function ProfitLossWaterfall({ dateRange }: ProfitLossWaterfallProps) {
               <p className="text-[10px] font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">
                 {language === 'da' ? 'Indtægter' : 'Revenue'}
               </p>
-              <p className="text-sm font-bold text-[#0d9488] dark:text-[#2dd4bf] tabular-nums mt-0.5">
+              <p className="text-sm font-bold text-primary dark:text-primary tabular-nums mt-0.5">
                 {tc(summary.totalRevenue)}
               </p>
             </div>
@@ -186,7 +186,7 @@ export function ProfitLossWaterfall({ dateRange }: ProfitLossWaterfallProps) {
               <p className="text-[10px] font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">
                 {language === 'da' ? 'Margin' : 'Margin'}
               </p>
-              <p className={`text-sm font-bold tabular-nums mt-0.5 ${summary.marginPercent >= 0 ? 'text-[#0d9488]' : 'text-[#dc4a45]'}`}>
+              <p className={`text-sm font-bold tabular-nums mt-0.5 ${summary.marginPercent >= 0 ? 'text-primary' : 'text-[#dc4a45]'}`}>
                 {summary.marginPercent}%
               </p>
             </div>
@@ -224,14 +224,14 @@ export function ProfitLossWaterfall({ dateRange }: ProfitLossWaterfallProps) {
                 {chartData.map((entry, index) => (
                   <Cell
                     key={`cell-pos-${index}`}
-                    fill={entry.type === 'net' ? '#0d9488' : entry.type === 'subtotal' ? '#14b8a6' : '#0d9488'}
+                    fill={entry.type === 'net' ? 'var(--chart-1)' : entry.type === 'subtotal' ? 'var(--chart-1)' : 'var(--chart-1)'}
                     fillOpacity={entry.type === 'subtotal' ? 0.7 : 1}
                   />
                 ))}
               </Bar>
               <Bar dataKey="negative" stackId="waterfall" radius={[3, 3, 0, 0]}>
                 {chartData.map((entry, index) => (
-                  <Cell key={`cell-neg-${index}`} fill="#dc4a45" />
+                  <Cell key={`cell-neg-${index}`} fill="var(--destructive)" />
                 ))}
               </Bar>
             </BarChart>

@@ -141,7 +141,7 @@ export function OTPInput({
             'bg-white/60 dark:bg-white/5',
             error
               ? 'border-red-400 focus:border-red-500 focus:ring-red-500/30 text-red-700 dark:text-red-400'
-              : 'border-gray-300 dark:border-white/15 focus:border-[#0d9488] focus:ring-[#0d9488]/30 text-gray-900 dark:text-white',
+              : 'border-gray-300 dark:border-white/15 focus:border-primary focus:ring-primary/30 text-gray-900 dark:text-white',
             disabled && 'opacity-50 cursor-not-allowed'
           )}
           aria-label={`Digit ${index + 1}`}

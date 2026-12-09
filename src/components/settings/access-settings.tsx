@@ -496,7 +496,7 @@ export function AccessSettings({ userId, user }: AccessSettingsProps) {
                     <Button
                       onClick={() => showPlanPrompt()}
                       size="sm"
-                      className="shrink-0 bg-[#0d9488] hover:bg-[#0f766e] text-white gap-1.5"
+                      className="shrink-0 bg-primary hover:bg-[#0f766e] text-white gap-1.5"
                     >
                       <Zap className="h-3.5 w-3.5" />
                       {language === 'da' ? 'Opgrader' : 'Upgrade'}
@@ -554,7 +554,7 @@ export function AccessSettings({ userId, user }: AccessSettingsProps) {
       </Card>
 
       {/* ═══ PROOF UPLOAD CARD ═══ */}
-      <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5">
+      <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
         <CardHeader className="pb-4">
           <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
             <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center shrink-0">
@@ -582,10 +582,10 @@ export function AccessSettings({ userId, user }: AccessSettingsProps) {
               onClick={() => !isUploading && fileInputRef.current?.click()}
               className={`relative rounded-xl border-2 border-dashed p-6 sm:p-8 text-center cursor-pointer transition-all ${
                 isDragOver
-                  ? 'border-[#0d9488] bg-[#0d9488]/5 dark:border-[#2dd4bf] dark:bg-[#2dd4bf]/5'
+                  ? 'border-primary bg-primary/5 dark:border-primary dark:bg-primary/5'
                   : isUploading
                     ? 'border-gray-300 dark:border-white/20 bg-gray-50 dark:bg-white/5 cursor-wait'
-                    : 'border-gray-300 dark:border-white/10 hover:border-[#0d9488] dark:hover:border-[#2dd4bf] hover:bg-[#0d9488]/5 dark:hover:bg-[#2dd4bf]/5'
+                    : 'border-gray-300 dark:border-white/10 hover:border-primary dark:hover:border-primary hover:bg-primary/5 dark:hover:bg-primary/5'
               }`}
             >
               <input
@@ -598,7 +598,7 @@ export function AccessSettings({ userId, user }: AccessSettingsProps) {
 
               {isUploading ? (
                 <div className="space-y-3">
-                  <Loader2 className="h-10 w-10 text-[#0d9488] dark:text-[#2dd4bf] mx-auto animate-spin" />
+                  <Loader2 className="h-10 w-10 text-primary dark:text-primary mx-auto animate-spin" />
                   <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
                     {t('uploadingProof')}
                   </p>
@@ -612,12 +612,12 @@ export function AccessSettings({ userId, user }: AccessSettingsProps) {
                 <div className="space-y-3">
                   <div className={`h-12 w-12 rounded-xl mx-auto flex items-center justify-center transition-colors ${
                     isDragOver
-                      ? 'bg-[#0d9488]/10 dark:bg-[#2dd4bf]/10'
+                      ? 'bg-primary/10 dark:bg-primary/10'
                       : 'bg-gray-100 dark:bg-white/5'
                   }`}>
                     <Upload className={`h-6 w-6 transition-colors ${
                       isDragOver
-                        ? 'text-[#0d9488] dark:text-[#2dd4bf]'
+                        ? 'text-primary dark:text-primary'
                         : 'text-gray-400 dark:text-gray-500'
                     }`} />
                   </div>
@@ -690,7 +690,7 @@ export function AccessSettings({ userId, user }: AccessSettingsProps) {
                 onClick={() => fileInputRef.current?.click()}
                 disabled={isUploading}
                 variant="outline"
-                className="border-[#0d9488] text-[#0d9488] hover:bg-[#0d9488] hover:text-white dark:border-[#2dd4bf] dark:text-[#2dd4bf] dark:hover:bg-[#2dd4bf] dark:hover:text-gray-900 gap-2"
+                className="border-primary text-primary hover:bg-primary hover:text-white dark:border-primary dark:text-primary dark:hover:bg-primary dark:hover:text-gray-900 gap-2"
               >
                 {isUploading ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -751,7 +751,7 @@ export function AccessSettings({ userId, user }: AccessSettingsProps) {
           <Card className="shadow-sm">
             <CardHeader className="pb-3">
               <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#0d9488] to-[#14b8a6] flex items-center justify-center shrink-0">
+                <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-primary to-[#14b8a6] flex items-center justify-center shrink-0">
                   <Download className="h-4 w-4 text-white" />
                 </div>
                 {language === 'da'

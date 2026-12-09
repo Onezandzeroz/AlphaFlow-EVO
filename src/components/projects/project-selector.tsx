@@ -82,7 +82,7 @@ export function ProjectSelector({ value, onChange, companyId }: ProjectSelectorP
     if (isProjectMode && activeProjectId && value !== activeProjectId) {
       onChange(activeProjectId);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [isProjectMode, activeProjectId]);
 
   // ── Project mode: locked chip ──

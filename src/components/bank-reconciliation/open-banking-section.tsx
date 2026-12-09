@@ -1192,7 +1192,7 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
             <CardHeader className="pb-3 cursor-pointer hover:bg-gray-50 dark:hover:bg-white/5 rounded-t-lg transition-colors">
               <div className="flex items-center justify-between w-full">
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-full bg-gradient-to-br from-[#0d9488] to-[#5eead4] flex items-center justify-center">
+                  <div className="h-10 w-10 rounded-full bg-gradient-to-br from-primary to-[#5eead4] flex items-center justify-center">
                     <Zap className="h-5 w-5 text-white" />
                   </div>
                   <div className="text-left">
@@ -1239,11 +1239,11 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
               {connections.length > 0 && (
                 <>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div className="p-3 rounded-xl bg-[#0d9488]/5 dark:bg-[#0d9488]/10 border border-[#0d9488]/10">
+                    <div className="p-3 rounded-xl bg-primary/5 dark:bg-primary/10 border border-primary/10">
                       <p className="text-xs text-gray-500 dark:text-gray-400">
                         {language === 'da' ? 'Aktive' : 'Active'}
                       </p>
-                      <p className="text-lg font-bold text-[#0d9488] dark:text-[#2dd4bf]">
+                      <p className="text-lg font-bold text-primary dark:text-primary">
                         {activeConnections.length}
                       </p>
                     </div>
@@ -1289,8 +1289,8 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
               {/* ── Connection cards ── */}
               {connections.length === 0 ? (
                 <div className="py-8 text-center">
-                  <div className="inline-flex items-center justify-center h-14 w-14 rounded-full bg-[#0d9488]/10 mb-3">
-                    <Landmark className="h-7 w-7 text-[#0d9488] dark:text-[#2dd4bf]" />
+                  <div className="inline-flex items-center justify-center h-14 w-14 rounded-full bg-primary/10 mb-3">
+                    <Landmark className="h-7 w-7 text-primary dark:text-primary" />
                   </div>
                   <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-1">
                     {language === 'da'
@@ -1304,7 +1304,7 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
                   </p>
                   <Button
                     onClick={openConnectDialog}
-                    className="gap-2 bg-[#0d9488] hover:bg-[#0f766e] text-white font-medium"
+                    className="gap-2 bg-primary hover:bg-primary/80 text-white font-medium"
                   >
                     <Plus className="h-4 w-4" />
                     {language === 'da' ? 'Tilknyt bankkonto' : 'Connect bank account'}
@@ -1331,18 +1331,18 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
                               ? 'bg-slate-50/50 dark:bg-slate-500/5 border-slate-200/50 dark:border-slate-500/10'
                               : connection.status === 'PENDING'
                                 ? 'bg-amber-50/50 dark:bg-amber-500/5 border-amber-200/50 dark:border-amber-500/10'
-                                : 'bg-gray-50 dark:bg-white/5 border-gray-100 dark:border-white/10 hover:border-[#0d9488]/30'
+                                : 'bg-gray-50 dark:bg-white/5 border-gray-100 dark:border-white/10 hover:border-primary/30'
                         }`}
                       >
                         {/* Bank icon */}
                         <div className={`h-10 w-10 sm:h-11 sm:w-11 rounded-full flex items-center justify-center shrink-0 ${
                           connection.status === 'ACTIVE'
-                            ? 'bg-[#0d9488]/10'
+                            ? 'bg-primary/10'
                             : 'bg-gray-100 dark:bg-white/10'
                         }`}>
                           <BankIcon className={`h-5 w-5 ${
                             connection.status === 'ACTIVE'
-                              ? 'text-[#0d9488] dark:text-[#2dd4bf]'
+                              ? 'text-primary dark:text-primary'
                               : 'text-gray-400 dark:text-gray-500'
                           }`} />
                         </div>
@@ -1358,7 +1358,7 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
                               {statusConfig.label}
                             </Badge>
                             {(connection as any).isDemo && (
-                              <Badge variant="outline" className="text-[10px] border-[#0d9488]/30 text-[#0d9488]">
+                              <Badge variant="outline" className="text-[10px] border-primary/30 text-primary">
                                 Demo
                               </Badge>
                             )}
@@ -1428,7 +1428,7 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="h-8 w-8 p-0 text-[#0d9488] hover:text-[#0f766e] hover:bg-[#0d9488]/10"
+                              className="h-8 w-8 p-0 text-primary hover:text-primary hover:bg-primary/10"
                               onClick={() => handleSync(connection.id)}
                               disabled={isSyncing || connection.status === 'REVOKED' || connection.status === 'INACTIVE'}
                               title={language === 'da' ? 'Synkroniser nu' : 'Sync now'}
@@ -1536,7 +1536,7 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
                         onClick={openConnectDialog}
                         variant="outline"
                         size="sm"
-                        className="gap-1.5 border-[#0d9488]/30 text-[#0d9488] hover:bg-[#0d9488]/10 hover:text-[#0f766e]"
+                        className="gap-1.5 border-primary/30 text-primary hover:bg-primary/10 hover:text-primary"
                       >
                         <Plus className="h-3.5 w-3.5" />
                         {language === 'da' ? 'Tilknyt bankkonto' : 'Connect bank'}
@@ -1544,7 +1544,7 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
                       <Button
                         onClick={handleAiMatch}
                         size="sm"
-                        className="gap-1.5 bg-[#0d9488] hover:bg-[#0f766e] text-white font-medium"
+                        className="gap-1.5 bg-primary hover:bg-primary/80 text-white font-medium"
                         disabled={isRunningAiMatch || totalUnmatched === 0}
                       >
                         {isRunningAiMatch ? (
@@ -1597,8 +1597,8 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
           <DialogHeader>
             <DialogTitle className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <div className="h-8 w-8 rounded-full bg-[#0d9488]/10 flex items-center justify-center">
-                  <Landmark className="h-4 w-4 text-[#0d9488]" />
+                <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center">
+                  <Landmark className="h-4 w-4 text-primary" />
                 </div>
                 {language === 'da' ? 'Tilknyt bankkonto' : 'Connect bank account'}
               </div>
@@ -1622,10 +1622,10 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
           <div className="space-y-4 py-2">
             {/* Auto-fill notice */}
             {autofilledFields.size > 0 && (
-              <div className="flex items-start gap-2 p-3 rounded-lg bg-[#0d9488]/5 border border-[#0d9488]/10">
-                <ArrowDownToLine className="h-4 w-4 text-[#0d9488] mt-0.5 shrink-0" />
+              <div className="flex items-start gap-2 p-3 rounded-lg bg-primary/5 border border-primary/10">
+                <ArrowDownToLine className="h-4 w-4 text-primary mt-0.5 shrink-0" />
                 <div className="text-[11px] text-gray-600 dark:text-gray-400 leading-relaxed">
-                  <span className="font-medium text-[#0d9488] dark:text-[#2dd4bf]">
+                  <span className="font-medium text-primary dark:text-primary">
                     {language === 'da' ? 'Auto-udfyldt fra virksomhedsoplysninger' : 'Auto-filled from company info'}
                   </span>
                   {' — '}
@@ -1639,7 +1639,7 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
             {/* Loading company info */}
             {isFetchingCompanyInfo && connectDialogOpen && (
               <div className="flex items-center gap-2 p-3 rounded-lg bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/10">
-                <Loader2 className="h-4 w-4 text-[#0d9488] animate-spin shrink-0" />
+                <Loader2 className="h-4 w-4 text-primary animate-spin shrink-0" />
                 <span className="text-[11px] text-gray-500 dark:text-gray-400">
                   {language === 'da' ? 'Indlæser virksomhedsoplysninger...' : 'Loading company info...'}
                 </span>
@@ -1683,7 +1683,7 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
               <Label className="text-sm font-medium">
                 {language === 'da' ? 'Bank' : 'Bank'} <span className="text-red-500">*</span>
                 {autofilledFields.has('provider') && (
-                  <span className="ml-1.5 text-[10px] font-normal text-[#0d9488] dark:text-[#2dd4bf]">
+                  <span className="ml-1.5 text-[10px] font-normal text-primary dark:text-primary">
                     {language === 'da' ? '(auto-detected)' : '(auto-detected)'}
                   </span>
                 )}
@@ -1698,7 +1698,7 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
                       <div className="flex items-center gap-2">
                         <span>{bank.name}</span>
                         {'isDemo' in bank && bank.isDemo && (
-                          <Badge variant="outline" className="text-[9px] px-1.5 py-0 border-[#0d9488]/30 text-[#0d9488]">
+                          <Badge variant="outline" className="text-[9px] px-1.5 py-0 border-primary/30 text-primary">
                             {language === 'da' ? 'Test' : 'Test'}
                           </Badge>
                         )}
@@ -1734,7 +1734,7 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
                 {language === 'da' ? 'Registreringsnummer' : 'Registration number'}{' '}
                 <span className="text-red-500">*</span>
                 {autofilledFields.has('regNumber') && (
-                  <span className="ml-1.5 text-[10px] font-normal text-[#0d9488] dark:text-[#2dd4bf]">
+                  <span className="ml-1.5 text-[10px] font-normal text-primary dark:text-primary">
                     (auto)
                   </span>
                 )}
@@ -1747,7 +1747,7 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
                 }}
                 placeholder="1234"
                 maxLength={4}
-                className={`font-mono ${autofilledFields.has('regNumber') ? 'bg-[#0d9488]/5 dark:bg-[#0d9488]/10 border-[#0d9488]/20' : 'bg-gray-50 dark:bg-white/5'}`}
+                className={`font-mono ${autofilledFields.has('regNumber') ? 'bg-primary/5 dark:bg-primary/10 border-primary/20' : 'bg-gray-50 dark:bg-white/5'}`}
               />
               <p className="text-[11px] text-gray-500 dark:text-gray-400">
                 {language === 'da' ? '4 cifre' : '4 digits'}
@@ -1762,7 +1762,7 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
                 {language === 'da' ? 'Kontonummer' : 'Account number'}{' '}
                 <span className="text-red-500">*</span>
                 {autofilledFields.has('accountNumber') && (
-                  <span className="ml-1.5 text-[10px] font-normal text-[#0d9488] dark:text-[#2dd4bf]">
+                  <span className="ml-1.5 text-[10px] font-normal text-primary dark:text-primary">
                     (auto)
                   </span>
                 )}
@@ -1771,7 +1771,7 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
                 value={connectAccountNumber}
                 onChange={(e) => setConnectAccountNumber(e.target.value)}
                 placeholder={language === 'da' ? 'Indtast kontonummer' : 'Enter account number'}
-                className={`font-mono ${autofilledFields.has('accountNumber') ? 'bg-[#0d9488]/5 dark:bg-[#0d9488]/10 border-[#0d9488]/20' : 'bg-gray-50 dark:bg-white/5'}`}
+                className={`font-mono ${autofilledFields.has('accountNumber') ? 'bg-primary/5 dark:bg-primary/10 border-primary/20' : 'bg-gray-50 dark:bg-white/5'}`}
               />
             </div>
             )}
@@ -1785,7 +1785,7 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
                   ({language === 'da' ? 'valgfri' : 'optional'})
                 </span>
                 {autofilledFields.has('iban') && (
-                  <span className="ml-1.5 text-[10px] font-normal text-[#0d9488] dark:text-[#2dd4bf]">
+                  <span className="ml-1.5 text-[10px] font-normal text-primary dark:text-primary">
                     (auto)
                   </span>
                 )}
@@ -1794,7 +1794,7 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
                 value={connectIban}
                 onChange={(e) => setConnectIban(e.target.value.toUpperCase())}
                 placeholder="DK00 0000 0000 0000 00"
-                className={`font-mono ${autofilledFields.has('iban') ? 'bg-[#0d9488]/5 dark:bg-[#0d9488]/10 border-[#0d9488]/20' : 'bg-gray-50 dark:bg-white/5'}`}
+                className={`font-mono ${autofilledFields.has('iban') ? 'bg-primary/5 dark:bg-primary/10 border-primary/20' : 'bg-gray-50 dark:bg-white/5'}`}
               />
             </div>
             )}
@@ -1808,7 +1808,7 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
                   ({language === 'da' ? 'valgfri' : 'optional'})
                 </span>
                 {autofilledFields.has('accountName') && (
-                  <span className="ml-1.5 text-[10px] font-normal text-[#0d9488] dark:text-[#2dd4bf]">
+                  <span className="ml-1.5 text-[10px] font-normal text-primary dark:text-primary">
                     (auto)
                   </span>
                 )}
@@ -1817,7 +1817,7 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
                 value={connectAccountName}
                 onChange={(e) => setConnectAccountName(e.target.value)}
                 placeholder={language === 'da' ? 'f.eks. Virksomhedskonto' : 'e.g. Business account'}
-                className={autofilledFields.has('accountName') ? 'bg-[#0d9488]/5 dark:bg-[#0d9488]/10 border-[#0d9488]/20' : 'bg-gray-50 dark:bg-white/5'}
+                className={autofilledFields.has('accountName') ? 'bg-primary/5 dark:bg-primary/10 border-primary/20' : 'bg-gray-50 dark:bg-white/5'}
               />
             </div>
             )}
@@ -1846,8 +1846,8 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
             </div>
 
             {/* Security notice */}
-            <div className="flex items-start gap-2 p-3 rounded-lg bg-[#0d9488]/5 border border-[#0d9488]/10">
-              <Shield className="h-4 w-4 text-[#0d9488] mt-0.5 shrink-0" />
+            <div className="flex items-start gap-2 p-3 rounded-lg bg-primary/5 border border-primary/10">
+              <Shield className="h-4 w-4 text-primary mt-0.5 shrink-0" />
               <p className="text-[11px] text-gray-600 dark:text-gray-400 leading-relaxed">
                 {language === 'da'
                   ? 'Dine bankoplysninger er krypteret og sikret i henhold til PSD2/Open Banking-reglerne. Vi gemmer aldrig dine loginoplysninger.'
@@ -1871,7 +1871,7 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
             <Button
               onClick={handleConnect}
               disabled={isConnecting || !connectProvider || (connectProvider !== 'tink' && !connectAccountNumber)}
-              className="gap-2 bg-[#0d9488] hover:bg-[#0f766e] text-white font-medium"
+              className="gap-2 bg-primary hover:bg-primary/80 text-white font-medium"
             >
               {isConnecting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -1892,7 +1892,7 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
           <DialogHeader>
             <DialogTitle className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Settings className="h-4 w-4 text-[#0d9488]" />
+                <Settings className="h-4 w-4 text-primary" />
                 {language === 'da' ? 'Rediger bankforbindelse' : 'Edit bank connection'}
               </div>
               <ClearFormButton
@@ -2008,7 +2008,7 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
             <Button
               onClick={handleEdit}
               disabled={isEditing}
-              className="gap-2 bg-[#0d9488] hover:bg-[#0f766e] text-white font-medium"
+              className="gap-2 bg-primary hover:bg-primary/80 text-white font-medium"
             >
               {isEditing && <Loader2 className="h-4 w-4 animate-spin" />}
               {language === 'da' ? 'Gem' : 'Save'}
@@ -2090,7 +2090,7 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
             {consentInfo && (
               <div className="rounded-xl bg-gray-50 dark:bg-white/5 p-4 space-y-2">
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-full bg-gradient-to-br from-[#0d9488] to-[#5eead4] flex items-center justify-center">
+                  <div className="h-10 w-10 rounded-full bg-gradient-to-br from-primary to-[#5eead4] flex items-center justify-center">
                     <Landmark className="h-5 w-5 text-white" />
                   </div>
                   <div>
@@ -2124,7 +2124,7 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
             {/* Explanation — Tink-specific vs generic */}
             {consentInfo?.providerProvidesAccounts ? (
               <div className="flex items-start gap-2 text-xs text-gray-500 dark:text-gray-400">
-                <Info className="h-4 w-4 shrink-0 mt-0.5 text-[#0d9488]" />
+                <Info className="h-4 w-4 shrink-0 mt-0.5 text-primary" />
                 <p className="leading-relaxed">
                   {language === 'da'
                     ? 'Du vil blive sendt til Tink, hvor du logger ind med dit bank-ID (MitID/NemID). Efter godkendelse vælger du hvilken konto der skal synkroniseres med AlphaFlow.'
@@ -2133,7 +2133,7 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
               </div>
             ) : (
               <div className="flex items-start gap-2 text-xs text-gray-500 dark:text-gray-400">
-                <Info className="h-4 w-4 shrink-0 mt-0.5 text-[#0d9488]" />
+                <Info className="h-4 w-4 shrink-0 mt-0.5 text-primary" />
                 <p className="leading-relaxed">
                   {language === 'da'
                     ? 'For at oprette forbindelse til din bank, skal du godkende adgang via bankens sikre godkendelsesside (SCA — Strong Customer Authentication). Dette er et krav fra PSD2/EU-lovgivningen for at beskytte dine data.'
@@ -2164,7 +2164,7 @@ export function OpenBankingSection({ user, onSyncComplete }: OpenBankingSectionP
             <Button
               onClick={handleConsentAuthorize}
               disabled={isAuthorizing}
-              className="gap-2 bg-[#0d9488] hover:bg-[#0f766e] text-white font-medium"
+              className="gap-2 bg-primary hover:bg-primary/80 text-white font-medium"
             >
               {isAuthorizing ? (
                 <>

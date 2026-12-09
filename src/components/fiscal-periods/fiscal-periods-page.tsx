@@ -315,7 +315,7 @@ export function FiscalPeriodsPage({ user }: FiscalPeriodsPageProps) {
           onValueChange={(value) => setSelectedYear(Number(value))}
         >
           <SelectTrigger className="w-full sm:w-32">
-            <CalendarDays className="h-4 w-4 mr-1.5 text-[#0d9488]" />
+            <CalendarDays className="h-4 w-4 mr-1.5 text-primary" />
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -331,7 +331,7 @@ export function FiscalPeriodsPage({ user }: FiscalPeriodsPageProps) {
         <Button
           onClick={() => guardWriteAccess(isDanish ? 'Opret regnskabsår' : 'Create fiscal year', handleCreateYear)}
           disabled={isCreatingYear || yearSummary.total === 12}
-          className="w-full sm:w-auto bg-[#0d9488] hover:bg-[#0f766e] text-white font-medium gap-2 shadow-lg shadow-[#0d9488]/20 transition-all"
+          className="w-full sm:w-auto bg-primary hover:bg-[#0f766e] text-white font-medium gap-2 shadow-lg shadow-primary/20 transition-all"
         >
           {isCreatingYear ? (
             <Loader2 className="h-4 w-4 animate-spin" />
@@ -345,11 +345,11 @@ export function FiscalPeriodsPage({ user }: FiscalPeriodsPageProps) {
       </div>
 
       {/* Compliance Info Card */}
-      <Card className="relative overflow-hidden border-2 border-[#0d9488]/20 dark:border-[#0d9488]/30 shadow-xl">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-[#0d9488]/10 to-transparent rounded-full blur-3xl transform translate-x-1/3 -translate-y-1/3" />
+      <Card className="relative overflow-hidden border-2 border-primary/20 dark:border-primary/30 shadow-xl">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-primary/10 to-transparent rounded-full blur-3xl transform translate-x-1/3 -translate-y-1/3" />
         <CardContent className="relative p-4 sm:p-6">
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-2xl bg-gradient-to-br from-[#0d9488] to-[#2dd4bf] flex items-center justify-center shrink-0 shadow-lg">
+            <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-2xl bg-gradient-to-br from-primary to-primary flex items-center justify-center shrink-0 shadow-lg">
               <Shield className="h-6 w-6 sm:h-7 sm:w-7 text-white" />
             </div>
             <div className="flex-1 min-w-0">
@@ -357,7 +357,7 @@ export function FiscalPeriodsPage({ user }: FiscalPeriodsPageProps) {
                 <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">
                   {isDanish ? 'Bogføringsloven §7-8' : 'Danish Bookkeeping Act §7-8'}
                 </h3>
-                <Badge className="bg-[#0d9488]/10 text-[#0d9488] border-[#0d9488]/20 dark:bg-[#0d9488]/20 dark:text-[#2dd4bf] dark:border-[#0d9488]/30">
+                <Badge className="bg-primary/10 text-primary border-primary/20 dark:bg-primary/20 dark:text-primary dark:border-primary/30">
                   {isDanish ? 'Lovkrav' : 'Legal Requirement'}
                 </Badge>
               </div>
@@ -368,8 +368,8 @@ export function FiscalPeriodsPage({ user }: FiscalPeriodsPageProps) {
               </p>
             </div>
             <div className="hidden md:flex items-center gap-2 shrink-0">
-              <div className="text-center px-4 py-2 rounded-lg bg-[#0d9488]/5 dark:bg-[#0d9488]/10">
-                <Lock className="h-5 w-5 text-[#0d9488] dark:text-[#2dd4bf] mx-auto mb-0.5" />
+              <div className="text-center px-4 py-2 rounded-lg bg-primary/5 dark:bg-primary/10">
+                <Lock className="h-5 w-5 text-primary dark:text-primary mx-auto mb-0.5" />
                 <p className="text-[10px] text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                   {isDanish ? 'Periodelåsning' : 'Period Locking'}
                 </p>
@@ -395,7 +395,7 @@ export function FiscalPeriodsPage({ user }: FiscalPeriodsPageProps) {
                 </p>
               </div>
               <div className="h-9 w-9 sm:h-12 sm:w-12 rounded-full stat-icon-primary flex items-center justify-center">
-                <Calendar className="h-4 w-4 sm:h-6 sm:w-6 text-[#0d9488] dark:text-[#2dd4bf]" />
+                <Calendar className="h-4 w-4 sm:h-6 sm:w-6 text-primary dark:text-primary" />
               </div>
             </div>
             <div className="mt-1.5 sm:mt-3 flex items-center text-xs sm:text-sm text-gray-500 dark:text-gray-400">
@@ -483,7 +483,7 @@ export function FiscalPeriodsPage({ user }: FiscalPeriodsPageProps) {
                     ? 'text-green-600 dark:text-green-400'
                     : yearSummary.closedCount > 0
                       ? 'text-amber-600 dark:text-amber-400'
-                      : 'text-[#0d9488] dark:text-[#2dd4bf]'
+                      : 'text-primary dark:text-primary'
                 }`} />
               </div>
             </div>
@@ -540,7 +540,7 @@ export function FiscalPeriodsPage({ user }: FiscalPeriodsPageProps) {
               <Button
                 onClick={() => guardWriteAccess(isDanish ? 'Opret regnskabsår' : 'Create fiscal year', handleCreateYear)}
                 disabled={isCreatingYear}
-                className="bg-[#0d9488] hover:bg-[#0f766e] text-white font-medium gap-2 shadow-lg shadow-[#0d9488]/20"
+                className="bg-primary hover:bg-[#0f766e] text-white font-medium gap-2 shadow-lg shadow-primary/20"
               >
                 {isCreatingYear ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -560,7 +560,7 @@ export function FiscalPeriodsPage({ user }: FiscalPeriodsPageProps) {
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
               <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                <CalendarDays className="h-5 w-5 text-[#0d9488]" />
+                <CalendarDays className="h-5 w-5 text-primary" />
                 {selectedYear}
                 <Badge variant="outline" className="text-xs font-normal">
                   {yearSummary.total} {isDanish ? 'perioder' : 'periods'}
@@ -573,7 +573,7 @@ export function FiscalPeriodsPage({ user }: FiscalPeriodsPageProps) {
                       variant="ghost"
                       size="sm"
                       onClick={fetchPeriods}
-                      className="gap-1 text-gray-500 hover:text-[#0d9488] dark:text-gray-400"
+                      className="gap-1 text-gray-500 hover:text-primary dark:text-gray-400"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
                       {isDanish ? 'Opdater' : 'Refresh'}
@@ -598,7 +598,7 @@ export function FiscalPeriodsPage({ user }: FiscalPeriodsPageProps) {
                     key={period.id}
                     className={`relative rounded-xl border p-4 transition-all ${
                       isCurrentMonth
-                        ? 'border-[#0d9488]/40 dark:border-[#0d9488]/50 bg-[#0d9488]/5 dark:bg-[#0d9488]/10 shadow-md shadow-[#0d9488]/10'
+                        ? 'border-primary/40 dark:border-primary/50 bg-primary/5 dark:bg-primary/10 shadow-md shadow-primary/10'
                         : isLocked
                           ? 'border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-white/5'
                           : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-white/[0.02] hover:border-gray-300 dark:hover:border-white/15'
@@ -607,14 +607,14 @@ export function FiscalPeriodsPage({ user }: FiscalPeriodsPageProps) {
                     {/* Current month indicator */}
                     {isCurrentMonth && (
                       <div className="absolute -top-2 left-1/2 -translate-x-1/2">
-                        <Badge className="bg-[#0d9488] text-white text-[10px] px-2 py-0 shadow-md">
+                        <Badge className="bg-primary text-white text-[10px] px-2 py-0 shadow-md">
                           {isDanish ? 'Nuværende' : 'Current'}
                         </Badge>
                       </div>
                     )}
 
                     {/* Month name */}
-                    <p className={`text-sm font-semibold capitalize mb-2 ${isCurrentMonth ? 'text-[#0d9488] dark:text-[#2dd4bf]' : 'text-gray-900 dark:text-white'}`}>
+                    <p className={`text-sm font-semibold capitalize mb-2 ${isCurrentMonth ? 'text-primary dark:text-primary' : 'text-gray-900 dark:text-white'}`}>
                       {monthName}
                     </p>
 
@@ -671,7 +671,7 @@ export function FiscalPeriodsPage({ user }: FiscalPeriodsPageProps) {
 
             {/* Info box */}
             <div className="mt-4 flex items-start gap-2 text-xs text-gray-500 dark:text-gray-400 info-box-primary rounded-lg p-3">
-              <Info className="h-4 w-4 shrink-0 mt-0.5 text-[#0d9488] dark:text-[#2dd4bf]" />
+              <Info className="h-4 w-4 shrink-0 mt-0.5 text-primary dark:text-primary" />
               <p>
                 {isDanish
                   ? 'Når du lukker en periode, vil systemet kontrollere, at der ikke er ulagte kladder. Alle handlinger logges i revisionsloggen.'

@@ -155,7 +155,7 @@ export function RegisterForm({ onSuccess, onSwitchToLogin }: RegisterFormProps) 
           value={businessName}
           onChange={(e) => setBusinessName(e.target.value)}
           disabled={isLoading}
-          className="focus:border-[#0d9488] transition-all duration-200"
+          className="focus:border-primary transition-all duration-200"
         />
       </div>
       
@@ -169,7 +169,7 @@ export function RegisterForm({ onSuccess, onSwitchToLogin }: RegisterFormProps) 
           onChange={(e) => setEmail(e.target.value)}
           required
           disabled={isLoading}
-          className="focus:border-[#0d9488] transition-all duration-200"
+          className="focus:border-primary transition-all duration-200"
         />
       </div>
       
@@ -184,7 +184,7 @@ export function RegisterForm({ onSuccess, onSwitchToLogin }: RegisterFormProps) 
             onChange={(e) => setPassword(e.target.value)}
             required
             disabled={isLoading}
-            className="focus:border-[#0d9488] transition-all duration-200"
+            className="focus:border-primary transition-all duration-200"
           />
         </div>
         <div className="space-y-2">
@@ -197,7 +197,7 @@ export function RegisterForm({ onSuccess, onSwitchToLogin }: RegisterFormProps) 
             onChange={(e) => setConfirmPassword(e.target.value)}
             required
             disabled={isLoading}
-            className="focus:border-[#0d9488] transition-all duration-200"
+            className="focus:border-primary transition-all duration-200"
           />
         </div>
       </div>
@@ -206,7 +206,7 @@ export function RegisterForm({ onSuccess, onSwitchToLogin }: RegisterFormProps) 
         <div className="grid grid-cols-2 gap-2">
           {features.map((feature) => (
             <div key={feature} className="flex items-center gap-2 text-xs text-gray-600">
-              <Check className="h-3.5 w-3.5 text-[#0d9488]" />
+              <Check className="h-3.5 w-3.5 text-primary" />
               {feature}
             </div>
           ))}
@@ -247,7 +247,7 @@ export function RegisterForm({ onSuccess, onSwitchToLogin }: RegisterFormProps) 
         <button
           type="button"
           onClick={onSwitchToLogin}
-          className="text-[#0d9488] hover:text-[#0f766e] font-medium"
+          className="text-primary hover:text-primary font-medium"
         >
           {t('signInLink')}
         </button>

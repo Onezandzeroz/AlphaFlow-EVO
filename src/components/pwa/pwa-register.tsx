@@ -470,8 +470,8 @@ export function PwaInstallBanner() {
   return (
     <>
       <div className="hidden sm:block fixed top-0 left-6 lg:left-[268px] z-[60]">
-        <div className="relative bg-gradient-to-b from-[#0d9488] to-[#0f766e] rounded-b-xl shadow-lg shadow-[#0d9488]/25 animate-in slide-in-from-top-2 duration-300">
-          <div className="absolute -top-0.5 left-0 w-0 h-0 border-t-[6px] border-t-transparent border-r-[14px] border-r-[#0d9488]" />
+        <div className="relative bg-gradient-to-b from-primary to-[#0f766e] rounded-b-xl shadow-lg shadow-primary/25 animate-in slide-in-from-top-2 duration-300">
+          <div className="absolute -top-0.5 left-0 w-0 h-0 border-t-[6px] border-t-transparent border-r-[14px] border-r-primary" />
 
           <div className="flex items-center gap-3 px-4 pt-3 pb-3.5">
             <div className="h-8 w-8 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
@@ -533,7 +533,7 @@ export function PostInstallCameraPrompt() {
         </button>
 
         <div className="flex items-start gap-3">
-          <div className="shrink-0 h-10 w-10 rounded-xl bg-gradient-to-br from-[#0d9488] to-[#2dd4bf] flex items-center justify-center shadow-sm">
+          <div className="shrink-0 h-10 w-10 rounded-xl bg-gradient-to-br from-primary to-primary flex items-center justify-center shadow-sm">
             <Camera className="h-5 w-5 text-white" />
           </div>
 
@@ -549,7 +549,7 @@ export function PostInstallCameraPrompt() {
               <button
                 onClick={handleAllow}
                 disabled={requesting}
-                className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-[#0d9488] hover:bg-[#0f766e] text-white transition-colors shadow-sm active:scale-[0.98] disabled:opacity-60"
+                className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-primary hover:bg-[#0f766e] text-white transition-colors shadow-sm active:scale-[0.98] disabled:opacity-60"
               >
                 {requesting ? (
                   <span className="inline-block h-4 w-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />

@@ -468,7 +468,7 @@ export function PosteringerPage({ user, defaultTab = 'kobs-fakturaer' }: Posteri
           <DialogTitle className="dark:text-white flex items-center gap-2">
             {createMode === 'credit-note'
               ? <FileMinus className="h-5 w-5 text-amber-500" />
-              : <Plus className="h-5 w-5 text-[#2dd4bf]" />}
+              : <Plus className="h-5 w-5 text-primary" />}
             {createMode === 'credit-note'
               ? (isDa ? 'Opret købs-kreditnota' : 'Create Purchase Credit Note')
               : (isDa ? 'Opret køb' : 'Create Purchase')}
@@ -527,14 +527,14 @@ export function PosteringerPage({ user, defaultTab = 'kobs-fakturaer' }: Posteri
               <div className="flex items-center gap-2">
                 <Button
                   onClick={handleAddClick}
-                  className="bg-[#0d9488] hover:bg-[#0f766e] text-white border border-[#0d9488] gap-2 lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm text-sm font-medium transition-all"
+                  className="bg-primary hover:bg-[#0f766e] text-white border border-primary gap-2 lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm text-sm font-medium transition-all"
                 >
                   <Plus className="h-4 w-4" />
                   {isDa ? 'Opret køb' : 'Create Purchase'}
                 </Button>
                 <Button
                   onClick={handleAddCreditNoteClick}
-                  className="bg-transparent text-[#0d9488] border border-[#0d9488]/40 hover:bg-[#0d9488] hover:text-white dark:text-[#2dd4bf] dark:border-[#2dd4bf]/40 dark:hover:bg-[#2dd4bf] dark:hover:text-[#0d9488] lg:text-white lg:border-white/40 lg:hover:bg-white/20 gap-2 text-sm font-medium transition-all"
+                  className="bg-transparent text-primary border border-primary/40 hover:bg-primary hover:text-white dark:text-primary dark:border-primary/40 dark:hover:bg-primary dark:hover:text-primary lg:text-white lg:border-white/40 lg:hover:bg-white/20 gap-2 text-sm font-medium transition-all"
                 >
                   <FileMinus className="h-4 w-4" />
                   {isDa ? 'Opret købs-kreditnota' : 'Create Purchase Credit Note'}
@@ -559,7 +559,7 @@ export function PosteringerPage({ user, defaultTab = 'kobs-fakturaer' }: Posteri
                   className={cn(
                     'flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 transition-colors duration-150 -mb-px',
                     isActive
-                      ? 'border-[#0d9488] text-[#0d9488] dark:border-[#2dd4bf] dark:text-[#2dd4bf]'
+                      ? 'border-primary text-primary dark:border-primary dark:text-primary'
                       : 'border-transparent text-muted-foreground hover:text-foreground hover:border-border'
                   )}
                 >
@@ -568,7 +568,7 @@ export function PosteringerPage({ user, defaultTab = 'kobs-fakturaer' }: Posteri
                   <span className={cn(
                     'text-[10px] px-1.5 py-0.5 rounded-full tabular-nums',
                     isActive
-                      ? 'bg-[#0d9488]/10 text-[#0d9488] dark:bg-[#2dd4bf]/10 dark:text-[#2dd4bf]'
+                      ? 'bg-primary/10 text-primary dark:bg-primary/10 dark:text-primary'
                       : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400'
                   )}>
                     {tab.count}

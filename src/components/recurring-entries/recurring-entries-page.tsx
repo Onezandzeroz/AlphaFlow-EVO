@@ -406,7 +406,7 @@ export function RecurringEntriesPage({ user, hideHeader }: { user: User; hideHea
           ? 'Automatisér gentagende bilag som husleje, løn og abonnementer'
           : 'Automate recurring postings like rent, salaries, and subscriptions'}
         action={
-          <Button onClick={fetchData} className="bg-[#0d9488] hover:bg-[#0f766e] text-white border border-[#0d9488] gap-2 font-medium transition-all lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm">
+          <Button onClick={fetchData} className="bg-primary hover:bg-[#0f766e] text-white border border-primary gap-2 font-medium transition-all lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm">
             <RefreshCw className="h-4 w-4" />
             {language === 'da' ? 'Opdater' : 'Refresh'}
           </Button>
@@ -723,7 +723,7 @@ export function RecurringEntriesPage({ user, hideHeader }: { user: User; hideHea
                                                   </div>
                                                 ) : isNext ? (
                                                   <div className="relative z-20">
-                                                    <div className={`w-4 h-4 rounded-full ${isPaused ? 'bg-orange-500' : 'bg-[#00d5be]'} dot-pulse flex items-center justify-center`}>
+                                                    <div className={`w-4 h-4 rounded-full ${isPaused ? 'bg-orange-500' : 'bg-[#00d5be]'} flex items-center justify-center`}>
                                                       <div className={`w-2 h-2 rounded-full ${isPaused ? 'bg-orange-300' : 'bg-[#00ffcc]'}`} />
                                                     </div>
                                                   </div>

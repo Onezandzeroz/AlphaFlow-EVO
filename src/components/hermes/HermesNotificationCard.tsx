@@ -48,7 +48,7 @@ export function HermesNotificationCard({
       role="alert"
     >
       {/* Left teal accent bar */}
-      <div className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-[#0d9488] to-[#0e7490] dark:from-teal-400 dark:to-cyan-400" />
+      <div className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-primary to-[#0e7490] dark:from-teal-400 dark:to-cyan-400" />
 
       <div className="flex items-start gap-3 p-4 pl-5">
         {/* Icon */}

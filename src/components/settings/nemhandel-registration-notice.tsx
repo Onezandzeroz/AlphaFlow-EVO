@@ -97,7 +97,7 @@ export function NemHandelRegistrationNotice({
       setHydrated(true);
       return;
     }
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- legitimate one-time hydration sync from localStorage (SSR-safe external state)
+     
     setDismissed(isDismissed(companyId));
     setHydrated(true);
   }, [companyId]);

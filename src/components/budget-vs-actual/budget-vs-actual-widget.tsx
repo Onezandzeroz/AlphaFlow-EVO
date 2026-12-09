@@ -63,7 +63,7 @@ export function BudgetVsActualWidget({ user: _user }: BudgetVsActualWidgetProps)
       <Card className="stat-card">
         <CardContent className="p-4 sm:p-5">
           <div className="flex items-center justify-center py-8">
-            <Loader2 className="h-6 w-6 animate-spin text-[#0d9488]" />
+            <Loader2 className="h-6 w-6 animate-spin text-primary" />
           </div>
         </CardContent>
       </Card>
@@ -76,8 +76,8 @@ export function BudgetVsActualWidget({ user: _user }: BudgetVsActualWidgetProps)
       <Card className="stat-card overflow-hidden">
         <div className="flex items-center justify-between px-4 sm:px-5 pt-4 pb-3">
           <div className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-lg bg-[#0d9488]/10 dark:bg-[#2dd4bf]/15 flex items-center justify-center">
-              <PieChart className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+            <div className="h-8 w-8 rounded-lg bg-primary/10 dark:bg-primary/15 flex items-center justify-center">
+              <PieChart className="h-4 w-4 text-primary dark:text-primary" />
             </div>
             <div>
               <h3 className="text-sm font-semibold text-gray-900 dark:text-white">{language === 'da' ? 'Budget vs. Faktisk' : 'Budget vs. Actual'}</h3>
@@ -88,7 +88,7 @@ export function BudgetVsActualWidget({ user: _user }: BudgetVsActualWidgetProps)
         <div className="px-4 sm:px-5 pb-4 sm:pb-5">
           <div className="empty-state-container flex flex-col items-center py-8 text-center">
             <div className="empty-state-illustration h-14 w-14 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center mb-3">
-              <PieChart className="h-7 w-7 text-[#0d9488] dark:text-[#2dd4bf]" />
+              <PieChart className="h-7 w-7 text-primary dark:text-primary" />
             </div>
             <p className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
               {language === 'da' ? 'Intet budget fundet' : 'No budget found'}
@@ -155,8 +155,8 @@ export function BudgetVsActualWidget({ user: _user }: BudgetVsActualWidgetProps)
     <Card className="stat-card overflow-hidden">
       <div className="flex items-center justify-between px-4 sm:px-5 pt-4 pb-3">
         <div className="flex items-center gap-2.5">
-          <div className="h-8 w-8 rounded-lg bg-[#0d9488]/10 dark:bg-[#2dd4bf]/15 flex items-center justify-center">
-            <PieChart className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+          <div className="h-8 w-8 rounded-lg bg-primary/10 dark:bg-primary/15 flex items-center justify-center">
+            <PieChart className="h-4 w-4 text-primary dark:text-primary" />
           </div>
           <div>
             <h3 className="text-sm font-semibold text-gray-900 dark:text-white">{language === 'da' ? 'Budget vs. Faktisk' : 'Budget vs. Actual'}</h3>

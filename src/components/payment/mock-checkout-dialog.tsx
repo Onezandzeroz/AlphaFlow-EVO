@@ -98,7 +98,7 @@ export function MockCheckoutDialog({
       >
         {/* ── Header band — teal gradient ── */}
         <div className="relative overflow-hidden rounded-t-2xl
-          bg-gradient-to-br from-[#0d9488] via-[#0f766e] to-[#134e4a]
+          bg-gradient-to-br from-primary via-[#0f766e] to-[#134e4a]
           px-6 py-5 sm:px-8 sm:py-6">
           <div className="absolute inset-0 opacity-20 pointer-events-none
             bg-[radial-gradient(circle_at_top_right,rgba(45,212,191,0.4),transparent_60%)]" />
@@ -175,15 +175,15 @@ export function MockCheckoutDialog({
               </span>
               <span className="font-medium text-white/70">{(amountOre / 500).toLocaleString(isDa ? 'da-DK' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {currency}</span>
             </div>
-            <div className="flex justify-between items-center px-5 py-4 bg-[#0d9488]/5">
+            <div className="flex justify-between items-center px-5 py-4 bg-primary/5">
               <span className="font-bold text-white text-lg">
                 {isDa ? 'Total (inkl. moms)' : 'Total (incl. VAT)'}
               </span>
               <div className="text-right">
-                <span className="font-bold text-2xl sm:text-3xl text-[#2dd4bf] tracking-tight">
+                <span className="font-bold text-2xl sm:text-3xl text-primary tracking-tight">
                   {amountDKK}
                 </span>
-                <span className="text-[#2dd4bf]/70 font-semibold ml-1.5">{currency}</span>
+                <span className="text-primary/70 font-semibold ml-1.5">{currency}</span>
               </div>
             </div>
           </div>
@@ -221,9 +221,9 @@ export function MockCheckoutDialog({
             onClick={handlePay}
             disabled={processing !== 'idle'}
             className="w-full h-12 text-base font-semibold
-              bg-[#0d9488] hover:bg-[#0f766e] active:bg-[#115e59]
-              text-white border border-[#0d9488]/50
-              shadow-lg shadow-[#0d9488]/20 hover:shadow-[#0d9488]/30
+              bg-primary hover:bg-[#0f766e] active:bg-[#115e59]
+              text-white border border-primary/50
+              shadow-lg shadow-primary/20 hover:shadow-primary/30
               transition-all disabled:opacity-60"
           >
             {processing === 'success' ? (

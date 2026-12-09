@@ -231,7 +231,7 @@ export function SystemMessagesTab() {
   return (
     <div className="space-y-6">
       {/* ── Plan selector & Email recipient ── */}
-      <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5">
+      <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
         <CardHeader className="pb-3">
           <CardTitle className="text-base font-semibold text-gray-900 dark:text-white flex items-center gap-2">
             <Mail className="h-5 w-5 text-amber-600" />

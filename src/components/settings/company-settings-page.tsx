@@ -844,10 +844,10 @@ export function CompanySettingsPage({ user, onNavigate }: CompanySettingsPagePro
       {/* ── Main Content Grid ── */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
         {/* ── Company Details Card ── */}
-        <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5">
+        <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
           <CardHeader className="pb-4">
             <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#14b8a6] to-[#0d9488] flex items-center justify-center shrink-0">
+              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#14b8a6] to-primary flex items-center justify-center shrink-0">
                 <Building2 className="h-4 w-4 text-white" />
               </div>
               {language === 'da' ? 'Virksomhedsoplysninger' : 'Company Details'}
@@ -863,13 +863,13 @@ export function CompanySettingsPage({ user, onNavigate }: CompanySettingsPagePro
             <div className="flex items-center gap-4">
               <div className="relative group">
                 {form.logo ? (
-                  <div className="h-20 w-20 rounded-full border-2 border-[#0d9488]/30 dark:border-[#2dd4bf]/30 overflow-hidden bg-gray-100 dark:bg-white/5">
+                  <div className="h-20 w-20 rounded-full border-2 border-primary/30 dark:border-primary/30 overflow-hidden bg-gray-100 dark:bg-white/5">
                     <img src={form.logo} alt="Company Logo" className="h-full w-full object-cover" />
                   </div>
                 ) : (
                   <button
                     onClick={() => fileInputRef.current?.click()}
-                    className="h-20 w-20 rounded-full border-2 border-dashed border-gray-300 dark:border-white/20 bg-gray-50 dark:bg-white/5 flex items-center justify-center hover:border-[#0d9488] hover:bg-[#0d9488]/5 dark:hover:border-[#2dd4bf] dark:hover:bg-[#2dd4bf]/5 transition-all cursor-pointer"
+                    className="h-20 w-20 rounded-full border-2 border-dashed border-gray-300 dark:border-white/20 bg-gray-50 dark:bg-white/5 flex items-center justify-center hover:border-primary hover:bg-primary/5 dark:hover:border-primary dark:hover:bg-primary/5 transition-all cursor-pointer"
                   >
                     <Plus className="h-6 w-6 text-gray-400 dark:text-gray-500" />
                   </button>
@@ -929,11 +929,11 @@ export function CompanySettingsPage({ user, onNavigate }: CompanySettingsPagePro
             {/* Show company logo in AlphaFlow sidebar — toggle */}
             <div className={`flex items-center justify-between rounded-lg border p-3 transition-colors ${
               form.showCompanyLogo
-                ? 'border-[#0d9488]/30 bg-[#0d9488]/5 dark:border-[#2dd4bf]/30 dark:bg-[#2dd4bf]/5'
+                ? 'border-primary/30 bg-primary/5 dark:border-primary/30 dark:bg-primary/5'
                 : 'border-gray-200 bg-gray-50 dark:border-white/10 dark:bg-white/5'
             }`}>
               <div className="flex items-center gap-2.5 min-w-0">
-                <Eye className={`h-4 w-4 shrink-0 ${form.showCompanyLogo ? 'text-[#0d9488] dark:text-[#2dd4bf]' : 'text-gray-400 dark:text-gray-500'}`} />
+                <Eye className={`h-4 w-4 shrink-0 ${form.showCompanyLogo ? 'text-primary dark:text-primary' : 'text-gray-400 dark:text-gray-500'}`} />
                 <div className="min-w-0">
                   <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
                     {language === 'da' ? 'Vis virksomhedslogo i AlphaFlow' : 'Show company logo in AlphaFlow'}
@@ -1179,7 +1179,7 @@ export function CompanySettingsPage({ user, onNavigate }: CompanySettingsPagePro
         </Card>
 
         {/* ── Bank Details Card ── */}
-        <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5">
+        <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
           <CardHeader className="pb-4">
             <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
               <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center shrink-0">
@@ -1337,10 +1337,10 @@ export function CompanySettingsPage({ user, onNavigate }: CompanySettingsPagePro
       {/* ── Bottom Row: Invoice Settings ── */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
         {/* ── Invoice Settings Card ── */}
-        <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5">
+        <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
           <CardHeader className="pb-4">
             <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#14b8a6] to-[#0d9488] flex items-center justify-center shrink-0">
+              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#14b8a6] to-primary flex items-center justify-center shrink-0">
                 <FileText className="h-4 w-4 text-white" />
               </div>
               {language === 'da' ? 'Fakturaindstillinger' : 'Invoice Settings'}
@@ -1406,7 +1406,7 @@ export function CompanySettingsPage({ user, onNavigate }: CompanySettingsPagePro
         </Card>
 
         {/* ── Invoice Notes Template Card ── */}
-        <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5">
+        <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
           <CardHeader className="pb-4">
             <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
               <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center shrink-0">
@@ -1487,7 +1487,7 @@ export function CompanySettingsPage({ user, onNavigate }: CompanySettingsPagePro
                   onClick={handleSave}
                   disabled={isSaving}
                   size="sm"
-                  className="bg-[#14b8a6] hover:bg-[#0d9488] text-white font-medium gap-2"
+                  className="bg-[#14b8a6] hover:bg-primary text-white font-medium gap-2"
                 >
                   {isSaving ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -1691,7 +1691,7 @@ export function CompanySettingsPage({ user, onNavigate }: CompanySettingsPagePro
         <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5 mt-2">
           <CardHeader className="pb-4">
             <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#0d9488] to-[#14b8a6] flex items-center justify-center shrink-0">
+              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-primary to-[#14b8a6] flex items-center justify-center shrink-0">
                 <ShieldCheck className="h-4 w-4 text-white" />
               </div>
               {language === 'da' ? 'Projekt-tilstand (AppOwner)' : 'Project Mode (AppOwner)'}
@@ -1705,7 +1705,7 @@ export function CompanySettingsPage({ user, onNavigate }: CompanySettingsPagePro
           <CardContent>
             <div className="flex items-center justify-between gap-4 p-4 rounded-lg bg-gray-50 dark:bg-white/[0.03] border border-gray-100 dark:border-white/[0.06]">
               <div className="flex items-start gap-3 min-w-0">
-                <Briefcase className="h-5 w-5 text-[#0d9488] shrink-0 mt-0.5" />
+                <Briefcase className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                 <div className="min-w-0">
                   <p className="text-sm font-medium text-gray-900 dark:text-white">
                     {language === 'da' ? 'Projekt-tilstand' : 'Project mode'}

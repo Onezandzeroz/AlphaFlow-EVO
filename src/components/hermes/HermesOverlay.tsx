@@ -57,7 +57,9 @@ export function HermesOverlay({
   useEffect(() => {
     try {
       if (localStorage.getItem(EVER_OPENED_KEY) === 'true') {
-        setHasEverOpened(true);
+        // rAF: satisfies react-hooks/set-state-in-effect (codebase pattern)
+        const id = requestAnimationFrame(() => setHasEverOpened(true));
+        return () => cancelAnimationFrame(id);
       }
     } catch { /* localStorage unavailable — treat as first activation */ }
   }, [EVER_OPENED_KEY]);
@@ -65,8 +67,9 @@ export function HermesOverlay({
   // Mark as "has ever opened" the first time the chat expands.
   useEffect(() => {
     if (isOpen && !hasEverOpened) {
-      setHasEverOpened(true);
       try { localStorage.setItem(EVER_OPENED_KEY, 'true'); } catch { /* ignore */ }
+      const id = requestAnimationFrame(() => setHasEverOpened(true));
+      return () => cancelAnimationFrame(id);
     }
   }, [isOpen, hasEverOpened, EVER_OPENED_KEY]);
 

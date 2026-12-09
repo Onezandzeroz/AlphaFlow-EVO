@@ -266,7 +266,7 @@ export function YearEndTab({ selectedYear, yearEndClosed, onClosed }: YearEndTab
   // ─── Empty state: no fiscal periods ───
   if (preview && preview.fiscalPeriods.periods.length === 0 && !error) {
     return (
-      <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5">
+      <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
         <CardContent className="py-12 text-center">
           <Info className="h-8 w-8 text-gray-400 dark:text-gray-500 mx-auto mb-3" />
           <p className="text-sm text-gray-500 dark:text-gray-400">
@@ -369,7 +369,7 @@ export function YearEndTab({ selectedYear, yearEndClosed, onClosed }: YearEndTab
               </Table>
             </div>
             <div className="flex justify-end">
-              <Button onClick={handleDownloadCSV} className="gap-2 bg-[#0d9488] hover:bg-[#0f766e] text-white font-medium">
+              <Button onClick={handleDownloadCSV} className="gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium">
                 <Download className="h-4 w-4" />
                 {isDanish ? 'Download lukkerapport (CSV)' : 'Download closing report (CSV)'}
               </Button>
@@ -382,10 +382,10 @@ export function YearEndTab({ selectedYear, yearEndClosed, onClosed }: YearEndTab
       {preview && preview.fiscalPeriods.periods.length > 0 && !result && (
         <>
           {/* Status + Readiness Card */}
-          <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5">
+          <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
             <CardContent className="p-4 sm:p-5">
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <div className="h-11 w-11 rounded-2xl bg-gradient-to-br from-[#0d9488] to-[#2dd4bf] flex items-center justify-center shrink-0 shadow-lg">
+                <div className="h-11 w-11 rounded-2xl bg-gradient-to-br from-primary to-primary flex items-center justify-center shrink-0 shadow-lg">
                   <Lock className="h-5 w-5 text-white" />
                 </div>
                 <div className="flex-1 min-w-0">
@@ -426,7 +426,7 @@ export function YearEndTab({ selectedYear, yearEndClosed, onClosed }: YearEndTab
                     size="sm"
                     onClick={() => setShowExecuteDialog(true)}
                     disabled={!preview.isReadyToClose || isExecuting}
-                    className="gap-2 bg-[#0d9488] hover:bg-[#0f766e] text-white font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <Lock className="h-4 w-4" />
                     {isDanish ? 'Udfør lukning' : 'Execute'}

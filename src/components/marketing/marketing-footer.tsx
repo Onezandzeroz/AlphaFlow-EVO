@@ -20,7 +20,7 @@ export function MarketingFooter() {
           {/* Brand column */}
           <div className="lg:col-span-1">
             <div className="flex items-center gap-2 mb-3">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-br from-[#0d9488]/10 to-[#2dd4bf]/10 border border-[#0d9488]/10 text-[11px] font-medium text-[#0d9488]">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-br from-primary/10 to-primary/10 border border-primary/10 text-[11px] font-medium text-primary">
                 <ShieldCheck className="h-3 w-3" />
                 Overholder bogføringsloven
               </span>
@@ -43,7 +43,7 @@ export function MarketingFooter() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-[13px] text-gray-600 hover:text-[#0d9488] transition-colors"
+                    className="text-[13px] text-gray-600 hover:text-primary transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -52,7 +52,7 @@ export function MarketingFooter() {
               <li>
                 <Link
                   href="/terms"
-                  className="text-[13px] text-gray-600 hover:text-[#0d9488] transition-colors"
+                  className="text-[13px] text-gray-600 hover:text-primary transition-colors"
                 >
                   Forretningsbetingelser
                 </Link>
@@ -72,7 +72,7 @@ export function MarketingFooter() {
                 </p>
               </li>
               <li className="flex items-start gap-2">
-                <MapPin className="h-3.5 w-3.5 text-[#0d9488] mt-0.5 flex-shrink-0" />
+                <MapPin className="h-3.5 w-3.5 text-primary mt-0.5 flex-shrink-0" />
                 <span className="text-[13px] text-gray-600">
                   {COMPANY_FACTS.address}
                 </span>
@@ -83,10 +83,10 @@ export function MarketingFooter() {
                 </span>
               </li>
               <li className="flex items-center gap-2">
-                <Phone className="h-3.5 w-3.5 text-[#0d9488] flex-shrink-0" />
+                <Phone className="h-3.5 w-3.5 text-primary flex-shrink-0" />
                 <a
                   href={`tel:${COMPANY_FACTS.phone.replace(/\s/g, "")}`}
-                  className="text-[13px] text-gray-600 hover:text-[#0d9488] transition-colors"
+                  className="text-[13px] text-gray-600 hover:text-primary transition-colors"
                 >
                   {COMPANY_FACTS.phone}
                 </a>
@@ -101,10 +101,10 @@ export function MarketingFooter() {
             </h4>
             <ul className="space-y-2.5">
               <li className="flex items-center gap-2">
-                <Mail className="h-3.5 w-3.5 text-[#0d9488] flex-shrink-0" />
+                <Mail className="h-3.5 w-3.5 text-primary flex-shrink-0" />
                 <a
                   href={`mailto:${COMPANY_FACTS.email}`}
-                  className="text-[13px] text-gray-600 hover:text-[#0d9488] transition-colors"
+                  className="text-[13px] text-gray-600 hover:text-primary transition-colors"
                 >
                   {COMPANY_FACTS.email}
                 </a>
@@ -117,7 +117,7 @@ export function MarketingFooter() {
             </ul>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-1 mt-4 text-[13px] font-medium text-[#0d9488] hover:text-[#0f766e] transition-colors"
+              className="inline-flex items-center gap-1 mt-4 text-[13px] font-medium text-primary hover:text-primary transition-colors"
             >
               Skriv til os
               <span aria-hidden="true">→</span>

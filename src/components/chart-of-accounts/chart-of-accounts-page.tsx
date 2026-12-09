@@ -121,7 +121,7 @@ const ACCOUNT_GROUPS_BY_TYPE: Record<string, string[]> = {
 const TYPE_BORDER_COLOR: Record<string, string> = {
   ASSET: 'border-l-[#7dabb5]',
   LIABILITY: 'border-l-amber-500',
-  EQUITY: 'border-l-[#0d9488]',
+  EQUITY: 'border-l-primary',
   REVENUE: 'border-l-green-500',
   EXPENSE: 'border-l-red-500',
 };
@@ -129,7 +129,7 @@ const TYPE_BORDER_COLOR: Record<string, string> = {
 const TYPE_BORDER_DARK: Record<string, string> = {
   ASSET: 'dark:border-l-[#80c0cc]',
   LIABILITY: 'dark:border-l-amber-400',
-  EQUITY: 'dark:border-l-[#2dd4bf]',
+  EQUITY: 'dark:border-l-primary',
   REVENUE: 'dark:border-l-green-400',
   EXPENSE: 'dark:border-l-red-400',
 };
@@ -137,7 +137,7 @@ const TYPE_BORDER_DARK: Record<string, string> = {
 const TYPE_BG_LIGHT: Record<string, string> = {
   ASSET: 'bg-[#7dabb5]/10',
   LIABILITY: 'bg-amber-500/10',
-  EQUITY: 'bg-[#0d9488]/10',
+  EQUITY: 'bg-primary/10',
   REVENUE: 'bg-green-500/10',
   EXPENSE: 'bg-red-500/10',
 };
@@ -145,7 +145,7 @@ const TYPE_BG_LIGHT: Record<string, string> = {
 const TYPE_TEXT_LIGHT: Record<string, string> = {
   ASSET: 'text-[#7dabb5] dark:text-[#80c0cc]',
   LIABILITY: 'text-amber-600 dark:text-amber-400',
-  EQUITY: 'text-[#0d9488] dark:text-[#2dd4bf]',
+  EQUITY: 'text-primary dark:text-primary',
   REVENUE: 'text-green-600 dark:text-green-400',
   EXPENSE: 'text-red-600 dark:text-red-400',
 };
@@ -153,7 +153,7 @@ const TYPE_TEXT_LIGHT: Record<string, string> = {
 const TYPE_ROW_BORDER: Record<string, string> = {
   ASSET: 'border-l-[#7dabb5] dark:border-l-[#80c0cc]',
   LIABILITY: 'border-l-amber-500 dark:border-l-amber-400',
-  EQUITY: 'border-l-[#0d9488] dark:border-l-[#2dd4bf]',
+  EQUITY: 'border-l-primary dark:border-l-primary',
   REVENUE: 'border-l-green-500 dark:border-l-green-400',
   EXPENSE: 'border-l-red-500 dark:border-l-red-400',
 };
@@ -167,7 +167,7 @@ function getTypeBadgeStyle(type: string): string {
     case 'LIABILITY':
       return 'bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400 border-amber-500/20';
     case 'EQUITY':
-      return 'bg-[#0d9488]/10 text-[#0d9488] dark:bg-[#0d9488]/20 dark:text-[#2dd4bf] border-[#0d9488]/20';
+      return 'bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary border-primary/20';
     case 'REVENUE':
       return 'bg-green-500/10 text-green-600 dark:bg-green-500/20 dark:text-green-400 border-green-500/20';
     case 'EXPENSE':
@@ -252,7 +252,7 @@ function getGroupBadgeStyle(group: string): string {
       return 'bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400 border-amber-500/20';
     case 'INVENTORY':
     case 'FIXED_ASSETS':
-      return 'bg-[#14b8a6]/10 text-[#0d9488] dark:bg-[#14b8a6]/20 dark:text-[#99f6e4] border-[#14b8a6]/20';
+      return 'bg-[#14b8a6]/10 text-primary dark:bg-[#14b8a6]/20 dark:text-[#99f6e4] border-[#14b8a6]/20';
     case 'OTHER_ASSETS':
     case 'OTHER_LIABILITIES':
     case 'OTHER_OPERATING':
@@ -262,7 +262,7 @@ function getGroupBadgeStyle(group: string): string {
       return 'bg-orange-500/10 text-orange-600 dark:bg-orange-500/20 dark:text-orange-400 border-orange-500/20';
     case 'SHARE_CAPITAL':
     case 'RETAINED_EARNINGS':
-      return 'bg-[#0d9488]/10 text-[#0d9488] dark:bg-[#0d9488]/20 dark:text-[#2dd4bf] border-[#0d9488]/20';
+      return 'bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary border-primary/20';
     case 'SALES_REVENUE':
       return 'bg-green-500/10 text-green-600 dark:bg-green-500/20 dark:text-green-400 border-green-500/20';
     case 'OTHER_REVENUE':
@@ -867,7 +867,7 @@ export function ChartOfAccountsPage({ user, onNavigate }: ChartOfAccountsPagePro
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
                     isActive
-                      ? 'bg-[#0d9488]/10 text-[#0d9488] dark:bg-[#0d9488]/20 dark:text-[#2dd4bf]'
+                      ? 'bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary'
                       : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/[0.04]'
                   }`}
                 >
@@ -879,7 +879,7 @@ export function ChartOfAccountsPage({ user, onNavigate }: ChartOfAccountsPagePro
             <div className="flex-1" />
             {activeTab === 'accounts' && (
               <div className="flex items-center gap-2 shrink-0">
-                <Badge className="bg-[#0d9488]/10 text-[#0d9488] border-[#0d9488]/20 dark:bg-[#0d9488]/20 dark:text-[#2dd4bf] dark:border-[#0d9488]/30 gap-1">
+                <Badge className="bg-primary/10 text-primary border-primary/20 dark:bg-primary/20 dark:text-primary dark:border-primary/30 gap-1">
                   <Shield className="h-3 w-3" />
                   §4-5
                 </Badge>
@@ -907,7 +907,7 @@ export function ChartOfAccountsPage({ user, onNavigate }: ChartOfAccountsPagePro
                 <Button
                   onClick={openAddDialog}
                   size="sm"
-                  className="bg-[#0d9488] hover:bg-[#0f766e] text-white border border-[#0d9488] gap-1.5 lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm"
+                  className="bg-primary hover:bg-[#0f766e] text-white border border-primary gap-1.5 lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span className="hidden sm:inline">{isDanish ? 'Ny konto' : 'New'}</span>
@@ -929,8 +929,8 @@ export function ChartOfAccountsPage({ user, onNavigate }: ChartOfAccountsPagePro
       {accounts.length === 0 && !error ? (
         <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
           <CardContent className="py-16 text-center">
-            <div className="inline-flex items-center justify-center h-20 w-20 rounded-2xl bg-gradient-to-br from-[#0d9488]/10 to-[#0d9488]/5 mb-6">
-              <BookOpen className="h-10 w-10 text-[#0d9488] dark:text-[#2dd4bf]" />
+            <div className="inline-flex items-center justify-center h-20 w-20 rounded-2xl bg-gradient-to-br from-primary/10 to-primary/5 mb-6">
+              <BookOpen className="h-10 w-10 text-primary dark:text-primary" />
             </div>
             <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
               {isDanish ? 'Ingen konti endnu' : 'No accounts yet'}
@@ -944,7 +944,7 @@ export function ChartOfAccountsPage({ user, onNavigate }: ChartOfAccountsPagePro
               <Button
                 onClick={handleSeed}
                 disabled={isSeeding}
-                className="bg-[#0d9488] hover:bg-[#0d9488]/90 text-white gap-2 shadow-lg shadow-[#0d9488]/20 transition-all px-6 py-6 text-base"
+                className="bg-primary hover:bg-primary/90 text-white gap-2 shadow-lg shadow-primary/20 transition-all px-6 py-6 text-base"
               >
                 {isSeeding ? (
                   <Loader2 className="h-5 w-5 animate-spin" />
@@ -978,7 +978,7 @@ export function ChartOfAccountsPage({ user, onNavigate }: ChartOfAccountsPagePro
             <Button
               variant="link"
               onClick={fetchAccounts}
-              className="text-[#0d9488] mt-2"
+              className="text-primary mt-2"
             >
               {isDanish ? 'Prøv igen' : 'Try Again'}
             </Button>
@@ -1002,7 +1002,7 @@ export function ChartOfAccountsPage({ user, onNavigate }: ChartOfAccountsPagePro
                     </p>
                   </div>
                   <div className="h-9 w-9 sm:h-12 sm:w-12 rounded-full stat-icon-primary flex items-center justify-center">
-                    <BarChart3 className="h-4 w-4 sm:h-6 sm:w-6 text-[#0d9488] dark:text-[#2dd4bf]" />
+                    <BarChart3 className="h-4 w-4 sm:h-6 sm:w-6 text-primary dark:text-primary" />
                   </div>
                 </div>
               </CardContent>
@@ -1145,7 +1145,7 @@ export function ChartOfAccountsPage({ user, onNavigate }: ChartOfAccountsPagePro
                 <Button
                   variant="link"
                   onClick={clearFilters}
-                  className="text-[#0d9488] mt-2"
+                  className="text-primary mt-2"
                 >
                   {isDanish ? 'Ryd filtre' : 'Clear Filters'}
                 </Button>
@@ -1276,7 +1276,7 @@ export function ChartOfAccountsPage({ user, onNavigate }: ChartOfAccountsPagePro
                                               variant="ghost"
                                               size="sm"
                                               onClick={() => openEditDialog(account)}
-                                              className="h-8 w-8 p-0 text-gray-400 hover:text-[#0d9488] dark:hover:text-[#2dd4bf]"
+                                              className="h-8 w-8 p-0 text-gray-400 hover:text-primary dark:hover:text-primary"
                                             >
                                               <Pencil className="h-4 w-4" />
                                             </Button>
@@ -1396,7 +1396,7 @@ export function ChartOfAccountsPage({ user, onNavigate }: ChartOfAccountsPagePro
                                           variant="ghost"
                                           size="sm"
                                           onClick={() => openEditDialog(account)}
-                                          className="text-gray-400 hover:text-[#0d9488] dark:hover:text-[#2dd4bf]"
+                                          className="text-gray-400 hover:text-primary dark:hover:text-primary"
                                         >
                                           <Pencil className="h-4 w-4" />
                                         </Button>
@@ -1535,7 +1535,7 @@ export function ChartOfAccountsPage({ user, onNavigate }: ChartOfAccountsPagePro
                 )}
 
                 <div className="flex items-start gap-2 text-sm text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-white/5 rounded-lg p-3">
-                  <Shield className="h-4 w-4 shrink-0 mt-0.5 text-[#0d9488] dark:text-[#2dd4bf]" />
+                  <Shield className="h-4 w-4 shrink-0 mt-0.5 text-primary dark:text-primary" />
                   <p>
                     {isDanish
                       ? 'I henhold til Bogføringslovens §5 bevares deaktiverede konti i revisionsloggen.'
@@ -1610,11 +1610,11 @@ function AccountFormDialog({
         <DialogHeader>
           <DialogTitle className="dark:text-white flex items-center justify-between gap-2 text-xl">
             <div className="flex items-center gap-2">
-              <div className="h-10 w-10 rounded-xl bg-[#0d9488]/10 flex items-center justify-center shrink-0">
+              <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
                 {mode === 'add' ? (
-                  <Plus className="h-5 w-5 text-[#0d9488] dark:text-[#2dd4bf]" />
+                  <Plus className="h-5 w-5 text-primary dark:text-primary" />
                 ) : (
-                  <Pencil className="h-5 w-5 text-[#0d9488] dark:text-[#2dd4bf]" />
+                  <Pencil className="h-5 w-5 text-primary dark:text-primary" />
                 )}
               </div>
               {mode === 'add'
@@ -1793,7 +1793,7 @@ function AccountFormDialog({
           {/* Posting Guide (Konteringsvejledning) */}
           <div className="space-y-2">
             <Label htmlFor={`${mode}-postingGuide`} className="dark:text-gray-300 flex items-center gap-1.5">
-              <Lightbulb className="h-3.5 w-3.5 text-[#0d9488]" />
+              <Lightbulb className="h-3.5 w-3.5 text-primary" />
               {isDanish ? 'Konteringsvejledning' : 'Posting Guide'}
             </Label>
             <Textarea
@@ -1837,7 +1837,7 @@ function AccountFormDialog({
           <Button
             onClick={onSave}
             disabled={isSaving}
-            className="bg-[#0d9488] hover:bg-[#0d9488]/90 text-white gap-2"
+            className="bg-primary hover:bg-primary/90 text-white gap-2"
           >
             {isSaving ? (
               <Loader2 className="h-4 w-4 animate-spin" />

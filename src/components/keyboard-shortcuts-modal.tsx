@@ -191,7 +191,7 @@ export function KeyboardShortcutsModal({ open, onOpenChange, onNavigate }: Keybo
       <DialogContent className="bg-white dark:bg-[#1a1f1e] border border-[#e2e8e6] dark:border-[#2a3330] max-w-lg">
         <DialogHeader>
           <DialogTitle className="dark:text-white flex items-center gap-2">
-            <Keyboard className="h-5 w-5 text-[#0d9488] dark:text-[#2dd4bf]" />
+            <Keyboard className="h-5 w-5 text-primary dark:text-primary" />
             {language === 'da' ? 'Tastaturgenveje' : 'Keyboard Shortcuts'}
           </DialogTitle>
           <DialogDescription className="dark:text-gray-400">
@@ -222,7 +222,7 @@ export function KeyboardShortcutsModal({ open, onOpenChange, onNavigate }: Keybo
                       }`}
                     >
                       <div className="h-8 w-8 rounded-lg bg-[#f0fdf9] dark:bg-[#1a2e2b] flex items-center justify-center shrink-0">
-                        <Icon className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+                        <Icon className="h-4 w-4 text-primary dark:text-primary" />
                       </div>
                       <span className="flex-1 text-sm text-gray-700 dark:text-gray-300">
                         {language === 'da' ? shortcut.descriptionDa : shortcut.description}

@@ -120,7 +120,7 @@ function getAccountTypeHeaderBg(type: string): string {
   switch (type) {
     case 'ASSET': return 'bg-[#e8f2f4] dark:bg-[#7dabb5]/10';
     case 'LIABILITY': return 'bg-amber-50 dark:bg-amber-500/10';
-    case 'EQUITY': return 'bg-[#e6f7f3] dark:bg-[#0d9488]/10';
+    case 'EQUITY': return 'bg-[#e6f7f3] dark:bg-primary/10';
     case 'REVENUE': return 'bg-emerald-50 dark:bg-emerald-500/10';
     case 'EXPENSE': return 'bg-red-50 dark:bg-red-500/10';
     default: return 'bg-gray-50 dark:bg-gray-800';
@@ -472,7 +472,7 @@ export function ProjectBudgetTab({ projectId, companyId, user }: ProjectBudgetTa
           <Button
             onClick={() => guardWriteAccess(isDa ? 'Tilføj budgetlinje' : 'Add budget line', () => setShowAddRow(true))}
             size="sm"
-            className="gap-1.5 bg-[#0d9488] hover:bg-[#0f766e] text-white"
+            className="gap-1.5 bg-primary hover:bg-[#0f766e] text-white"
           >
             <Plus className="h-3.5 w-3.5" />
             {isDa ? 'Tilføj linje' : 'Add line'}
@@ -511,7 +511,7 @@ export function ProjectBudgetTab({ projectId, companyId, user }: ProjectBudgetTa
                   onClick={handleAddAccount}
                   disabled={!newAccountId}
                   size="sm"
-                  className="bg-[#0d9488] hover:bg-[#0f766e] text-white"
+                  className="bg-primary hover:bg-[#0f766e] text-white"
                 >
                   {isDa ? 'Tilføj' : 'Add'}
                 </Button>
@@ -586,7 +586,7 @@ export function ProjectBudgetTab({ projectId, companyId, user }: ProjectBudgetTa
               onClick={() => guardWriteAccess(isDa ? 'Gem budget' : 'Save budget', handleSave)}
               size="sm"
               disabled={isSaving}
-              className="gap-1.5 bg-[#0d9488] hover:bg-[#0f766e] text-white"
+              className="gap-1.5 bg-primary hover:bg-[#0f766e] text-white"
             >
               {isSaving ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -631,7 +631,7 @@ export function ProjectBudgetTab({ projectId, companyId, user }: ProjectBudgetTa
                 onClick={handleAddAccount}
                 disabled={!newAccountId}
                 size="sm"
-                className="bg-[#0d9488] hover:bg-[#0f766e] text-white"
+                className="bg-primary hover:bg-[#0f766e] text-white"
               >
                 {isDa ? 'Tilføj' : 'Add'}
               </Button>
@@ -746,7 +746,7 @@ export function ProjectBudgetTab({ projectId, companyId, user }: ProjectBudgetTa
                               type="number"
                               value={budgetVal || ''}
                               onChange={(e) => handleCellEdit(entry.accountId, month, e.target.value)}
-                              className="h-7 text-xs text-center border-0 bg-gray-50 dark:bg-white/[0.04] focus:bg-white dark:focus:bg-white/10 focus:ring-1 focus:ring-[#0d9488]/30 p-1 rounded"
+                              className="h-7 text-xs text-center border-0 bg-gray-50 dark:bg-white/[0.04] focus:bg-white dark:focus:bg-white/10 focus:ring-1 focus:ring-primary/30 p-1 rounded"
                               placeholder="0"
                             />
                             {/* Actual (read-only) */}
