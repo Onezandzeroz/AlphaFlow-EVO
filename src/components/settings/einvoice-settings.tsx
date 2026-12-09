@@ -667,10 +667,10 @@ export function EInvoiceSettings({ user }: EInvoiceSettingsProps) {
   return (
     <div className="space-y-4 lg:space-y-6">
       {/* ═══ DELIVERY MODE CHOICE CARD ═══ */}
-      <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5">
+      <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
         <CardHeader className="pb-4">
           <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-            <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#0d9488] to-[#14b8a6] flex items-center justify-center shrink-0">
+            <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-primary to-[#14b8a6] flex items-center justify-center shrink-0">
               <Zap className="h-4 w-4 text-white" />
             </div>
             {isDa ? 'Leveringsmåde' : 'Delivery Method'}
@@ -692,20 +692,20 @@ export function EInvoiceSettings({ user }: EInvoiceSettingsProps) {
               }}
               className={`relative rounded-xl p-4 text-left transition-all duration-200 border-2 ${
                 deliveryMode === 'manual'
-                  ? 'border-[#0d9488] bg-[#f0fdfa] dark:bg-[#0d9488]/10 dark:border-[#14b8a6]'
+                  ? 'border-primary bg-[#f0fdfa] dark:bg-primary/10 dark:border-[#14b8a6]'
                   : 'border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 hover:border-gray-300 dark:hover:border-white/20'
               }`}
             >
               <div className="flex items-start gap-3">
                 <div className={`h-10 w-10 rounded-lg flex items-center justify-center shrink-0 ${
                   deliveryMode === 'manual'
-                    ? 'bg-gradient-to-br from-[#0d9488] to-[#14b8a6]'
+                    ? 'bg-gradient-to-br from-primary to-[#14b8a6]'
                     : 'bg-gray-100 dark:bg-white/10'
                 }`}>
                   <FileText className={`h-5 w-5 ${deliveryMode === 'manual' ? 'text-white' : 'text-gray-500 dark:text-gray-400'}`} />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className={`text-sm font-semibold ${deliveryMode === 'manual' ? 'text-[#0d9488] dark:text-[#14b8a6]' : 'text-gray-900 dark:text-white'}`}>
+                  <p className={`text-sm font-semibold ${deliveryMode === 'manual' ? 'text-primary dark:text-[#14b8a6]' : 'text-gray-900 dark:text-white'}`}>
                     {isDa ? 'Manuel download' : 'Manual download'}
                   </p>
                   <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
@@ -717,7 +717,7 @@ export function EInvoiceSettings({ user }: EInvoiceSettingsProps) {
               </div>
               {deliveryMode === 'manual' && (
                 <div className="absolute top-2 right-2">
-                  <CheckCircle2 className="h-5 w-5 text-[#0d9488] dark:text-[#14b8a6]" />
+                  <CheckCircle2 className="h-5 w-5 text-primary dark:text-[#14b8a6]" />
                 </div>
               )}
             </button>
@@ -789,7 +789,7 @@ export function EInvoiceSettings({ user }: EInvoiceSettingsProps) {
                 <Button
                   onClick={handleSave}
                   disabled={isSaving}
-                  className="bg-[#0d9488] hover:bg-[#0f766e] text-white gap-2 min-w-[140px] font-medium transition-all"
+                  className="bg-primary hover:bg-[#0f766e] text-white gap-2 min-w-[140px] font-medium transition-all"
                 >
                   {isSaving ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -812,10 +812,10 @@ export function EInvoiceSettings({ user }: EInvoiceSettingsProps) {
       {/* Shown whenever the user selects Automatic delivery mode. Sproom is
           AlphaFlow's only Access Point — supports both Peppol and NemHandel. */}
       {deliveryMode === 'automatic' && (
-        <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5">
+        <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
           <CardHeader className="pb-4">
             <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#0d9488] to-[#14b8a6] flex items-center justify-center shrink-0">
+              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-primary to-[#14b8a6] flex items-center justify-center shrink-0">
                 <Link2 className="h-4 w-4 text-white" />
               </div>
               {isDa ? 'Sproom Access Point' : 'Sproom Access Point'}
@@ -881,7 +881,7 @@ export function EInvoiceSettings({ user }: EInvoiceSettingsProps) {
                     {sproomStatus?.connected && (
                       <>
                         {sproomStatus.nemhandelRegistered ? (
-                          <Badge className="bg-[#0d9488]/10 dark:bg-[#0d9488]/20 text-[#0d9488] dark:text-[#14b8a6] border-[#0d9488]/30 dark:border-[#14b8a6]/40 text-[10px] gap-1">
+                          <Badge className="bg-primary/10 dark:bg-primary/20 text-primary dark:text-[#14b8a6] border-primary/30 dark:border-[#14b8a6]/40 text-[10px] gap-1">
                             <ShieldCheck className="h-3 w-3" />
                             {isDa ? 'NemHandel' : 'NemHandel'}
                           </Badge>
@@ -970,8 +970,8 @@ export function EInvoiceSettings({ user }: EInvoiceSettingsProps) {
                         - A "Næste skridt" label above the button
                         - A large, full-width gradient button with arrow icon
                         - A one-line description of what happens on click */}
-                    <div className="rounded-xl border-2 border-[#0d9488]/40 dark:border-[#14b8a6]/30 bg-gradient-to-br from-[#f0fdfa] to-[#ccfbf1] dark:from-[#0d9488]/10 dark:to-[#14b8a6]/5 p-4 sm:p-5 shadow-sm">
-                      <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0d9488] dark:text-[#14b8a6] mb-2">
+                    <div className="rounded-xl border-2 border-primary/40 dark:border-[#14b8a6]/30 bg-gradient-to-br from-[#f0fdfa] to-[#ccfbf1] dark:from-primary/10 dark:to-[#14b8a6]/5 p-4 sm:p-5 shadow-sm">
+                      <div className="flex items-center gap-1.5 text-xs font-semibold text-primary dark:text-[#14b8a6] mb-2">
                         <Sparkles className="h-3.5 w-3.5" />
                         {isDa ? 'NÆSTE SKRIDT' : 'NEXT STEP'}
                       </div>
@@ -984,7 +984,7 @@ export function EInvoiceSettings({ user }: EInvoiceSettingsProps) {
                         onClick={handleCreateSproomChild}
                         disabled={isCreatingSproomChild}
                         size="lg"
-                        className="w-full h-14 text-base bg-gradient-to-r from-[#0d9488] to-[#14b8a6] hover:from-[#0f766e] hover:to-[#0d9488] text-white gap-3 font-semibold transition-all shadow-md hover:shadow-lg hover:scale-[1.01]"
+                        className="w-full h-14 text-base bg-gradient-to-r from-primary to-[#14b8a6] hover:from-[#0f766e] hover:to-[#0d9488] text-white gap-3 font-semibold transition-all shadow-md hover:shadow-lg hover:scale-[1.01]"
                       >
                         {isCreatingSproomChild ? (
                           <Loader2 className="h-5 w-5 animate-spin" />
@@ -999,7 +999,7 @@ export function EInvoiceSettings({ user }: EInvoiceSettingsProps) {
                           <ArrowRight className="h-5 w-5 ml-auto" />
                         )}
                       </Button>
-                      <div className="flex items-center gap-1.5 mt-2.5 text-xs text-[#0d9488] dark:text-[#14b8a6]">
+                      <div className="flex items-center gap-1.5 mt-2.5 text-xs text-primary dark:text-[#14b8a6]">
                         <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
                         <span>
                           {isDa
@@ -1199,7 +1199,7 @@ export function EInvoiceSettings({ user }: EInvoiceSettingsProps) {
                 more about Sproom, its workflow, and external links. */}
             <Accordion type="single" collapsible className="w-full">
               <AccordionItem value="sproom-info" className="border-none">
-                <AccordionTrigger className="text-sm font-medium text-gray-600 dark:text-gray-400 hover:no-underline hover:text-[#0d9488] dark:hover:text-[#14b8a6] py-3">
+                <AccordionTrigger className="text-sm font-medium text-gray-600 dark:text-gray-400 hover:no-underline hover:text-primary dark:hover:text-[#14b8a6] py-3">
                   <span className="flex items-center gap-2">
                     <Info className="h-4 w-4 text-[#14b8a6] dark:text-[#99f6e4]" />
                     {isDa ? 'Hvad er Sproom? (klik for at vise)' : 'What is Sproom? (click to expand)'}
@@ -1259,7 +1259,7 @@ export function EInvoiceSettings({ user }: EInvoiceSettingsProps) {
                         href="https://sproom.net/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#0d9488] hover:underline dark:text-[#99f6e4]"
+                        className="text-primary hover:underline dark:text-[#99f6e4]"
                       >
                         sproom.net
                       </a>
@@ -1270,7 +1270,7 @@ export function EInvoiceSettings({ user }: EInvoiceSettingsProps) {
                         href="https://sproom.net/api"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#0d9488] hover:underline dark:text-[#99f6e4]"
+                        className="text-primary hover:underline dark:text-[#99f6e4]"
                       >
                         {isDa ? 'API-dokumentation' : 'API Documentation'}
                       </a>
@@ -1285,10 +1285,10 @@ export function EInvoiceSettings({ user }: EInvoiceSettingsProps) {
 
       {/* ═══ AUTOMATIC MODE: E-INVOICE CONFIG CARD ═══ */}
       {deliveryMode === 'automatic' && (
-        <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5">
+        <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
           <CardHeader className="pb-4">
             <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#0d9488] to-[#14b8a6] flex items-center justify-center shrink-0">
+              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-primary to-[#14b8a6] flex items-center justify-center shrink-0">
                 <Settings className="h-4 w-4 text-white" />
               </div>
               {isDa ? 'Automatisk e-faktura indstillinger' : 'Automatic e-invoice settings'}
@@ -1310,7 +1310,7 @@ export function EInvoiceSettings({ user }: EInvoiceSettingsProps) {
                 <SelectTrigger className="h-10 w-full bg-white dark:bg-white/5 border-gray-200 dark:border-white/10">
                   <div className="flex items-center gap-2">
                     {defaultChannel === 'OIOUBL' ? (
-                      <ShieldCheck className="h-4 w-4 text-[#0d9488]" />
+                      <ShieldCheck className="h-4 w-4 text-primary" />
                     ) : (
                       <Globe className="h-4 w-4 text-blue-500" />
                     )}
@@ -1320,7 +1320,7 @@ export function EInvoiceSettings({ user }: EInvoiceSettingsProps) {
                 <SelectContent>
                   <SelectItem value="OIOUBL">
                     <div className="flex items-center gap-2">
-                      <ShieldCheck className="h-3.5 w-3.5 text-[#0d9488]" />
+                      <ShieldCheck className="h-3.5 w-3.5 text-primary" />
                       <span>Sproom ({isDa ? 'Auto Peppol+NemHandel' : 'Auto Peppol+NemHandel'})</span>
                     </div>
                   </SelectItem>
@@ -1364,7 +1364,7 @@ export function EInvoiceSettings({ user }: EInvoiceSettingsProps) {
                   disabled={apConnected}
                 />
                 {apConnected ? (
-                  <span className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 text-[10px] font-medium text-[#0d9488] dark:text-[#14b8a6] bg-[#0d9488]/10 dark:bg-[#14b8a6]/10 px-2 py-0.5 rounded">
+                  <span className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 text-[10px] font-medium text-primary dark:text-[#14b8a6] bg-primary/10 dark:bg-[#14b8a6]/10 px-2 py-0.5 rounded">
                     <ShieldCheck className="h-3 w-3" />
                     {isDa ? `Auto fra Sproom` : `Auto from Sproom`}
                   </span>
@@ -1373,7 +1373,7 @@ export function EInvoiceSettings({ user }: EInvoiceSettingsProps) {
                     type="button"
                     variant="ghost"
                     size="sm"
-                    className="absolute right-1 top-1/2 -translate-y-1/2 h-8 text-[10px] text-[#0d9488] hover:bg-[#0d9488]/10"
+                    className="absolute right-1 top-1/2 -translate-y-1/2 h-8 text-[10px] text-primary hover:bg-primary/10"
                     onClick={() => setEndpointId(`0184:${companyCvr}`)}
                   >
                     {isDa ? 'Auto-udfyld' : 'Auto-fill'}
@@ -1481,7 +1481,7 @@ export function EInvoiceSettings({ user }: EInvoiceSettingsProps) {
                   disabled={apConnected}
                 />
                 {apConnected ? (
-                  <span className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 text-[10px] font-medium text-[#0d9488] dark:text-[#14b8a6] bg-[#0d9488]/10 dark:bg-[#14b8a6]/10 px-2 py-0.5 rounded">
+                  <span className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 text-[10px] font-medium text-primary dark:text-[#14b8a6] bg-primary/10 dark:bg-[#14b8a6]/10 px-2 py-0.5 rounded">
                     <ShieldCheck className="h-3 w-3" />
                     {isDa ? `Auto fra Sproom` : `Auto from Sproom`}
                   </span>
@@ -1538,7 +1538,7 @@ export function EInvoiceSettings({ user }: EInvoiceSettingsProps) {
               <Button
                 onClick={handleSave}
                 disabled={isSaving}
-                className="bg-[#0d9488] hover:bg-[#0f766e] text-white gap-2 min-w-[140px] font-medium transition-all"
+                className="bg-primary hover:bg-[#0f766e] text-white gap-2 min-w-[140px] font-medium transition-all"
               >
                 {isSaving ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -1558,7 +1558,7 @@ export function EInvoiceSettings({ user }: EInvoiceSettingsProps) {
 
       {/* ═══ AUTOMATIC MODE: NEMHANDELSREGISTERET CARD ═══ */}
       {deliveryMode === 'automatic' && (
-        <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5">
+        <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
           <CardHeader className="pb-4">
             <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
               <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center shrink-0">
@@ -1710,7 +1710,7 @@ export function EInvoiceSettings({ user }: EInvoiceSettingsProps) {
                     href="https://digst.dk/it-loesninger/nemhandel/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#0d9488] hover:underline dark:text-[#99f6e4]"
+                    className="text-primary hover:underline dark:text-[#99f6e4]"
                   >
                     digst.dk/nemhandel
                     <ExternalLink className="h-3 w-3 inline ml-0.5" />
