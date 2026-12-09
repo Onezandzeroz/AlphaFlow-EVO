@@ -395,13 +395,14 @@
   pointer-events: none;
 }
 
-/* Refined stat card hover */
+/* Refined stat card hover — border tint only; no lift on display cards
+   (Design System 2.0 P2: cards that aren't buttons don't transform). */
 .stat-card-refined {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.03);
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   /* Use compact padding matching E-faktura Center style */
   padding-top: 0.5rem;
   padding-bottom: 0.5rem;
@@ -410,7 +411,6 @@
 .stat-card-refined:hover {
   box-shadow: 0 4px 16px -4px rgb(13 148 136 / 0.08), 0 1px 3px rgb(0 0 0 / 0.05);
   border-color: #c8d8d3;
-  transform: translateY(-1px);
 }
 .dark .stat-card-refined:hover {
   box-shadow: 0 4px 16px -4px rgb(45 212 191 / 0.1), 0 1px 3px rgb(0 0 0 / 0.2);

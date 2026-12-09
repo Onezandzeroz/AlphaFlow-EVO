@@ -23,14 +23,16 @@ interface StatsCardProps {
 }
 
 // ── Variant config maps ─────────────────────────────────────────────────
+// Colors map to Design System 2.0 tokens (§3.1) where equivalents exist;
+// purple/blue/turquoise keep literal accents until they earn tokens.
 
 const ICON_COLORS: Record<string, { light: string; dark: string }> = {
-  primary:   { light: 'text-[#0d9488]', dark: 'dark:text-[#2dd4bf]' },
-  green:     { light: 'text-[#16a34a]', dark: 'dark:text-[#4ade80]' },
-  amber:     { light: 'text-[#d97706]', dark: 'dark:text-[#fbbf24]' },
-  red:       { light: 'text-[#dc2626]', dark: 'dark:text-[#f87171]' },
+  primary:   { light: 'text-primary', dark: 'dark:text-primary' },
+  green:     { light: 'text-success', dark: 'dark:text-success' },
+  amber:     { light: 'text-warning', dark: 'dark:text-warning' },
+  red:       { light: 'text-destructive', dark: 'dark:text-destructive' },
   purple:    { light: 'text-[#7c3aed]', dark: 'dark:text-[#a78bfa]' },
-  turquoise: { light: 'text-[#0d9488]', dark: 'dark:text-[#5eead4]' },
+  turquoise: { light: 'text-primary', dark: 'dark:text-accent-foreground' },
   blue:      { light: 'text-[#2563eb]', dark: 'dark:text-[#60a5fa]' },
 };
 
@@ -45,12 +47,12 @@ const ICON_BG_CLASSES: Record<string, string> = {
 };
 
 const SPARKLINE_COLORS: Record<string, { light: string; dark: string }> = {
-  primary:   { light: 'bg-[#0d9488]/60', dark: 'dark:bg-[#2dd4bf]/60' },
-  green:     { light: 'bg-[#16a34a]/60', dark: 'dark:bg-[#4ade80]/60' },
-  amber:     { light: 'bg-[#d97706]/60', dark: 'dark:bg-[#fbbf24]/60' },
-  red:       { light: 'bg-[#dc2626]/60', dark: 'dark:bg-[#f87171]/60' },
+  primary:   { light: 'bg-primary/60', dark: 'dark:bg-primary/60' },
+  green:     { light: 'bg-success/60', dark: 'dark:bg-success/60' },
+  amber:     { light: 'bg-warning/60', dark: 'dark:bg-warning/60' },
+  red:       { light: 'bg-destructive/60', dark: 'dark:bg-destructive/60' },
   purple:    { light: 'bg-[#7c3aed]/60', dark: 'dark:bg-[#a78bfa]/60' },
-  turquoise: { light: 'bg-[#0d9488]/50', dark: 'dark:bg-[#5eead4]/50' },
+  turquoise: { light: 'bg-primary/50', dark: 'dark:bg-accent-foreground/50' },
   blue:      { light: 'bg-[#2563eb]/60', dark: 'dark:bg-[#60a5fa]/60' },
 };
 
@@ -61,6 +63,13 @@ function useAnimatedCounter(target: number, duration: number = 800) {
   const rafRef = useRef<number | null>(null);
 
   useEffect(() => {
+    // Respect reduced motion (Design System §3.5) — jump straight to value.
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      rafRef.current = requestAnimationFrame(() => setDisplayValue(target));
+      return () => {
+        if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      };
+    }
     let startTime: number | null = null;
 
     function step(timestamp: number) {
@@ -229,9 +238,9 @@ export function StatsCard({
 
           {/* Content */}
           <div className="flex-1 min-w-0">
-            {/* Label row with optional badge */}
+            {/* Label row with optional badge — sentence case (DS §6: no ALL-CAPS labels) */}
             <div className="flex items-center gap-2 mb-1">
-              <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide truncate">
+              <p className="text-xs font-medium text-muted-foreground truncate">
                 {label}
               </p>
               {badge && (
