@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useMemo, useRef, type ReactNode } from 'react';
+import { CHART_TOOLTIP_CONTENT_STYLE } from '@/components/shared/chart-tooltip';
 import { User, useAuthStore } from '@/lib/auth-store';
 import { useTranslation } from '@/lib/use-translation';
 import { getRelativeDate } from '@/lib/date-utils';
@@ -213,12 +214,7 @@ const COLORS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--cha
 const VAT_OUTPUT_COLORS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)'];
 const VAT_INPUT_COLORS = ['var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)', 'var(--chart-1)', 'var(--chart-2)'];
 
-const chartTooltipStyle = {
-  backgroundColor: 'rgba(0, 0, 0, 0.9)',
-  border: 'none',
-  borderRadius: '8px',
-  color: 'white',
-};
+const chartTooltipStyle = CHART_TOOLTIP_CONTENT_STYLE;
 
 
 // ─── Label helpers ────────────────────────────────────────────────

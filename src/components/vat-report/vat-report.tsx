@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useMemo } from 'react';
+import { CHART_TOOLTIP_CONTENT_STYLE } from '@/components/shared/chart-tooltip';
 import { User } from '@/lib/auth-store';
 import { useTranslation } from '@/lib/use-translation';
 import { getMonthNames } from '@/lib/translations';
@@ -350,12 +351,7 @@ export function VATReport({ user }: VATReportProps) {
   }, [filteredTransactions, totals, selectedMonth, selectedYear, language, vatRegisterData]);
 
   // ─── Shared tooltip style for charts ──────────────────────────
-  const chartTooltipStyle = {
-    backgroundColor: 'rgba(0, 0, 0, 0.9)',
-    border: 'none',
-    borderRadius: '8px',
-    color: 'white',
-  };
+  const chartTooltipStyle = CHART_TOOLTIP_CONTENT_STYLE;
 
   // ─── Render ───────────────────────────────────────────────────
   if (isLoading) {
