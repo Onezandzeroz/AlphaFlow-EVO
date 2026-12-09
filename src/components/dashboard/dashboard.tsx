@@ -206,9 +206,12 @@ interface DashboardProps {
 
 // ─── Constants ────────────────────────────────────────────────────
 
-const COLORS = ['#0d9488', '#7c9a82', '#d4915c', '#6366f1', '#c9928f', '#7dabb5'];
-const VAT_OUTPUT_COLORS = ['#0d9488', '#7c9a82', '#c9a87c', '#9490e8', '#c9928f', '#7dabb5'];
-const VAT_INPUT_COLORS = ['#c9a87c', '#5eead4', '#6a66d8', '#8a6644', '#0f766e', '#d4a574'];
+// Chart series colors follow the DS 2.0 ramp via CSS vars (DESIGN-SYSTEM
+// §3.1) — theme-aware: slices/strokes re-resolve per light/dark. Recharts
+// props accept var() (presentation attributes resolve in modern browsers).
+const COLORS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)'];
+const VAT_OUTPUT_COLORS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)'];
+const VAT_INPUT_COLORS = ['var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)', 'var(--chart-1)', 'var(--chart-2)'];
 
 const chartTooltipStyle = {
   backgroundColor: 'rgba(0, 0, 0, 0.9)',
@@ -1737,7 +1740,7 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
                     <div className="h-[50px]">
                       <ResponsiveContainer width="100%" height="100%">
                         <AreaChart data={monthlyRevenueChart.slice(-6)}>
-                          <Area type="linear" dataKey="revenue" stroke="#7c9a82" fill="#7c9a82" fillOpacity={0.15} strokeWidth={2} dot={false} />
+                          <Area type="linear" dataKey="revenue" stroke="var(--chart-1)" fill="var(--chart-1)" fillOpacity={0.15} strokeWidth={2} dot={false} />
                         </AreaChart>
                       </ResponsiveContainer>
                     </div>
@@ -2327,8 +2330,8 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
                         }}
                         wrapperStyle={{ fontSize: '11px', color: 'var(--muted-foreground)' }}
                       />
-                      <Bar dataKey="revenue" fill="#7c9a82" radius={[3, 3, 0, 0]} name="revenue" />
-                      <Bar dataKey="expenses" fill="#c9928f" radius={[3, 3, 0, 0]} name="expenses" />
+                      <Bar dataKey="revenue" fill="var(--chart-1)" radius={[3, 3, 0, 0]} name="revenue" />
+                      <Bar dataKey="expenses" fill="var(--chart-2)" radius={[3, 3, 0, 0]} name="expenses" />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -2805,8 +2808,8 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
                           }}
                           wrapperStyle={{ fontSize: '11px', color: 'var(--muted-foreground)' }}
                         />
-                        <Bar dataKey="revenue" fill="#7c9a82" radius={[4, 4, 0, 0]} name="revenue" />
-                        <Bar dataKey="expenses" fill="#c9928f" radius={[4, 4, 0, 0]} name="expenses" />
+                        <Bar dataKey="revenue" fill="var(--chart-1)" radius={[4, 4, 0, 0]} name="revenue" />
+                        <Bar dataKey="expenses" fill="var(--chart-2)" radius={[4, 4, 0, 0]} name="expenses" />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -2864,19 +2867,19 @@ export function Dashboard({ user, onNavigate, onboardingStepJustDone, onOnboardi
                       />
                       <defs>
                         <linearGradient id="netGradient" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#0d9488" stopOpacity={0.25} />
-                          <stop offset="95%" stopColor="#0d9488" stopOpacity={0.03} />
+                          <stop offset="5%" stopColor="var(--chart-1)" stopOpacity={0.25} />
+                          <stop offset="95%" stopColor="var(--chart-1)" stopOpacity={0.03} />
                         </linearGradient>
                       </defs>
                       <Area
                         type="linear"
                         dataKey="net"
-                        stroke="#0d9488"
+                        stroke="var(--chart-1)"
                         fill="url(#netGradient)"
                         strokeWidth={2}
                         name="net"
-                        dot={{ r: 4, fill: '#0d9488', stroke: '#fff', strokeWidth: 2 }}
-                        activeDot={{ r: 6, fill: '#0d9488', stroke: '#fff', strokeWidth: 2 }}
+                        dot={{ r: 4, fill: 'var(--chart-1)', stroke: 'var(--card)', strokeWidth: 2 }}
+                        activeDot={{ r: 6, fill: 'var(--chart-1)', stroke: 'var(--card)', strokeWidth: 2 }}
                       />
                     </AreaChart>
                   </ResponsiveContainer>
