@@ -38,7 +38,7 @@ const VIEWS = [
   'settings', 'settings-company', 'settings-edelivery', 'annual-report',
   'hermes-oversight', 'einvoice-center',
 ];
-const MARKETING = ['', 'features', 'pricing', 'about', 'faq', 'contact'];
+const MARKETING = ['', 'features', 'pricing', 'about', 'faq', 'contact', 'ui-lab'];
 
 const VIEWPORTS = {
   desktop: { width: 1440, height: 900 },
