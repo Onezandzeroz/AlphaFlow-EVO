@@ -34,3 +34,19 @@
     --onboarding-bg-size: 80% 76%;
   }
 }
+
+/* ========================================
+   DESIGN SYSTEM 2.0 — REDUCED MOTION (docs/DESIGN-SYSTEM.md §3.5/P5)
+   Non-essential animation off for users who opt out. !important beats
+   the decorative animations defined in later layers regardless of order.
+   ======================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
