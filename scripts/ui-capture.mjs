@@ -93,12 +93,33 @@ async function ensureAuthedPage(browser, theme, viewport) {
 }
 
 async function settle(page, ms = 3500) {
+  // Warmup pass: in dev, a first hit may trigger a Turbopack recompile that
+  // outlasts the settle window (renders 404/partial CSS mid-compile — seen
+  // as "Compiling…" in captures). A second goto lands on the warm route.
+  await page.waitForTimeout(1200);
+  await page.reload({ waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(ms);
 }
 
 async function shoot(page, path, file) {
   mkdirSync(dirname(file), { recursive: true });
-  await page.screenshot({ path: file, fullPage: true });
+  // fullPage:true is broken in this Chrome build (captureBeyondViewport
+  // renders a squeezed layout with blank charts — verified 2026-12-09).
+  // Workaround: grow the viewport to the content height, then take a
+  // normal viewport screenshot.
+  const target = page.viewportSize();
+  const scrollHeight = await page.evaluate(
+    () => Math.ceil(document.documentElement.scrollHeight),
+  );
+  const tallHeight = Math.min(scrollHeight + 20, 15000);
+  if (tallHeight > target.height) {
+    await page.setViewportSize({ width: target.width, height: tallHeight });
+    await page.waitForTimeout(600);
+  }
+  await page.screenshot({ path: file, fullPage: false });
+  if (tallHeight > target.height) {
+    await page.setViewportSize(target);
+  }
   console.log(`  ✓ ${path} → ${file}`);
 }
 
@@ -135,6 +156,17 @@ try {
         const { ctx, page } = authed;
         await page.goto(`${BASE}/${view}`, { waitUntil: 'domcontentloaded' });
         await settle(page, 4500);
+        if (process.env.UI_MEASURE && view === 'dashboard') {
+          const m = await page.evaluate(() => ({
+            innerWidth: window.innerWidth,
+            mainW: Math.round(document.querySelector('main')?.getBoundingClientRect().width ?? -1),
+            board: [...document.querySelectorAll('main div')]
+              .filter((d) => { const s = getComputedStyle(d); return s.display === 'flex' && s.flexWrap === 'wrap' && d.children.length > 2; })
+              .slice(0, 2)
+              .map((d) => ({ w: Math.round(d.getBoundingClientRect().width), kids: [...d.children].slice(0, 4).map((c) => { const r = c.getBoundingClientRect(); return { w: Math.round(r.width), style: (c.getAttribute('style') || '').slice(0, 80) }; }) })),
+          }));
+          console.log('  [measure]', JSON.stringify(m));
+        }
         await shoot(page, `/${view}`, join(OUT, vpName, theme, `view-${view}.png`));
       }
       if (authed) { await authed.ctx.close(); authed = null; }

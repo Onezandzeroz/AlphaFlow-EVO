@@ -11,6 +11,12 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
+// ── PageHeader — quiet ledger header (Design System 2.0 §4, P2) ───────
+// Replaces the former teal gradient banner. One H1 per view, muted
+// description, actions right. API unchanged (title/description/action/
+// breadcrumbs) so all call sites keep working.
+// The Hermes owl right-padding behavior is functional and preserved.
+
 // ── Types ──────────────────────────────────────────────────────────────
 
 interface BreadcrumbItem {
@@ -44,57 +50,47 @@ export function PageHeader({
 
   return (
     <div className="animate-fade-in">
-      {/* Mobile: compact header without banner styling */}
-      <div className="lg:hidden flex items-center justify-between gap-3 px-1 py-2">
-        <div className="flex-1 min-w-0">
-          <h1 className="text-lg font-semibold tracking-tight text-[#1a1d1c] dark:text-[#e2e8e6] truncate">
+      {/* Mobile: compact header */}
+      <div className="flex items-center justify-between gap-3 border-b border-border px-1 pb-3 pt-2 lg:hidden">
+        <div className="min-w-0 flex-1">
+          <h1 className="truncate text-lg font-semibold tracking-tight text-foreground">
             {title}
           </h1>
           {description && (
-            <p className="text-xs text-gray-500 dark:text-gray-400 truncate mt-0.5">
+            <p className="mt-0.5 truncate text-xs text-muted-foreground">
               {description}
             </p>
           )}
         </div>
         {action && (
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex shrink-0 items-center gap-2">
             {action}
           </div>
         )}
       </div>
 
-      {/* Desktop: teal gradient banner */}
-      <div className={cn(
-        "hidden lg:block relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0d9488] via-[#14b8a6] to-[#5eead4] dark:from-[#0f766e] dark:via-[#0d6058] dark:to-[#0d9488] p-5 sm:p-7 lg:p-8 transition-[padding] duration-500 ease-in-out",
-        // Reserve right padding for the Hermes owl when it's visible;
-        // collapse to the normal edge when the owl is hidden/off-screen so
-        // the action buttons don't hover in empty space.
-        owlVisible ? "lg:pr-52" : "lg:pr-8"
-      )}>
-        {/* Decorative dot pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.25]"
-          style={{
-            backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)',
-            backgroundSize: '20px 20px',
-          }}
-        />
-        {/* Decorative blur circles */}
-        <div className="absolute -top-16 -right-16 w-48 h-48 bg-white/5 rounded-full blur-3xl" />
-        <div className="absolute -bottom-8 -left-8 w-32 h-32 bg-[#5eead4]/10 rounded-full blur-2xl" />
-
-        <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      {/* Desktop: quiet ledger header */}
+      <div
+        className={cn(
+          "hidden border-b border-border pb-4 transition-[padding] duration-500 ease-in-out lg:block",
+          // Reserve right padding for the Hermes owl when it's visible;
+          // collapse to the normal edge when the owl is hidden/off-screen so
+          // the action buttons don't hover in empty space.
+          owlVisible ? "lg:pr-52" : "lg:pr-1"
+        )}
+      >
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           {/* Left: Breadcrumbs + Title + Description */}
-          <div className="flex-1 min-w-0">
+          <div className="min-w-0 flex-1">
             {/* Breadcrumb trail */}
             {breadcrumbs && breadcrumbs.length > 0 && (
-              <nav aria-label="Breadcrumb" className="mb-2">
-                <ol className="flex items-center gap-1 text-sm flex-wrap">
+              <nav aria-label="Breadcrumb" className="mb-1.5">
+                <ol className="flex flex-wrap items-center gap-1 text-[13px]">
                   {/* Home / root crumb */}
                   <li className="flex items-center gap-1">
                     <Link
                       href="/login"
-                      className="inline-flex items-center gap-1 text-white/70 hover:text-white transition-colors duration-150"
+                      className="inline-flex items-center gap-1 text-muted-foreground transition-colors duration-150 hover:text-foreground"
                     >
                       <Home className="h-3.5 w-3.5" />
                       <span className="sr-only">
@@ -108,14 +104,14 @@ export function PageHeader({
 
                     return (
                       <li key={index} className="flex items-center gap-1">
-                        <ChevronRight className="h-3 w-3 text-white/40 shrink-0" />
+                        <ChevronRight className="h-3 w-3 shrink-0 text-muted-foreground/60" />
                         {isLast || !crumb.href ? (
                           <span
                             className={cn(
-                              'truncate max-w-[180px]',
+                              'max-w-[240px] truncate',
                               isLast
-                                ? 'text-white font-medium'
-                                : 'text-white/70'
+                                ? 'font-medium text-foreground'
+                                : 'text-muted-foreground'
                             )}
                             aria-current={isLast ? 'page' : undefined}
                           >
@@ -124,7 +120,7 @@ export function PageHeader({
                         ) : (
                           <Link
                             href={crumb.href}
-                            className="text-white/70 hover:text-white transition-colors duration-150 truncate max-w-[180px]"
+                            className="max-w-[240px] truncate text-muted-foreground transition-colors duration-150 hover:text-foreground"
                           >
                             {crumb.label}
                           </Link>
@@ -137,21 +133,21 @@ export function PageHeader({
             )}
 
             {/* Title */}
-            <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-white">
+            <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
               {title}
             </h1>
 
             {/* Description */}
             {description && (
-              <p className="mt-1.5 text-sm sm:text-base text-[#ccfbef] leading-relaxed max-w-2xl opacity-90">
+              <p className="mt-1 max-w-2xl text-sm leading-5 text-muted-foreground">
                 {description}
               </p>
             )}
           </div>
 
-          {/* Right: Action area — aligned with description text */}
+          {/* Right: Action area — aligned with the title block */}
           {action && (
-            <div className="flex items-center gap-2 shrink-0 sm:self-start sm:mt-[38px]">
+            <div className="flex shrink-0 items-center gap-2 sm:pb-0.5">
               {action}
             </div>
           )}

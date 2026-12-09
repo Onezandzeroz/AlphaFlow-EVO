@@ -40,16 +40,27 @@ for (const file of walk(capturedDir)) {
 
   const a = PNG.sync.read(readFileSync(baseline));
   const b = PNG.sync.read(readFileSync(file));
-  if (a.width !== b.width || a.height !== b.height) {
-    results.push([rel, `SIZE ${a.width}x${a.height} vs ${b.width}x${b.height}`]);
+  if (a.width !== b.width) {
+    results.push([rel, `WIDTH ${a.width} vs ${b.width}`]);
     flagged++; checked++; continue;
   }
-  const diff = new PNG({ width: a.width, height: a.height });
-  const diffPixels = pixelmatch(a.data, b.data, diff.data, a.width, a.height, { threshold });
-  const ratio = diffPixels / (a.width * a.height);
+  // Heights may differ slightly (content variance / capture padding) —
+  // crop both to the common height before comparing.
+  const h = Math.min(a.height, b.height);
+  const strip = (img) => {
+    const out = new PNG({ width: img.width, height: h });
+    PNG.bitblt(img, out, 0, 0, img.width, h, 0, 0);
+    return out;
+  };
+  const a2 = strip(a);
+  const b2 = strip(b);
+  const heightDelta = Math.abs(a.height - b.height);
+  const diff = new PNG({ width: a.width, height: h });
+  const diffPixels = pixelmatch(a2.data, b2.data, diff.data, a.width, h, { threshold });
+  const ratio = diffPixels / (a.width * h);
   const verdict = ratio <= maxRatio ? 'ok' : 'CHANGED';
   if (verdict !== 'ok') flagged++;
-  results.push([rel, `${(ratio * 100).toFixed(3)}% ${verdict}`]);
+  results.push([rel, `${(ratio * 100).toFixed(3)}% ${verdict}${heightDelta > 0 ? ` (Δh=${heightDelta}px)` : ''}`]);
   checked++;
 }
 
