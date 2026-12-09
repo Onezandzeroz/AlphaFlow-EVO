@@ -847,7 +847,7 @@ export function CompanySettingsPage({ user, onNavigate }: CompanySettingsPagePro
         <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
           <CardHeader className="pb-4">
             <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#14b8a6] to-[#0d9488] flex items-center justify-center shrink-0">
+              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#14b8a6] to-primary flex items-center justify-center shrink-0">
                 <Building2 className="h-4 w-4 text-white" />
               </div>
               {language === 'da' ? 'Virksomhedsoplysninger' : 'Company Details'}
@@ -1340,7 +1340,7 @@ export function CompanySettingsPage({ user, onNavigate }: CompanySettingsPagePro
         <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
           <CardHeader className="pb-4">
             <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#14b8a6] to-[#0d9488] flex items-center justify-center shrink-0">
+              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#14b8a6] to-primary flex items-center justify-center shrink-0">
                 <FileText className="h-4 w-4 text-white" />
               </div>
               {language === 'da' ? 'Fakturaindstillinger' : 'Invoice Settings'}

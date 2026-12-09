@@ -609,7 +609,7 @@ export function AgingReportsPage({ user }: { user: User }) {
                   </div>
                   <Button
                     onClick={handleExportCSV}
-                    className="gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-[#0d9488]/20 transition-all text-sm"
+                    className="gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-primary/20 transition-all text-sm"
                   >
                     <Download className="h-4 w-4" />
                     {isDanish ? 'Eksporter CSV' : 'Export CSV'}

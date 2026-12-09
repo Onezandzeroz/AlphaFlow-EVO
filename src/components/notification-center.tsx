@@ -436,7 +436,7 @@ export function NotificationCenter({ onNavigate }: NotificationCenterProps) {
         <Button
           variant="ghost"
           size="sm"
-          className="relative text-gray-500 dark:text-gray-400 hover:text-[#0d9488] dark:hover:text-[#2dd4bf] transition-colors"
+          className="relative text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors"
           aria-label={t.title}
         >
           <Bell className="h-4 w-4" />
@@ -455,7 +455,7 @@ export function NotificationCenter({ onNavigate }: NotificationCenterProps) {
         {/* Header */}
         <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border)]">
           <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
-            <Bell className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+            <Bell className="h-4 w-4 text-primary dark:text-primary" />
             {t.title}
           </h3>
           <div className="flex items-center gap-1">
@@ -464,7 +464,7 @@ export function NotificationCenter({ onNavigate }: NotificationCenterProps) {
                 variant="ghost"
                 size="sm"
                 onClick={handleMarkAllRead}
-                className="h-auto px-2 py-1 text-xs text-[#0d9488] dark:text-[#2dd4bf] hover:bg-[#0d9488]/10 dark:hover:bg-[#2dd4bf]/10 transition-colors"
+                className="h-auto px-2 py-1 text-xs text-primary dark:text-primary hover:bg-primary/10 dark:hover:bg-primary/10 transition-colors"
               >
                 <CheckCircle2 className="h-3 w-3 mr-1" />
                 {t.markAllRead}
@@ -499,8 +499,8 @@ export function NotificationCenter({ onNavigate }: NotificationCenterProps) {
           ) : notifications.length === 0 ? (
             // Empty state
             <div className="flex flex-col items-center justify-center py-10 px-4 text-center">
-              <div className="h-12 w-12 rounded-full bg-[#0d9488]/10 dark:bg-[#2dd4bf]/10 flex items-center justify-center mb-3">
-                <CheckCircle2 className="h-6 w-6 text-[#0d9488] dark:text-[#2dd4bf]" />
+              <div className="h-12 w-12 rounded-full bg-primary/10 dark:bg-primary/10 flex items-center justify-center mb-3">
+                <CheckCircle2 className="h-6 w-6 text-primary dark:text-primary" />
               </div>
               <p className="text-sm font-medium text-foreground">
                 {t.emptyTitle}
@@ -526,12 +526,12 @@ export function NotificationCenter({ onNavigate }: NotificationCenterProps) {
                       transition-colors cursor-pointer relative
                       hover:bg-[#f0fdf9]/60 dark:hover:bg-[#1a2e2b]/50
                       ${isLast ? 'pb-3' : 'pb-2.5'}
-                      ${!isRead ? 'bg-[#0d9488]/[0.03] dark:bg-[#2dd4bf]/[0.03]' : ''}
+                      ${!isRead ? 'bg-primary/[0.03] dark:bg-primary/[0.03]' : ''}
                     `}
                   >
                     {/* Unread indicator dot */}
                     {!isRead && (
-                      <span className="absolute left-1.5 top-1/2 -translate-y-1/2 h-2 w-2 rounded-full bg-[#0d9488] dark:bg-[#2dd4bf]" />
+                      <span className="absolute left-1.5 top-1/2 -translate-y-1/2 h-2 w-2 rounded-full bg-primary dark:bg-primary" />
                     )}
 
                     {/* Icon */}

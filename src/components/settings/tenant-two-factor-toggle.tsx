@@ -130,7 +130,7 @@ export function TenantTwoFactorToggle({ userRole, isSuperDev }: TenantTwoFactorT
   return (
     <div className="space-y-4">
       {/* ═══ TENANT 2FA TOGGLE CARD ═══ */}
-      <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5">
+      <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
         <CardHeader className="pb-4">
           <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
             <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center shrink-0">

@@ -358,7 +358,7 @@ export function VATReport({ user }: VATReportProps) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="h-10 w-10 animate-spin text-[#0d9488]" />
+          <Loader2 className="h-10 w-10 animate-spin text-primary" />
           <p className="text-gray-500 dark:text-gray-400">{t('loading')}</p>
         </div>
       </div>
@@ -374,7 +374,7 @@ export function VATReport({ user }: VATReportProps) {
       />
 
       {/* Period Selector */}
-      <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5">
+      <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
         <CardContent className="p-4 pb-2 lg:pb-4">
           <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-end">
             <div className="flex-1 grid grid-cols-2 sm:grid-cols-3 gap-4">
@@ -426,13 +426,13 @@ export function VATReport({ user }: VATReportProps) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
 
         {/* ─── Output VAT (Sales) — Combined Card ─── */}
-        <Card className="stat-card card-hover-lift overflow-hidden">
+        <Card className="stat-card overflow-hidden">
           {/* Header with total */}
-          <div className="bg-gradient-to-r from-[#0d9488]/8 to-transparent dark:from-[#0d9488]/15 px-4 sm:px-6 pt-4 sm:pt-5 pb-3">
+          <div className="bg-gradient-to-r from-primary/8 to-transparent dark:from-primary/15 px-4 sm:px-6 pt-4 sm:pt-5 pb-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-[#0d9488]/10 flex items-center justify-center">
-                  <ArrowUpCircle className="h-5 w-5 text-[#0d9488] dark:text-[#2dd4bf]" />
+                <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                  <ArrowUpCircle className="h-5 w-5 text-primary dark:text-primary" />
                 </div>
                 <div>
                   <h3 className="text-sm font-semibold text-gray-900 dark:text-white">
@@ -445,7 +445,7 @@ export function VATReport({ user }: VATReportProps) {
                 {totals.salesCount} {language === 'da' ? 'salg' : 'sales'}
               </Badge>
             </div>
-            <p className="text-2xl sm:text-3xl font-bold text-[#0d9488] dark:text-[#2dd4bf] mt-2 tabular-nums">
+            <p className="text-2xl sm:text-3xl font-bold text-primary dark:text-primary mt-2 tabular-nums">
               {tc(totals.outputVAT)}
             </p>
           </div>
@@ -503,11 +503,11 @@ export function VATReport({ user }: VATReportProps) {
                       {outputVATBreakdown.map((item) => (
                         <TableRow key={`out-${item.code || item.rate}`} className="border-b border-gray-50 dark:border-gray-800/50">
                           <TableCell className="py-2">
-                            <Badge variant="outline" className="text-[#0d9488] border-[#0d9488]/30 bg-[#0d9488]/5 text-xs font-medium">
+                            <Badge variant="outline" className="text-primary border-primary/30 bg-primary/5 text-xs font-medium">
                               {item.code ? `${item.code} · ${item.rate}%` : `${item.rate}%`}
                             </Badge>
                           </TableCell>
-                          <TableCell className="text-right py-2 font-medium text-[#0d9488] dark:text-[#2dd4bf] tabular-nums text-sm">
+                          <TableCell className="text-right py-2 font-medium text-primary dark:text-primary tabular-nums text-sm">
                             {tc(item.totalVAT)}
                           </TableCell>
                         </TableRow>
@@ -525,7 +525,7 @@ export function VATReport({ user }: VATReportProps) {
         </Card>
 
         {/* ─── Input VAT (Purchases) — Combined Card ─── */}
-        <Card className="stat-card card-hover-lift overflow-hidden">
+        <Card className="stat-card overflow-hidden">
           {/* Header with total */}
           <div className="bg-gradient-to-r from-amber-500/8 to-transparent dark:from-amber-500/15 px-4 sm:px-6 pt-4 sm:pt-5 pb-3">
             <div className="flex items-center justify-between">
@@ -626,10 +626,10 @@ export function VATReport({ user }: VATReportProps) {
       )}
 
       {/* ═══ Moms pr. sats (VAT Breakdown Tables) ═══ */}
-      <Card className="stat-card card-hover-lift">
+      <Card className="stat-card">
         <CardHeader>
           <CardTitle className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-            <Calculator className="h-5 w-5 text-[#0d9488]" />
+            <Calculator className="h-5 w-5 text-primary" />
             {language === 'da' ? 'Moms pr. sats' : 'VAT per Rate'}
           </CardTitle>
         </CardHeader>
@@ -639,7 +639,7 @@ export function VATReport({ user }: VATReportProps) {
               {/* Output VAT Table */}
               {outputVATBreakdown.length > 0 && (
                 <div>
-                  <h4 className="text-sm font-medium text-[#0d9488] dark:text-[#2dd4bf] mb-2 flex items-center gap-1">
+                  <h4 className="text-sm font-medium text-primary dark:text-primary mb-2 flex items-center gap-1">
                     <ArrowUpCircle className="h-4 w-4" />
                     {language === 'da' ? 'Udgående moms (salg)' : 'Output VAT (Sales)'}
                   </h4>
@@ -658,7 +658,7 @@ export function VATReport({ user }: VATReportProps) {
                               {item.code ? `${item.code} · ${item.rate}%` : `${item.rate}%`}
                             </Badge>
                           </TableCell>
-                          <TableCell className="text-right py-2 w-[30%] font-medium text-[#0d9488] dark:text-[#2dd4bf]">
+                          <TableCell className="text-right py-2 w-[30%] font-medium text-primary dark:text-primary">
                             {tc(item.totalVAT)}
                           </TableCell>
                         </TableRow>
@@ -704,7 +704,7 @@ export function VATReport({ user }: VATReportProps) {
               <div className="pt-2 border-t border-gray-200 dark:border-gray-700 space-y-1 text-sm">
                 <div className="flex justify-between">
                   <span className="text-gray-600 dark:text-gray-400">{t('outputVAT')}:</span>
-                  <span className="font-medium text-[#0d9488] dark:text-[#2dd4bf]">{tc(totals.outputVAT)}</span>
+                  <span className="font-medium text-primary dark:text-primary">{tc(totals.outputVAT)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-gray-600 dark:text-gray-400">{t('inputVAT')}:</span>
@@ -714,7 +714,7 @@ export function VATReport({ user }: VATReportProps) {
                   <span className="text-gray-900 dark:text-white">
                     {totals.netPayable >= 0 ? t('toPay') : t('toRefund')}:
                   </span>
-                  <span className={totals.netPayable >= 0 ? 'text-green-600 dark:text-green-400' : 'text-[#0d9488] dark:text-[#2dd4bf]'}>
+                  <span className={totals.netPayable >= 0 ? 'text-green-600 dark:text-green-400' : 'text-primary dark:text-primary'}>
                     {tc(Math.abs(totals.netPayable))}
                   </span>
                 </div>
@@ -730,7 +730,7 @@ export function VATReport({ user }: VATReportProps) {
 
       {/* ═══ Grundbeløb uden moms (rubrik B/C/D + G/H/I) ═══ */}
       {vatRegisterData?.rubrikBases && vatRegisterData.rubrikBases.length > 0 && (
-        <Card className="stat-card card-hover-lift">
+        <Card className="stat-card">
           <CardHeader>
             <CardTitle className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
               <Globe className="h-5 w-5 text-sky-600 dark:text-sky-400" />

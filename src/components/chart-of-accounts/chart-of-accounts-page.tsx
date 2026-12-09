@@ -121,7 +121,7 @@ const ACCOUNT_GROUPS_BY_TYPE: Record<string, string[]> = {
 const TYPE_BORDER_COLOR: Record<string, string> = {
   ASSET: 'border-l-[#7dabb5]',
   LIABILITY: 'border-l-amber-500',
-  EQUITY: 'border-l-[#0d9488]',
+  EQUITY: 'border-l-primary',
   REVENUE: 'border-l-green-500',
   EXPENSE: 'border-l-red-500',
 };
@@ -129,7 +129,7 @@ const TYPE_BORDER_COLOR: Record<string, string> = {
 const TYPE_BORDER_DARK: Record<string, string> = {
   ASSET: 'dark:border-l-[#80c0cc]',
   LIABILITY: 'dark:border-l-amber-400',
-  EQUITY: 'dark:border-l-[#2dd4bf]',
+  EQUITY: 'dark:border-l-primary',
   REVENUE: 'dark:border-l-green-400',
   EXPENSE: 'dark:border-l-red-400',
 };
@@ -153,7 +153,7 @@ const TYPE_TEXT_LIGHT: Record<string, string> = {
 const TYPE_ROW_BORDER: Record<string, string> = {
   ASSET: 'border-l-[#7dabb5] dark:border-l-[#80c0cc]',
   LIABILITY: 'border-l-amber-500 dark:border-l-amber-400',
-  EQUITY: 'border-l-[#0d9488] dark:border-l-[#2dd4bf]',
+  EQUITY: 'border-l-primary dark:border-l-primary',
   REVENUE: 'border-l-green-500 dark:border-l-green-400',
   EXPENSE: 'border-l-red-500 dark:border-l-red-400',
 };
@@ -929,7 +929,7 @@ export function ChartOfAccountsPage({ user, onNavigate }: ChartOfAccountsPagePro
       {accounts.length === 0 && !error ? (
         <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
           <CardContent className="py-16 text-center">
-            <div className="inline-flex items-center justify-center h-20 w-20 rounded-2xl bg-gradient-to-br from-primary/10 to-[#0d9488]/5 mb-6">
+            <div className="inline-flex items-center justify-center h-20 w-20 rounded-2xl bg-gradient-to-br from-primary/10 to-primary/5 mb-6">
               <BookOpen className="h-10 w-10 text-primary dark:text-primary" />
             </div>
             <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
@@ -944,7 +944,7 @@ export function ChartOfAccountsPage({ user, onNavigate }: ChartOfAccountsPagePro
               <Button
                 onClick={handleSeed}
                 disabled={isSeeding}
-                className="bg-primary hover:bg-primary/90 text-white gap-2 shadow-lg shadow-[#0d9488]/20 transition-all px-6 py-6 text-base"
+                className="bg-primary hover:bg-primary/90 text-white gap-2 shadow-lg shadow-primary/20 transition-all px-6 py-6 text-base"
               >
                 {isSeeding ? (
                   <Loader2 className="h-5 w-5 animate-spin" />

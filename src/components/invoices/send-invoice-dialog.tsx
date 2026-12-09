@@ -82,7 +82,7 @@ export function SendInvoiceDialog({
         {/* Inner card */}
         <div className="w-full overflow-hidden">
           {/* Header */}
-          <div className="bg-gradient-to-r from-[#0d9488] to-[#14b8a6] dark:from-[#0f766e] dark:to-[#0d9488] px-6 py-5">
+          <div className="bg-gradient-to-r from-primary to-[#14b8a6] dark:from-[#0f766e] dark:to-primary px-6 py-5">
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-full bg-white/20 flex items-center justify-center shrink-0">
                 <Send className="h-5 w-5 text-white" />
@@ -104,7 +104,7 @@ export function SendInvoiceDialog({
           <div className="p-6 space-y-4">
             {/* Invoice info badges */}
             <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="secondary" className="text-xs font-medium gap-1 bg-[#0d9488]/10 text-[#0d9488] border border-[#0d9488]/20">
+              <Badge variant="secondary" className="text-xs font-medium gap-1 bg-primary/10 text-primary border border-primary/20">
                 <FileText className="h-3 w-3" />
                 {invoice.invoiceNumber}
               </Badge>
@@ -180,7 +180,7 @@ export function SendInvoiceDialog({
             <Button
               onClick={handleSend}
               disabled={isSending || !recipientEmail}
-              className="bg-[#0d9488] hover:bg-[#0f766e] text-white gap-2 min-w-[120px]"
+              className="bg-primary hover:bg-[#0f766e] text-white gap-2 min-w-[120px]"
             >
               {isSending ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

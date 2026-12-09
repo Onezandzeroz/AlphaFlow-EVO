@@ -99,7 +99,7 @@ export function ContactForm() {
     return (
       <div className="rounded-2xl bg-white/80 backdrop-blur-sm border border-[#ccfbef] shadow-sm p-8 text-center">
         <div className="flex items-center justify-center h-14 w-14 rounded-2xl bg-[#f0fdf9] border border-[#ccfbef] mx-auto mb-4">
-          <CheckCircle2 className="h-7 w-7 text-[#0d9488]" />
+          <CheckCircle2 className="h-7 w-7 text-primary" />
         </div>
         <h3 className="text-lg font-bold text-gray-900 mb-2">
           Tak for din besked!
@@ -110,7 +110,7 @@ export function ContactForm() {
         </p>
         <Button
           variant="outline"
-          className="mt-6 h-10 border-[#0d9488]/30 text-[#0d9488] hover:bg-[#f0fdf9] hover:text-[#0f766e]"
+          className="mt-6 h-10 border-primary/30 text-primary hover:bg-[#f0fdf9] hover:text-primary"
           onClick={() => setSubmitState({ status: "idle" })}
         >
           Send en ny besked

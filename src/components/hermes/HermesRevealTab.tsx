@@ -44,7 +44,7 @@ export function HermesRevealTab({ visible, onReveal }: HermesRevealTabProps) {
             <div className="absolute right-0 top-0 h-full" style={{ width: 40 }} />
             {/* Visible vertical flag */}
             <div
-              className="bg-gradient-to-l from-[#0d9488] to-[#0e7490] rounded-l-full shadow-md flex items-center justify-center"
+              className="bg-gradient-to-l from-primary to-[#0e7490] rounded-l-full shadow-md flex items-center justify-center"
               style={{ width: 14, height: 40 }}
             >
               <motion.span
@@ -73,7 +73,7 @@ export function HermesRevealTab({ visible, onReveal }: HermesRevealTabProps) {
             <div className="absolute right-0 top-0 h-full transition-colors group-hover:bg-teal-500/5" style={{ width: 50 }} />
             {/* Visible vertical flag */}
             <div
-              className="bg-gradient-to-l from-[#0d9488] to-[#0e7490] rounded-l-lg shadow-lg flex flex-col items-center justify-center gap-1.5 transition-all group-hover:from-[#0e7490] group-hover:to-[#0d9488]"
+              className="bg-gradient-to-l from-primary to-[#0e7490] rounded-l-lg shadow-lg flex flex-col items-center justify-center gap-1.5 transition-all group-hover:from-[#0e7490] group-hover:to-primary"
               style={{ width: 18, height: 60 }}
             >
               {/* Pulsing indicator dot — draws attention without being obnoxious */}

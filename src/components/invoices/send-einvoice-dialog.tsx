@@ -641,7 +641,7 @@ export function SendEInvoiceDialog({
 
             {/* Invoice info badges */}
             <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="secondary" className="text-xs font-medium gap-1 bg-[#0d9488]/10 text-[#0d9488] border border-[#0d9488]/20">
+              <Badge variant="secondary" className="text-xs font-medium gap-1 bg-primary/10 text-primary border border-primary/20">
                 <FileText className="h-3 w-3" />
                 {invoice.invoiceNumber}
               </Badge>
@@ -820,7 +820,7 @@ export function SendEInvoiceDialog({
                   <div className="mt-2 space-y-2">
                     {!showXmlPreview ? null : isLoadingXml ? (
                       <div className="flex items-center justify-center py-8">
-                        <Loader2 className="h-5 w-5 text-[#0d9488] animate-spin" />
+                        <Loader2 className="h-5 w-5 text-primary animate-spin" />
                       </div>
                     ) : xmlPreview ? (
                       <pre className="text-xs bg-gray-50 dark:bg-white/5 rounded-lg p-3 overflow-auto max-h-64 font-mono whitespace-pre-wrap break-all text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-white/10">
@@ -884,7 +884,7 @@ export function SendEInvoiceDialog({
               <Button
                 onClick={handleSend}
                 disabled={isSending || !canSend}
-                className="bg-[#0d9488] hover:bg-[#0f766e] text-white gap-2 min-w-[140px]"
+                className="bg-primary hover:bg-[#0f766e] text-white gap-2 min-w-[140px]"
               >
                 {isSending ? (
                   <Loader2 className="h-4 w-4 animate-spin" />

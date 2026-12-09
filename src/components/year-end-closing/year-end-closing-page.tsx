@@ -590,7 +590,7 @@ export function YearEndClosingPage({ user }: { user: User }) {
             <div className="mt-4 flex justify-end">
               <Button
                 onClick={handleDownloadCSV}
-                className="gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-[#0d9488]/20 transition-all"
+                className="gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-primary/20 transition-all"
               >
                 <Download className="h-4 w-4" />
                 {isDanish ? 'Download lukkerapport (CSV)' : 'Download closing report (CSV)'}
@@ -804,7 +804,7 @@ export function YearEndClosingPage({ user }: { user: User }) {
                   {!result && preview.isReadyToClose && (
                     <Button
                       onClick={() => setShowExecuteDialog(true)}
-                      className="w-full gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-[#0d9488]/20 transition-all"
+                      className="w-full gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-primary/20 transition-all"
                     >
                       <Lock className="h-4 w-4" />
                       {isDanish ? 'Udfør årsafslutning' : 'Execute closing'}
@@ -831,7 +831,7 @@ export function YearEndClosingPage({ user }: { user: User }) {
                   {!result && preview.isReadyToClose && (
                     <Button
                       onClick={() => setShowExecuteDialog(true)}
-                      className="gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-[#0d9488]/20 transition-all"
+                      className="gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-primary/20 transition-all"
                     >
                       <Lock className="h-4 w-4" />
                       {isDanish ? 'Udfør årsafslutning' : 'Execute closing'}
@@ -870,7 +870,7 @@ export function YearEndClosingPage({ user }: { user: User }) {
                               : isClosed
                                 ? 'border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-white/5'
                                 : isCurrentMonth
-                                  ? 'border-primary/40 dark:border-primary/50 bg-primary/5 dark:bg-primary/10 shadow-md shadow-[#0d9488]/10'
+                                  ? 'border-primary/40 dark:border-primary/50 bg-primary/5 dark:bg-primary/10 shadow-md shadow-primary/10'
                                   : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-white/[0.02] hover:border-gray-300 dark:hover:border-white/15'
                           }`}
                         >
@@ -1231,7 +1231,7 @@ export function YearEndClosingPage({ user }: { user: User }) {
                     <Button
                       onClick={() => setShowExecuteDialog(true)}
                       disabled={!preview.isReadyToClose}
-                      className="gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-[#0d9488]/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
+                      className="gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-primary/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
                     >
                       <Lock className="h-4 w-4" />
                       {isDanish ? 'Udfør årsafslutning' : 'Execute year-end closing'}

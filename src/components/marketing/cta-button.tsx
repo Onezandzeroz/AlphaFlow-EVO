@@ -38,13 +38,13 @@ type Variant = "primary-light" | "outline-light" | "primary-dark";
 const variantClasses: Record<Variant, string> = {
   // White button with dark teal text — for dark backgrounds
   "primary-light":
-    "bg-white text-[#042f2e] hover:bg-teal-50 hover:text-[#0f766e] shadow-xl",
+    "bg-white text-[#042f2e] hover:bg-teal-50 hover:text-primary shadow-xl",
   // Glassmorphism outline button — for dark backgrounds
   "outline-light":
     "bg-white/10 backdrop-blur-md border border-white/30 text-white hover:bg-white/20 hover:text-white hover:border-white/50",
   // Teal solid button — for light backgrounds
   "primary-dark":
-    "bg-[#0d9488] text-white hover:bg-[#0f766e] shadow-lg",
+    "bg-primary text-white hover:bg-[#0f766e] shadow-lg",
 };
 
 interface CTAButtonProps {

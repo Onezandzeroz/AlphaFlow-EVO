@@ -259,49 +259,49 @@ export function SettingsPage({ user, onNavigate }: SettingsPageProps) {
         <TabsList className="bg-white/80 dark:bg-[#1a1f1e]/80 backdrop-blur-sm border border-gray-200 dark:border-white/10 rounded-xl p-1">
           <TabsTrigger
             value="account"
-            className="gap-2 rounded-lg data-[state=active]:bg-teal-50 data-[state=active]:text-primary data-[state=active]:shadow-sm data-[state=active]:shadow-[#0d9488]/20 data-[state=active]:border data-[state=active]:border-primary/20 transition-all relative"
+            className="gap-2 rounded-lg data-[state=active]:bg-teal-50 data-[state=active]:text-primary data-[state=active]:shadow-sm data-[state=active]:shadow-primary/20 data-[state=active]:border data-[state=active]:border-primary/20 transition-all relative"
           >
             <UserCircle className="h-4 w-4" />
             <span className="hidden sm:inline">{language === 'da' ? 'Brugerdetaljer' : 'Account'}</span>
           </TabsTrigger>
           <TabsTrigger
             value="company"
-            className="gap-2 rounded-lg data-[state=active]:bg-teal-50 data-[state=active]:text-primary data-[state=active]:shadow-sm data-[state=active]:shadow-[#0d9488]/20 data-[state=active]:border data-[state=active]:border-primary/20 transition-all relative"
+            className="gap-2 rounded-lg data-[state=active]:bg-teal-50 data-[state=active]:text-primary data-[state=active]:shadow-sm data-[state=active]:shadow-primary/20 data-[state=active]:border data-[state=active]:border-primary/20 transition-all relative"
           >
             <Building2 className="h-4 w-4" />
             <span className="hidden sm:inline">{t('settingsCompanyProfile')}</span>
           </TabsTrigger>
           <TabsTrigger
             value="team"
-            className="gap-2 rounded-lg data-[state=active]:bg-teal-50 data-[state=active]:text-primary data-[state=active]:shadow-sm data-[state=active]:shadow-[#0d9488]/20 data-[state=active]:border data-[state=active]:border-primary/20 transition-all relative"
+            className="gap-2 rounded-lg data-[state=active]:bg-teal-50 data-[state=active]:text-primary data-[state=active]:shadow-sm data-[state=active]:shadow-primary/20 data-[state=active]:border data-[state=active]:border-primary/20 transition-all relative"
           >
             <Users className="h-4 w-4" />
             <span className="hidden sm:inline">{language === 'da' ? 'Team' : 'Team'}</span>
           </TabsTrigger>
           <TabsTrigger
             value="einvoice"
-            className="gap-2 rounded-lg data-[state=active]:bg-teal-50 data-[state=active]:text-primary data-[state=active]:shadow-sm data-[state=active]:shadow-[#0d9488]/20 data-[state=active]:border data-[state=active]:border-primary/20 transition-all relative"
+            className="gap-2 rounded-lg data-[state=active]:bg-teal-50 data-[state=active]:text-primary data-[state=active]:shadow-sm data-[state=active]:shadow-primary/20 data-[state=active]:border data-[state=active]:border-primary/20 transition-all relative"
           >
             <FileSpreadsheet className="h-4 w-4" />
             <span className="hidden sm:inline">{language === 'da' ? 'E-faktura' : 'E-invoice'}</span>
           </TabsTrigger>
           <TabsTrigger
             value="defaults"
-            className="gap-2 rounded-lg data-[state=active]:bg-teal-50 data-[state=active]:text-primary data-[state=active]:shadow-sm data-[state=active]:shadow-[#0d9488]/20 data-[state=active]:border data-[state=active]:border-primary/20 transition-all relative"
+            className="gap-2 rounded-lg data-[state=active]:bg-teal-50 data-[state=active]:text-primary data-[state=active]:shadow-sm data-[state=active]:shadow-primary/20 data-[state=active]:border data-[state=active]:border-primary/20 transition-all relative"
           >
             <SlidersHorizontal className="h-4 w-4" />
             <span className="hidden sm:inline">{t('settingsDefaults')}</span>
           </TabsTrigger>
           <TabsTrigger
             value="appearance"
-            className="gap-2 rounded-lg data-[state=active]:bg-teal-50 data-[state=active]:text-primary data-[state=active]:shadow-sm data-[state=active]:shadow-[#0d9488]/20 data-[state=active]:border data-[state=active]:border-primary/20 transition-all relative"
+            className="gap-2 rounded-lg data-[state=active]:bg-teal-50 data-[state=active]:text-primary data-[state=active]:shadow-sm data-[state=active]:shadow-primary/20 data-[state=active]:border data-[state=active]:border-primary/20 transition-all relative"
           >
             <Palette className="h-4 w-4" />
             <span className="hidden sm:inline">{t('settingsAppearance')}</span>
           </TabsTrigger>
           <TabsTrigger
             value="access"
-            className="gap-2 rounded-lg data-[state=active]:bg-teal-50 data-[state=active]:text-primary data-[state=active]:shadow-sm data-[state=active]:shadow-[#0d9488]/20 data-[state=active]:border data-[state=active]:border-primary/20 transition-all relative"
+            className="gap-2 rounded-lg data-[state=active]:bg-teal-50 data-[state=active]:text-primary data-[state=active]:shadow-sm data-[state=active]:shadow-primary/20 data-[state=active]:border data-[state=active]:border-primary/20 transition-all relative"
           >
             <KeyRound className="h-4 w-4" />
             <span className="hidden sm:inline">{language === 'da' ? 'Adgang' : 'Access'}</span>
@@ -361,7 +361,7 @@ export function SettingsPage({ user, onNavigate }: SettingsPageProps) {
             <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
               <CardHeader className="pb-4">
                 <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                  <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#14b8a6] to-[#0d9488] flex items-center justify-center shrink-0">
+                  <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#14b8a6] to-primary flex items-center justify-center shrink-0">
                     <span className="text-xs font-bold text-white">%</span>
                   </div>
                   {t('defaultVatRate')}
@@ -473,7 +473,7 @@ export function SettingsPage({ user, onNavigate }: SettingsPageProps) {
             <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
               <CardHeader className="pb-4">
                 <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                  <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#14b8a6] to-[#0d9488] flex items-center justify-center shrink-0">
+                  <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#14b8a6] to-primary flex items-center justify-center shrink-0">
                     <Palette className="h-4 w-4 text-white" />
                   </div>
                   {t('themeSetting')}

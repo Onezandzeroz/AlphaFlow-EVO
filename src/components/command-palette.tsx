@@ -184,7 +184,7 @@ function HighlightMatch({ text, query }: { text: string; query: string }) {
         regex.test(part) ? (
           <mark
             key={i}
-            className="bg-[#0d9488]/20 text-[#0d9488] dark:bg-[#2dd4bf]/25 dark:text-[#2dd4bf] rounded-[2px] px-[1px] font-semibold"
+            className="bg-primary/20 text-primary dark:bg-primary/25 dark:text-primary rounded-[2px] px-[1px] font-semibold"
           >
             {part}
           </mark>
@@ -244,12 +244,12 @@ function NavItem({
       disabled={isGrayed}
       title={grayedTooltip}
       className={cn(
-        'flex items-center gap-3 px-3 py-2.5 cursor-pointer data-[selected=true]:bg-[#f0fdf9] dark:data-[selected=true]:bg-[#1a2e2b] data-[selected=true]:text-[#0d9488] dark:data-[selected=true]:text-[#2dd4bf] rounded-md mx-1 my-0.5 transition-colors duration-100',
+        'flex items-center gap-3 px-3 py-2.5 cursor-pointer data-[selected=true]:bg-[#f0fdf9] dark:data-[selected=true]:bg-[#1a2e2b] data-[selected=true]:text-primary dark:data-[selected=true]:text-primary rounded-md mx-1 my-0.5 transition-colors duration-100',
         isGrayed && 'opacity-40 cursor-not-allowed',
       )}
     >
-      <div className="flex items-center justify-center h-8 w-8 rounded-lg bg-[#f0fdf9] dark:bg-[#1a2e2b] shrink-0 transition-colors duration-100 data-[selected=true]:bg-[#0d9488]/10 dark:data-[selected=true]:bg-[#2dd4bf]/10">
-        <ItemIcon className="h-4 w-4 text-[#0d9488]/70 dark:text-[#2dd4bf]/70" />
+      <div className="flex items-center justify-center h-8 w-8 rounded-lg bg-[#f0fdf9] dark:bg-[#1a2e2b] shrink-0 transition-colors duration-100 data-[selected=true]:bg-primary/10 dark:data-[selected=true]:bg-primary/10">
+        <ItemIcon className="h-4 w-4 text-primary/70 dark:text-primary/70" />
       </div>
       <span className="flex-1 truncate text-[14px]">
         <HighlightMatch text={itemName} query={search} />
@@ -315,7 +315,7 @@ export function CommandPalette({ open, onOpenChange, onNavigate }: CommandPalett
         <CommandEmpty>
           <div className="flex flex-col items-center gap-2.5 py-6">
             <div className="h-11 w-11 rounded-full bg-[#f0fdf9] dark:bg-[#1a2e2b] flex items-center justify-center">
-              <Search className="h-5 w-5 text-[#0d9488] dark:text-[#2dd4bf]" />
+              <Search className="h-5 w-5 text-primary dark:text-primary" />
             </div>
             <p className="text-sm text-muted-foreground">
               {isDa ? 'Ingen resultater fundet' : 'No results found'}
@@ -336,7 +336,7 @@ export function CommandPalette({ open, onOpenChange, onNavigate }: CommandPalett
               <CommandGroup
                 heading={
                   <span className="flex items-center gap-1.5">
-                    <SectionIcon className="h-3.5 w-3.5 text-[#0d9488] dark:text-[#2dd4bf]" />
+                    <SectionIcon className="h-3.5 w-3.5 text-primary dark:text-primary" />
                     {sectionName}
                   </span>
                 }

@@ -34,7 +34,7 @@ export function CompanySelector() {
     return (
       <div className="px-4 py-2 border-b border-[#e2e8e6] dark:border-[#2a3330]">
         <div className="flex items-center gap-2 text-sm font-medium text-[#1a2e2a] dark:text-[#e2e8e6]">
-          <Building2 className="h-4 w-4 text-[#0d9488] shrink-0" />
+          <Building2 className="h-4 w-4 text-primary shrink-0" />
           <span className="truncate">{activeCompanyName || 'No Company'}</span>
           {isAppOwner && (
             <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-gradient-to-r from-amber-500/10 to-orange-500/10 dark:from-amber-500/20 dark:to-orange-500/20 text-amber-600 dark:text-amber-400 uppercase tracking-wider inline-flex items-center gap-0.5 shrink-0">
@@ -57,9 +57,9 @@ export function CompanySelector() {
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center gap-2 text-sm font-medium text-[#1a2e2a] dark:text-[#e2e8e6] hover:text-[#0d9488] transition-colors rounded-md px-2 py-1.5 -mx-2 hover:bg-[#f0f7f5] dark:hover:bg-[#1a2520]"
+        className="w-full flex items-center gap-2 text-sm font-medium text-[#1a2e2a] dark:text-[#e2e8e6] hover:text-primary transition-colors rounded-md px-2 py-1.5 -mx-2 hover:bg-[#f0f7f5] dark:hover:bg-[#1a2520]"
       >
-        <Building2 className="h-4 w-4 text-[#0d9488] shrink-0" />
+        <Building2 className="h-4 w-4 text-primary shrink-0" />
         <span className="truncate">{activeCompanyName || 'Select Company'}</span>
         {isAppOwner && (
           <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-gradient-to-r from-amber-500/10 to-orange-500/10 dark:from-amber-500/20 dark:to-orange-500/20 text-amber-600 dark:text-amber-400 uppercase tracking-wider inline-flex items-center gap-0.5 shrink-0">
@@ -89,13 +89,13 @@ export function CompanySelector() {
                 setOpen(false);
               }}
               className={`w-full flex items-center gap-2 px-3 py-2 text-sm text-left hover:bg-[#f0f7f5] dark:hover:bg-[#222e2a] transition-colors ${
-                company.id === activeCompanyId ? 'bg-[#f0f7f5] dark:bg-[#1a2e28] text-[#0d9488]' : 'text-[#1a2e2a] dark:text-[#e2e8e6]'
+                company.id === activeCompanyId ? 'bg-[#f0f7f5] dark:bg-[#1a2e28] text-primary' : 'text-[#1a2e2a] dark:text-[#e2e8e6]'
               }`}
             >
               <Building2 className="h-3.5 w-3.5 shrink-0" />
               <span className="truncate">{company.name}</span>
               {company.id === activeCompanyId && (
-                <Check className="h-3.5 w-3.5 text-[#0d9488] shrink-0" />
+                <Check className="h-3.5 w-3.5 text-primary shrink-0" />
               )}
               <span className="text-[10px] text-[#6b7c75] uppercase tracking-wider">{company.role}</span>
             </button>

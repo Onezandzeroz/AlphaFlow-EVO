@@ -259,7 +259,7 @@ export function TwoFactorSettings({ userId }: TwoFactorSettingsProps) {
   return (
     <div className="space-y-4 lg:space-y-6">
       {/* ═══ 2FA STATUS CARD ═══ */}
-      <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5">
+      <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
         <CardHeader className="pb-4">
           <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
             <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-teal-500 to-emerald-500 flex items-center justify-center shrink-0">
@@ -344,7 +344,7 @@ export function TwoFactorSettings({ userId }: TwoFactorSettingsProps) {
               <Button
                 onClick={handleSetupStart}
                 disabled={isSettingUp}
-                className="bg-[#0d9488] hover:bg-[#0f766e] text-white border border-[#0d9488] gap-2 font-medium transition-all"
+                className="bg-primary hover:bg-[#0f766e] text-white border border-primary gap-2 font-medium transition-all"
               >
                 {isSettingUp ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -362,7 +362,7 @@ export function TwoFactorSettings({ userId }: TwoFactorSettingsProps) {
                 <Button
                   onClick={() => { setShowRegenDialog(true); setRegenCode(''); }}
                   variant="outline"
-                  className="border-[#0d9488] text-[#0d9488] hover:bg-[#0d9488] hover:text-white gap-2 font-medium transition-all"
+                  className="border-primary text-primary hover:bg-primary hover:text-white gap-2 font-medium transition-all"
                 >
                   <RefreshCw className="h-4 w-4" />
                   {isDanish ? 'Ny backup-koder' : 'New backup codes'}
@@ -446,7 +446,7 @@ export function TwoFactorSettings({ userId }: TwoFactorSettingsProps) {
 
             <Button
               onClick={() => setSetupStep('verify')}
-              className="w-full bg-[#0d9488] hover:bg-[#0f766e] text-white gap-2 font-medium transition-all"
+              className="w-full bg-primary hover:bg-[#0f766e] text-white gap-2 font-medium transition-all"
             >
               {isDanish ? 'Næste: Bekræft kode' : 'Next: Verify Code'}
             </Button>
@@ -492,7 +492,7 @@ export function TwoFactorSettings({ userId }: TwoFactorSettingsProps) {
               <Button
                 onClick={handleActivate}
                 disabled={isActivating || setupCode.length !== 6}
-                className="flex-1 bg-[#0d9488] hover:bg-[#0f766e] text-white gap-2 font-medium transition-all"
+                className="flex-1 bg-primary hover:bg-[#0f766e] text-white gap-2 font-medium transition-all"
               >
                 {isActivating ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -579,7 +579,7 @@ export function TwoFactorSettings({ userId }: TwoFactorSettingsProps) {
 
             <Button
               onClick={() => setSetupStep('done')}
-              className="w-full bg-[#0d9488] hover:bg-[#0f766e] text-white font-medium transition-all"
+              className="w-full bg-primary hover:bg-[#0f766e] text-white font-medium transition-all"
             >
               <Check className="mr-2 h-4 w-4" />
               {isDanish ? 'Jeg har gemt mine koder' : 'I have saved my codes'}

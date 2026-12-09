@@ -142,16 +142,16 @@ export function DateRangeFilter({ value, onChange }: DateRangeFilterProps) {
                 onClick={() => handleSelect(opt.range)}
                 className={`flex items-center gap-2.5 px-2.5 py-2 rounded-lg cursor-pointer transition-colors ${
                   isActive
-                    ? 'bg-[#0d9488]/10 dark:bg-[#2dd4bf]/10'
+                    ? 'bg-primary/10 dark:bg-primary/10'
                     : ''
                 }`}
               >
-                <Icon className={`h-4 w-4 shrink-0 ${isActive ? 'text-[#0d9488] dark:text-[#2dd4bf]' : 'text-gray-400 dark:text-gray-500'}`} />
-                <span className={`text-sm flex-1 ${isActive ? 'font-semibold text-[#0d9488] dark:text-[#2dd4bf]' : 'text-gray-700 dark:text-gray-300'}`}>
+                <Icon className={`h-4 w-4 shrink-0 ${isActive ? 'text-primary dark:text-primary' : 'text-gray-400 dark:text-gray-500'}`} />
+                <span className={`text-sm flex-1 ${isActive ? 'font-semibold text-primary dark:text-primary' : 'text-gray-700 dark:text-gray-300'}`}>
                   {opt.label}
                 </span>
                 {isActive && (
-                  <Check className="h-3.5 w-3.5 text-[#0d9488] dark:text-[#2dd4bf]" />
+                  <Check className="h-3.5 w-3.5 text-primary dark:text-primary" />
                 )}
               </DropdownMenuItem>
             </div>

@@ -166,7 +166,7 @@ export function UserDetailsTab({ user }: UserDetailsTabProps) {
       <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
         <CardHeader className="pb-4">
           <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-            <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#14b8a6] to-[#0d9488] flex items-center justify-center shrink-0">
+            <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#14b8a6] to-primary flex items-center justify-center shrink-0">
               <UserCircle className="h-4 w-4 text-white" />
             </div>
             {isDa ? 'Brugerdetaljer' : 'User Details'}
@@ -193,7 +193,7 @@ export function UserDetailsTab({ user }: UserDetailsTabProps) {
                 </Badge>
               )}
               {profile.twoFactorEnabled && (
-                <Badge className="bg-[#0d9488]/10 text-[#0d9488] dark:bg-[#0d9488]/20 dark:text-[#2dd4bf] border-[#0d9488]/20 gap-1">
+                <Badge className="bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary border-primary/20 gap-1">
                   <KeyRound className="h-3 w-3" />
                   {isDa ? '2FA aktiveret' : '2FA enabled'}
                 </Badge>

@@ -573,7 +573,7 @@ export function AppLayout({
           {sidebarCollapsed ? (
             <div className="flex flex-col items-center gap-2">
               <div className="flex items-center justify-center">
-                <Sparkles className="h-3 w-3 text-[#0d9488] dark:text-[#2dd4bf]" />
+                <Sparkles className="h-3 w-3 text-primary dark:text-primary" />
               </div>
               <span className="text-[9px] text-gray-400 dark:text-gray-500 leading-tight text-center">
                 CVR 46312058
@@ -582,13 +582,13 @@ export function AppLayout({
           ) : (
             <div className="space-y-2">
               <div className="sidebar-brand-badge">
-                <Sparkles className="h-2.5 w-2.5 text-[#0d9488] dark:text-[#2dd4bf]" />
+                <Sparkles className="h-2.5 w-2.5 text-primary dark:text-primary" />
                 <span>Powered by AlphaAi Consult ApS</span>
               </div>
               <div className="text-[10px] text-gray-400 dark:text-gray-500 leading-relaxed space-y-0.5">
                 <p>CVR-nr. 46312058</p>
                 <p>
-                  <a href="mailto:support@alphaflow.dk" className="hover:text-[#0d9488] transition-colors truncate">support@alphaflow.dk</a>
+                  <a href="mailto:support@alphaflow.dk" className="hover:text-primary transition-colors truncate">support@alphaflow.dk</a>
                 </p>
               </div>
             </div>

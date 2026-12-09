@@ -1521,11 +1521,11 @@ export function AddTransactionForm({ onSuccess, preloadedReceiptFile, onPreloade
   const renderAccountSelect = (cardDisabled?: boolean) => (
     <div className="space-y-1.5">
       <div className="flex items-center gap-2">
-        <BookOpen className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+        <BookOpen className="h-4 w-4 text-primary dark:text-primary" />
         <Label className="dark:text-gray-300 text-sm font-medium">
           {isDa ? 'Konto' : 'Account'}
         </Label>
-        <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-[#0d9488]/10 text-[#0d9488] dark:bg-[#2dd4bf]/20 dark:text-[#2dd4bf]">
+        <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary">
           6xxx–9xxx
         </span>
         {!cardDisabled && <span className="text-[10px] text-red-500 dark:text-red-400 ml-1">*</span>}
@@ -1578,11 +1578,11 @@ export function AddTransactionForm({ onSuccess, preloadedReceiptFile, onPreloade
   const renderOffsetAccountSelect = () => (
     <div className="space-y-1.5">
       <div className="flex items-center gap-2">
-        <ArrowRightLeft className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+        <ArrowRightLeft className="h-4 w-4 text-primary dark:text-primary" />
         <Label className="dark:text-gray-300 text-sm font-medium">
           {isDa ? 'Betalt fra' : 'Paid from'}
         </Label>
-        <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-[#0d9488]/10 text-[#0d9488] dark:bg-[#2dd4bf]/20 dark:text-[#2dd4bf]">
+        <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary">
           {isDa ? 'Bank · kasse · leverandørgæld' : 'Bank · Cash · Payables'}
         </span>
         <span className="text-[10px] text-red-500 dark:text-red-400 ml-1">*</span>
@@ -1652,7 +1652,7 @@ export function AddTransactionForm({ onSuccess, preloadedReceiptFile, onPreloade
       <div className="rounded-lg border border-gray-200 dark:border-white/10 bg-gray-50/50 dark:bg-white/[0.02] p-3 space-y-2">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <ArrowRightLeft className="h-3.5 w-3.5 text-[#0d9488] dark:text-[#2dd4bf]" />
+            <ArrowRightLeft className="h-3.5 w-3.5 text-primary dark:text-primary" />
             <span className="text-xs font-semibold text-gray-700 dark:text-gray-300">
               {isDa ? 'Bogføringsoverblik' : 'Posting preview'}
             </span>
@@ -1705,8 +1705,8 @@ export function AddTransactionForm({ onSuccess, preloadedReceiptFile, onPreloade
   const renderRecurringToggle = () => (
     <div className="flex items-center justify-between">
       <div className="flex items-center gap-2">
-        <Repeat className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
-        <Label className="text-[#0d9488] dark:text-[#2dd4bf] text-sm font-medium">
+        <Repeat className="h-4 w-4 text-primary dark:text-primary" />
+        <Label className="text-primary dark:text-primary text-sm font-medium">
           {isDa ? 'Gentagende indkøb' : 'Recurring Purchase'}
         </Label>
       </div>
@@ -1720,7 +1720,7 @@ export function AddTransactionForm({ onSuccess, preloadedReceiptFile, onPreloade
       <div className="flex items-center justify-between">
         <Label className="dark:text-gray-300 text-sm font-medium">{t('amount')}</Label>
         <div className="flex items-center gap-1.5">
-          <Label className="text-[11px] text-[#0d9488] dark:text-[#2dd4bf] cursor-pointer">{t('amountIncludesVAT')}</Label>
+          <Label className="text-[11px] text-primary dark:text-primary cursor-pointer">{t('amountIncludesVAT')}</Label>
           <ResponsiveSwitch checked={includesVAT} onCheckedChange={setIncludesVAT} disabled={isLoading || !!isReverseCharge} />
         </div>
       </div>
@@ -1807,7 +1807,7 @@ export function AddTransactionForm({ onSuccess, preloadedReceiptFile, onPreloade
       </div>
       <div className="rounded-lg bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 p-2 text-center">
         <p className="text-[10px] uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-0.5">{t('vatShort')}</p>
-        <p className="text-sm font-bold text-[#0d9488] dark:text-[#2dd4bf] tabular-nums">{formatDanishNumber(vatAmount)}</p>
+        <p className="text-sm font-bold text-primary dark:text-primary tabular-nums">{formatDanishNumber(vatAmount)}</p>
       </div>
       <div className="rounded-lg bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 p-2 text-center">
         <p className="text-[10px] uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-0.5">{t('grossShort')}</p>
@@ -1855,7 +1855,7 @@ export function AddTransactionForm({ onSuccess, preloadedReceiptFile, onPreloade
     <div className="space-y-1.5">
       <Label className="dark:text-gray-300 text-sm font-medium">
         {t('exchangeRate')} ({currency} → DKK)
-        {rateLoading && <Loader2 className="inline h-3 w-3 ml-1.5 animate-spin text-[#0d9488]" />}
+        {rateLoading && <Loader2 className="inline h-3 w-3 ml-1.5 animate-spin text-primary" />}
       </Label>
       <Input type="number" step="0.0001" min="0" placeholder={rateLoading ? (isDa ? 'Henter kurs…' : 'Fetching rate…') : '0.0000'} value={exchangeRate} onChange={(e) => { setExchangeRate(e.target.value); exchangeRateManualRef.current = true; }} onBlur={(e) => { const v = parseFloat(e.target.value); if (!isNaN(v)) setExchangeRate(String(Math.round(v * 10000) / 10000)); }} disabled={isLoading} className="bg-gray-50 dark:bg-white/5" />
       {rateDate && !exchangeRateManualRef.current && (
@@ -1880,7 +1880,7 @@ export function AddTransactionForm({ onSuccess, preloadedReceiptFile, onPreloade
         <div className="relative rounded-lg border border-gray-200 dark:border-white/10 overflow-hidden bg-gray-50 dark:bg-gray-900/50">
           {isLoading ? (
             <div className="flex flex-col items-center justify-center py-10 gap-3 text-gray-400 dark:text-gray-500">
-              <Loader2 className="h-8 w-8 animate-spin text-[#0d9488]" />
+              <Loader2 className="h-8 w-8 animate-spin text-primary" />
               <p className="text-sm font-medium text-gray-600 dark:text-gray-400">{isDa ? 'Indlæser PDF…' : 'Loading PDF…'}</p>
             </div>
           ) : isImagePreview ? (
@@ -1972,10 +1972,10 @@ export function AddTransactionForm({ onSuccess, preloadedReceiptFile, onPreloade
           <Button
             type="button"
             variant="outline"
-            className="w-full h-10 gap-2 border-dashed border-2 hover:border-[#0d9488] hover:bg-[#0d9488]/5 transition-colors dark:border-white/20 dark:hover:border-[#0d9488]"
+            className="w-full h-10 gap-2 border-dashed border-2 hover:border-primary hover:bg-primary/5 transition-colors dark:border-white/20 dark:hover:border-primary"
             onClick={handleManualOCR}
           >
-            <ScanSearch className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+            <ScanSearch className="h-4 w-4 text-primary dark:text-primary" />
             <span className="text-sm font-medium">
               {isDa ? 'Læs dokument med OCR' : 'Read document with OCR'}
             </span>
@@ -2000,12 +2000,12 @@ export function AddTransactionForm({ onSuccess, preloadedReceiptFile, onPreloade
             <Button
               type="button"
               variant="outline"
-              className="h-16 border-dashed border-2 hover:border-[#0d9488] hover:bg-[#0d9488]/5 transition-colors dark:border-white/20 dark:hover:border-[#0d9488]"
+              className="h-16 border-dashed border-2 hover:border-primary hover:bg-primary/5 transition-colors dark:border-white/20 dark:hover:border-primary"
               onClick={handleOpenScanner}
               disabled={isLoading}
             >
               <div className="flex flex-col items-center gap-1">
-                <Camera className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+                <Camera className="h-4 w-4 text-primary dark:text-primary" />
                 <span className="text-[11px] text-gray-600 dark:text-gray-400 font-medium">{isDa ? 'Scan kvittering' : 'Scan receipt'}</span>
               </div>
             </Button>
@@ -2014,7 +2014,7 @@ export function AddTransactionForm({ onSuccess, preloadedReceiptFile, onPreloade
             <Button
               type="button"
               variant="outline"
-              className="h-20 border-dashed border-2 hover:border-[#0d9488] hover:bg-[#0d9488]/5 transition-colors dark:border-white/20 dark:hover:border-[#0d9488]"
+              className="h-20 border-dashed border-2 hover:border-primary hover:bg-primary/5 transition-colors dark:border-white/20 dark:hover:border-primary"
               onClick={() => fileInputRef.current?.click()}
               disabled={isLoading}
             >
@@ -2036,7 +2036,7 @@ export function AddTransactionForm({ onSuccess, preloadedReceiptFile, onPreloade
       <div className="flex items-center justify-between">
         <Label className="dark:text-gray-300 text-sm font-medium">{t('description')}</Label>
         {recentDescriptions.length > 0 && (
-          <button type="button" onClick={() => setShowDescriptionSuggestions(!showDescriptionSuggestions)} className="text-xs text-[#0d9488] dark:text-[#2dd4bf] hover:underline cursor-pointer">
+          <button type="button" onClick={() => setShowDescriptionSuggestions(!showDescriptionSuggestions)} className="text-xs text-primary dark:text-primary hover:underline cursor-pointer">
             {isDa ? 'Seneste' : 'Recent'}
           </button>
         )}
@@ -2048,7 +2048,7 @@ export function AddTransactionForm({ onSuccess, preloadedReceiptFile, onPreloade
               key={i}
               type="button"
               onClick={() => handleUseDescription(desc.description)}
-              className="text-xs px-2 py-1 rounded-md bg-white dark:bg-white/10 border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 hover:bg-[#0d9488]/10 hover:border-[#0d9488]/30 hover:text-primary dark:hover:text-[#2dd4bf] transition-colors cursor-pointer truncate max-w-[200px]"
+              className="text-xs px-2 py-1 rounded-md bg-white dark:bg-white/10 border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 hover:bg-primary/10 hover:border-primary/30 hover:text-primary dark:hover:text-primary transition-colors cursor-pointer truncate max-w-[200px]"
             >
               {desc.description}
             </button>
@@ -2240,7 +2240,7 @@ export function AddTransactionForm({ onSuccess, preloadedReceiptFile, onPreloade
           <Separator className="dark:bg-gray-700" />
           <div className="flex justify-between">
             <span className="text-lg font-bold text-gray-900 dark:text-white">{t('grandTotal')}</span>
-            <span className="text-lg font-bold text-[#0d9488] dark:text-[#2dd4bf]">{tc(lineTotals.total)}</span>
+            <span className="text-lg font-bold text-primary dark:text-primary">{tc(lineTotals.total)}</span>
           </div>
         </div>
       </div>
@@ -2252,7 +2252,7 @@ export function AddTransactionForm({ onSuccess, preloadedReceiptFile, onPreloade
     <Button
       type="submit"
       disabled={isLoading || (layout === 'cards' && !purchaseLinesHasData)}
-      className={`bg-[#0d9488] hover:bg-[#0f766e] text-white font-semibold transition-colors ${layout === 'cards' ? 'h-12 text-base px-8' : 'w-full h-11'}`}
+      className={`bg-primary hover:bg-[#0f766e] text-white font-semibold transition-colors ${layout === 'cards' ? 'h-12 text-base px-8' : 'w-full h-11'}`}
     >
       {isLoading ? (
         <span className="flex items-center gap-2">
@@ -2394,7 +2394,7 @@ export function AddTransactionForm({ onSuccess, preloadedReceiptFile, onPreloade
         {/* Project selector */}
         <div className="space-y-1.5">
           <div className="flex items-center gap-2">
-            <Package className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+            <Package className="h-4 w-4 text-primary dark:text-primary" />
             <Label className="dark:text-gray-300 text-sm font-medium">
               {isDa ? 'Projekt' : 'Project'}
             </Label>
@@ -2509,7 +2509,7 @@ export function AddTransactionForm({ onSuccess, preloadedReceiptFile, onPreloade
         <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
           <CardHeader className="pb-4">
             <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#14b8a6] to-[#0d9488] flex items-center justify-center shrink-0">
+              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#14b8a6] to-primary flex items-center justify-center shrink-0">
                 <BookOpen className="h-4 w-4 text-white" />
               </div>
               {isDa ? 'Bilagsoplysninger' : 'Voucher Details'}
@@ -2526,8 +2526,8 @@ export function AddTransactionForm({ onSuccess, preloadedReceiptFile, onPreloade
             {!isCreditNote && (
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Repeat className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
-                <Label className="text-[#0d9488] dark:text-[#2dd4bf] text-sm font-medium">
+                <Repeat className="h-4 w-4 text-primary dark:text-primary" />
+                <Label className="text-primary dark:text-primary text-sm font-medium">
                   {isDa ? 'Gentagende indkøb' : 'Recurring Purchase'}
                 </Label>
               </div>
@@ -2627,7 +2627,7 @@ export function AddTransactionForm({ onSuccess, preloadedReceiptFile, onPreloade
             {/* ── 5. Projekt ── */}
             <div className="space-y-1.5">
               <div className="flex items-center gap-2">
-                <Package className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+                <Package className="h-4 w-4 text-primary dark:text-primary" />
                 <Label className="dark:text-gray-300 text-sm font-medium">
                   {isDa ? 'Projekt' : 'Project'}
                 </Label>

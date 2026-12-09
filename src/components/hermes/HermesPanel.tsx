@@ -98,7 +98,7 @@ export function HermesPanel({
         >
           {/* ── Header ── */}
           <div className="flex items-center gap-3 border-b border-teal-100/50 bg-gradient-to-r from-teal-50/80 to-cyan-50/60 px-4 py-3 dark:border-teal-800/30 dark:from-teal-950/40 dark:to-cyan-950/30">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#0d9488] to-[#0e7490] shadow-md overflow-hidden">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-[#0e7490] shadow-md overflow-hidden">
               <img src="/hermes-owl-static.png" alt="" className="h-7 w-auto object-contain drop-shadow-sm" />
             </div>
             <div className="flex-1 min-w-0">
@@ -212,7 +212,7 @@ export function HermesPanel({
               <button
                 type="submit"
                 disabled={isDisabled || !input.trim()}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0d9488] to-[#0e7490] text-white shadow-md transition-all hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-[#0e7490] text-white shadow-md transition-all hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50"
                 aria-label={t('hermesSendMessage')}
               >
                 <Send className="h-4 w-4" />

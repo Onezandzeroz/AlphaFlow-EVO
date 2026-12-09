@@ -401,7 +401,7 @@ export function WidgetLayoutEditor({ open, onOpenChange }: WidgetLayoutEditorPro
         <div className="shrink-0 px-6 pt-6 pb-4 border-b border-gray-100 dark:border-gray-800">
           <DialogHeader>
             <DialogTitle className="dark:text-white flex items-center gap-2 text-lg">
-              <Settings2 className="h-5 w-5 text-[#0d9488]" />
+              <Settings2 className="h-5 w-5 text-primary" />
               {language === 'da' ? 'Tilpas kontrolpanel' : 'Customize Dashboard'}
             </DialogTitle>
             <DialogDescription className="dark:text-gray-400 text-sm">
@@ -455,9 +455,9 @@ export function WidgetLayoutEditor({ open, onOpenChange }: WidgetLayoutEditorPro
                         return (
                           <div
                             key="__placeholder__"
-                            className="border-2 border-dashed border-[#0d9488]/50 rounded-lg bg-[#0d9488]/5 dark:bg-[#0d9488]/10 flex items-center justify-center min-h-[40px] animate-pulse"
+                            className="border-2 border-dashed border-primary/50 rounded-lg bg-primary/5 dark:bg-primary/10 flex items-center justify-center min-h-[40px] animate-pulse"
                           >
-                            <span className="text-[9px] text-[#0d9488]/60 dark:text-[#2dd4bf]/60 font-medium">Drop here</span>
+                            <span className="text-[9px] text-primary/60 dark:text-primary/60 font-medium">Drop here</span>
                           </div>
                         );
                       }
@@ -507,7 +507,7 @@ export function WidgetLayoutEditor({ open, onOpenChange }: WidgetLayoutEditorPro
                               className={`
                                 shrink-0 rounded-md flex items-center justify-center transition-all h-6 w-6
                                 ${visible
-                                  ? 'text-[#0d9488] dark:text-[#2dd4bf] hover:bg-[#0d9488]/10 dark:hover:bg-[#2dd4bf]/10'
+                                  ? 'text-primary dark:text-primary hover:bg-primary/10 dark:hover:bg-primary/10'
                                   : 'text-gray-300 dark:text-gray-600 hover:bg-gray-200 dark:hover:bg-gray-700'
                                 }
                               `}
@@ -538,7 +538,7 @@ export function WidgetLayoutEditor({ open, onOpenChange }: WidgetLayoutEditorPro
             variant="ghost"
             size="sm"
             onClick={handleReset}
-            className="text-xs text-gray-500 dark:text-gray-400 hover:text-[#0d9488] dark:hover:text-[#2dd4bf] gap-1.5"
+            className="text-xs text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary gap-1.5"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             {language === 'da' ? 'Nulstil til standard' : 'Reset to defaults'}

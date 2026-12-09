@@ -673,13 +673,13 @@ export function ReportsPage({ user }: ReportsPageProps) {
             </SelectContent>
           </Select>
           {activeTab === 'income-statement' && incomeData && (
-            <Button onClick={handleExportIncomeCSV} className="w-full gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-[#0d9488]/20 transition-all">
+            <Button onClick={handleExportIncomeCSV} className="w-full gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-primary/20 transition-all">
               <Download className="h-4 w-4" />
               {language === 'da' ? 'Eksporter CSV' : 'Export CSV'}
             </Button>
           )}
           {activeTab === 'balance-sheet' && balanceData && (
-            <Button onClick={handleExportBalanceCSV} className="w-full gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-[#0d9488]/20 transition-all">
+            <Button onClick={handleExportBalanceCSV} className="w-full gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-primary/20 transition-all">
               <Download className="h-4 w-4" />
               {language === 'da' ? 'Eksporter CSV' : 'Export CSV'}
             </Button>
@@ -698,13 +698,13 @@ export function ReportsPage({ user }: ReportsPageProps) {
             </TabsTrigger>
           </TabsList>
           {activeTab === 'income-statement' && incomeData && (
-            <Button onClick={handleExportIncomeCSV} className="gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-[#0d9488]/20 transition-all">
+            <Button onClick={handleExportIncomeCSV} className="gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-primary/20 transition-all">
               <Download className="h-4 w-4" />
               {language === 'da' ? 'Eksporter CSV' : 'Export CSV'}
             </Button>
           )}
           {activeTab === 'balance-sheet' && balanceData && (
-            <Button onClick={handleExportBalanceCSV} className="gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-[#0d9488]/20 transition-all">
+            <Button onClick={handleExportBalanceCSV} className="gap-2 bg-primary hover:bg-[#0f766e] text-white font-medium shadow-lg shadow-primary/20 transition-all">
               <Download className="h-4 w-4" />
               {language === 'da' ? 'Eksporter CSV' : 'Export CSV'}
             </Button>

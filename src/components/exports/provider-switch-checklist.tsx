@@ -259,7 +259,7 @@ export function ProviderSwitchChecklist({ user }: ProviderSwitchChecklistProps) 
   return (
     <div className="space-y-4">
       {/* Provider Switch Header */}
-      <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5">
+      <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
         <CardHeader className="pb-3">
           <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
             <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center shrink-0">
@@ -308,7 +308,7 @@ export function ProviderSwitchChecklist({ user }: ProviderSwitchChecklistProps) 
                 type="checkbox"
                 checked={includeFiles}
                 onChange={(e) => setIncludeFiles(e.target.checked)}
-                className="rounded border-gray-300 text-[#0d9488] focus:ring-[#0d9488]"
+                className="rounded border-gray-300 text-primary focus:ring-primary"
               />
               {isDa ? 'Inkluder bilag/filer' : 'Include files/receipts'}
             </label>

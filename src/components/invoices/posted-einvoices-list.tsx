@@ -460,8 +460,8 @@ export function PostedEInvoicesList({ invoices }: PostedEInvoicesListProps) {
               className={`
                 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200 cursor-pointer
                 ${statusFilter === chip.value
-                  ? 'bg-[#0d9488] text-white shadow-sm shadow-[#0d9488]/25'
-                  : 'bg-gray-100 text-gray-600 hover:bg-teal-50 hover:text-[#0d9488] dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-[#1a2e2b] dark:hover:text-[#5eead4]'
+                  ? 'bg-primary text-white shadow-sm shadow-primary/25'
+                  : 'bg-gray-100 text-gray-600 hover:bg-teal-50 hover:text-primary dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-[#1a2e2b] dark:hover:text-[#5eead4]'
                 }
               `}
             >
@@ -492,7 +492,7 @@ export function PostedEInvoicesList({ invoices }: PostedEInvoicesListProps) {
               <p className="text-xs text-gray-400 dark:text-gray-500">
                 {isDa ? 'Prøv en anden søgning eller status' : 'Try a different search or status'}
               </p>
-              <Button variant="outline" size="sm" className="gap-2 text-[#0d9488]" onClick={clearFilters}>
+              <Button variant="outline" size="sm" className="gap-2 text-primary" onClick={clearFilters}>
                 <X className="h-4 w-4" />
                 {isDa ? 'Ryd filtre' : 'Clear filters'}
               </Button>
@@ -655,7 +655,7 @@ export function PostedEInvoicesList({ invoices }: PostedEInvoicesListProps) {
                           <Button
                             variant="ghost"
                             size="sm"
-                            className="h-7 w-7 p-0 text-gray-400 hover:text-[#0d9488]"
+                            className="h-7 w-7 p-0 text-gray-400 hover:text-primary"
                             onClick={() => handleView(ri)}
                             disabled={!isManual && !hasAnyXml}
                             title={eyeTitle}
@@ -667,7 +667,7 @@ export function PostedEInvoicesList({ invoices }: PostedEInvoicesListProps) {
                           <Button
                             variant="ghost"
                             size="sm"
-                            className="h-7 w-7 p-0 text-gray-400 hover:text-[#0d9488]"
+                            className="h-7 w-7 p-0 text-gray-400 hover:text-primary"
                             onClick={() => handleDownload(ri)}
                             disabled={downloadingId === ri.id || (!isManual && !hasAnyXml)}
                             title={downloadTitle}
@@ -685,7 +685,7 @@ export function PostedEInvoicesList({ invoices }: PostedEInvoicesListProps) {
                               <Button
                                 variant="ghost"
                                 size="sm"
-                                className="h-7 w-7 p-0 text-gray-400 hover:text-[#0d9488]"
+                                className="h-7 w-7 p-0 text-gray-400 hover:text-primary"
                                 title={isDa ? 'Flere handlinger' : 'More actions'}
                                 aria-label={isDa ? 'Flere handlinger' : 'More actions'}
                               >
@@ -863,7 +863,7 @@ export function PostedEInvoicesList({ invoices }: PostedEInvoicesListProps) {
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="h-7 w-7 p-0 text-gray-400 hover:text-[#0d9488]"
+                      className="h-7 w-7 p-0 text-gray-400 hover:text-primary"
                       onClick={() => handleView(ri)}
                       disabled={!isManual && !hasAnyXml}
                       title={eyeTitle}
@@ -874,7 +874,7 @@ export function PostedEInvoicesList({ invoices }: PostedEInvoicesListProps) {
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="h-7 w-7 p-0 text-gray-400 hover:text-[#0d9488]"
+                      className="h-7 w-7 p-0 text-gray-400 hover:text-primary"
                       onClick={() => handleDownload(ri)}
                       disabled={downloadingId === ri.id || (!isManual && !hasAnyXml)}
                       title={downloadTitle}
@@ -892,7 +892,7 @@ export function PostedEInvoicesList({ invoices }: PostedEInvoicesListProps) {
                           <Button
                             variant="ghost"
                             size="sm"
-                            className="h-7 w-7 p-0 text-gray-400 hover:text-[#0d9488]"
+                            className="h-7 w-7 p-0 text-gray-400 hover:text-primary"
                             title={isDa ? 'Flere handlinger' : 'More actions'}
                             aria-label={isDa ? 'Flere handlinger' : 'More actions'}
                           >
@@ -1040,7 +1040,7 @@ export function PostedEInvoicesList({ invoices }: PostedEInvoicesListProps) {
         <DialogContent className="bg-white dark:bg-[#1a1f1e] dark:border-[#232740] max-w-[1100px] w-[95vw] sm:max-w-[1100px] flex flex-col items-center max-h-[90vh] overflow-y-auto">
           {previewLoading ? (
             <div className="flex items-center justify-center py-16">
-              <Loader2 className="h-6 w-6 animate-spin text-[#0d9488]" />
+              <Loader2 className="h-6 w-6 animate-spin text-primary" />
             </div>
           ) : previewData && (
             <>
@@ -1090,7 +1090,7 @@ export function PostedEInvoicesList({ invoices }: PostedEInvoicesListProps) {
                         <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">CVR: {previewData.companyCvr}</p>
                       </div>
                       <div className="text-right">
-                        <h1 className="text-2xl font-bold text-[#0d9488] dark:text-[#2dd4bf]">
+                        <h1 className="text-2xl font-bold text-primary dark:text-primary">
                           {previewData.isCreditNote ? (isDa ? 'KØBSKREDITNOTA' : 'PURCHASE CREDIT NOTE') : (isDa ? 'KØBSFAKTURA' : 'PURCHASE INVOICE')}
                         </h1>
                         {previewData.supplierInvoiceNumber && (
@@ -1156,7 +1156,7 @@ export function PostedEInvoicesList({ invoices }: PostedEInvoicesListProps) {
                         </div>
                         <div className="border-t border-gray-200 dark:border-gray-700 pt-1.5 flex justify-between">
                           <span className="font-bold text-gray-900 dark:text-white">{isDa ? 'Total' : 'Total'}</span>
-                          <span className="font-bold text-lg text-[#0d9488] dark:text-[#2dd4bf] tabular-nums">{tc(previewData.total)}</span>
+                          <span className="font-bold text-lg text-primary dark:text-primary tabular-nums">{tc(previewData.total)}</span>
                         </div>
                         {previewData.currency !== 'DKK' && (
                           <p className="text-xs text-gray-400 dark:text-gray-500 pt-1">{isDa ? 'Alle beløb i DKK' : 'All amounts in DKK'}</p>

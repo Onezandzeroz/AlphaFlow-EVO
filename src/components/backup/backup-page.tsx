@@ -1455,7 +1455,7 @@ export function BackupPage({ user }: BackupPageProps) {
               <Button
                 onClick={handleExportTenantSnapshot}
                 disabled={isExporting}
-                className="bg-gradient-to-r from-[#14b8a6] to-[#0d9488] hover:from-primary hover:to-[#0f766e] text-white gap-2 shadow-md hover:shadow-lg transition-all font-medium"
+                className="bg-gradient-to-r from-[#14b8a6] to-primary hover:from-primary hover:to-[#0f766e] text-white gap-2 shadow-md hover:shadow-lg transition-all font-medium"
               >
                 {isExporting ? (
                   <Loader2 className="h-4 w-4 animate-spin" />

@@ -645,7 +645,7 @@ export function TransactionsPage({ user, hideHeader, defaultTypeFilter }: Transa
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="h-10 w-10 animate-spin text-[#0d9488]" />
+          <Loader2 className="h-10 w-10 animate-spin text-primary" />
           <p className="text-gray-500 dark:text-gray-400">{t('loading')}</p>
         </div>
       </div>
@@ -661,7 +661,7 @@ export function TransactionsPage({ user, hideHeader, defaultTypeFilter }: Transa
         action={
           <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
             <DialogTrigger asChild>
-              <Button className="bg-[#0d9488] hover:bg-[#0f766e] text-white border border-[#0d9488] lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm gap-2">
+              <Button className="bg-primary hover:bg-[#0f766e] text-white border border-primary lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm gap-2">
                 <Plus className="h-4 w-4" />
                 {t('addTransaction')}
               </Button>
@@ -669,7 +669,7 @@ export function TransactionsPage({ user, hideHeader, defaultTypeFilter }: Transa
             <DialogContent className="bg-white dark:bg-[#1a1f1e] max-w-md max-h-[90vh] overflow-y-auto">
               <DialogHeader>
                 <DialogTitle className="dark:text-white flex items-center gap-2">
-                  <Plus className="h-5 w-5 text-[#2dd4bf]" />
+                  <Plus className="h-5 w-5 text-primary" />
                   {t('addTransaction')}
                 </DialogTitle>
                 <DialogDescription className="dark:text-gray-400">{t('recordNewTransaction')}</DialogDescription>
@@ -775,7 +775,7 @@ export function TransactionsPage({ user, hideHeader, defaultTypeFilter }: Transa
             <div className="empty-state-container">
               <div className="empty-state-illustration">
                 <div className="empty-state-icon h-16 w-16 mx-auto rounded-2xl flex items-center justify-center mb-4">
-                  <Receipt className="h-8 w-8 text-[#0d9488] dark:text-[#2dd4bf]" />
+                  <Receipt className="h-8 w-8 text-primary dark:text-primary" />
                 </div>
               </div>
               <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">
@@ -787,7 +787,7 @@ export function TransactionsPage({ user, hideHeader, defaultTypeFilter }: Transa
                   : 'Start by recording your first transaction to see it here.'}
               </p>
               {(searchQuery || vatFilter !== 'all' || typeFilter !== 'all') && (
-                <Button variant="outline" onClick={clearFilters} className="gap-2 text-[#0d9488]">
+                <Button variant="outline" onClick={clearFilters} className="gap-2 text-primary">
                   <X className="h-4 w-4" />
                   {t('clearFilters')}
                 </Button>
@@ -867,7 +867,7 @@ export function TransactionsPage({ user, hideHeader, defaultTypeFilter }: Transa
                               {typeInfo.label}
                             </Badge>
                             {transaction.bankReconciled === true && (
-                              <Badge className="text-[10px] px-1.5 py-0 border-0 gap-1 bg-[#0d9488]/10 text-[#0d9488] dark:bg-[#2dd4bf]/10 dark:text-[#2dd4bf]" title={transaction.settledAt ? new Date(transaction.settledAt).toLocaleDateString() : undefined}>
+                              <Badge className="text-[10px] px-1.5 py-0 border-0 gap-1 bg-primary/10 text-primary dark:bg-primary/10 dark:text-primary" title={transaction.settledAt ? new Date(transaction.settledAt).toLocaleDateString() : undefined}>
                                 {language === 'da' ? 'Betalt' : 'Paid'}
                               </Badge>
                             )}
@@ -989,7 +989,7 @@ export function TransactionsPage({ user, hideHeader, defaultTypeFilter }: Transa
                   <div className="pt-1">
                     <Button
                       variant="outline"
-                      className="w-full text-[#0d9488] border-[#0d9488]/20 hover:bg-[#0d9488]/5 dark:border-[#0d9488]/30 dark:text-[#2dd4bf] dark:hover:bg-[#0d9488]/10"
+                      className="w-full text-primary border-primary/20 hover:bg-primary/5 dark:border-primary/30 dark:text-primary dark:hover:bg-primary/10"
                       onClick={() => setMobileDisplayCount((prev) => prev + 10)}
                     >
                       {language === 'da' ? 'Vis mere' : 'Show more'}
@@ -1023,7 +1023,7 @@ export function TransactionsPage({ user, hideHeader, defaultTypeFilter }: Transa
                     <TableHead className="bg-gray-50 dark:bg-gray-700/50">
                       <button
                         onClick={() => toggleSort('date')}
-                        className="flex items-center gap-1 hover:text-[#0d9488] transition-colors"
+                        className="flex items-center gap-1 hover:text-primary transition-colors"
                       >
                         {t('date')}
                         {sortField === 'date' &&
@@ -1041,7 +1041,7 @@ export function TransactionsPage({ user, hideHeader, defaultTypeFilter }: Transa
                     <TableHead className="text-right bg-gray-50 dark:bg-gray-700/50">
                       <button
                         onClick={() => toggleSort('amount')}
-                        className="flex items-center justify-end gap-1 hover:text-[#0d9488] transition-colors ml-auto w-full"
+                        className="flex items-center justify-end gap-1 hover:text-primary transition-colors ml-auto w-full"
                       >
                         {t('amount')}
                         {sortField === 'amount' &&
@@ -1056,7 +1056,7 @@ export function TransactionsPage({ user, hideHeader, defaultTypeFilter }: Transa
                     <TableHead className="text-right bg-gray-50 dark:bg-gray-700/50">
                       <button
                         onClick={() => toggleSort('vatPercent')}
-                        className="flex items-center justify-end gap-1 hover:text-[#0d9488] transition-colors ml-auto w-full"
+                        className="flex items-center justify-end gap-1 hover:text-primary transition-colors ml-auto w-full"
                       >
                         {t('vatPercent')}
                         {sortField === 'vatPercent' &&
@@ -1120,7 +1120,7 @@ export function TransactionsPage({ user, hideHeader, defaultTypeFilter }: Transa
                         <div className="flex items-center gap-1.5">
                           <span className={cn("truncate", isCancelled ? "text-gray-400 dark:text-gray-500" : "")}>{transaction.description}</span>
                           {transaction.bankReconciled === true && (
-                            <Badge className="shrink-0 text-[10px] px-1.5 py-0 border-0 gap-1 bg-[#0d9488]/10 text-[#0d9488] dark:bg-[#2dd4bf]/10 dark:text-[#2dd4bf]" title={transaction.settledAt ? new Date(transaction.settledAt).toLocaleDateString() : undefined}>
+                            <Badge className="shrink-0 text-[10px] px-1.5 py-0 border-0 gap-1 bg-primary/10 text-primary dark:bg-primary/10 dark:text-primary" title={transaction.settledAt ? new Date(transaction.settledAt).toLocaleDateString() : undefined}>
                               {language === 'da' ? 'Betalt' : 'Paid'}
                             </Badge>
                           )}
@@ -1172,7 +1172,7 @@ export function TransactionsPage({ user, hideHeader, defaultTypeFilter }: Transa
                           <TooltipProvider>
                             <Tooltip>
                               <TooltipTrigger asChild>
-                                <Badge variant="outline" className="text-[10px] px-1.5 py-0 bg-[#0d9488]/10 text-[#0d9488] dark:bg-[#0d9488]/20 dark:text-[#2dd4bf] border-[#0d9488]/20 gap-1">
+                                <Badge variant="outline" className="text-[10px] px-1.5 py-0 bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary border-primary/20 gap-1">
                                   <FileText className="h-3 w-3" />
                                   {language === 'da' ? 'Faktura' : 'Invoice'}
                                 </Badge>
@@ -1266,7 +1266,7 @@ export function TransactionsPage({ user, hideHeader, defaultTypeFilter }: Transa
                     );
                   })}
                   {/* Summary Footer Row */}
-                  <TableRow className="bg-[#f0fdf9]/50 dark:bg-[#1a2e2b]/30 font-semibold border-t-2 border-[#0d9488]/20">
+                  <TableRow className="bg-[#f0fdf9]/50 dark:bg-[#1a2e2b]/30 font-semibold border-t-2 border-primary/20">
                     <TableCell />
                     <TableCell />
                     <TableCell className="font-semibold">{t('total')}</TableCell>
@@ -1309,7 +1309,7 @@ export function TransactionsPage({ user, hideHeader, defaultTypeFilter }: Transa
                           variant={currentPage === pageNum ? 'default' : 'outline'}
                           size="sm"
                           onClick={() => setCurrentPage(pageNum)}
-                          className={`h-8 w-8 p-0 text-xs ${currentPage === pageNum ? 'bg-[#0d9488] hover:bg-[#0d9488]/90 text-white' : ''}`}
+                          className={`h-8 w-8 p-0 text-xs ${currentPage === pageNum ? 'bg-primary hover:bg-primary/90 text-white' : ''}`}
                         >
                           {pageNum}
                         </Button>
@@ -1471,7 +1471,7 @@ export function TransactionsPage({ user, hideHeader, defaultTypeFilter }: Transa
             <Button
               type="button"
               variant="outline"
-              className="w-full h-28 border-dashed border-2 hover:border-[#0d9488] hover:bg-[#0d9488]/5 transition-colors dark:border-white/20 dark:hover:border-[#0d9488]"
+              className="w-full h-28 border-dashed border-2 hover:border-primary hover:bg-primary/5 transition-colors dark:border-white/20 dark:hover:border-primary"
               onClick={() => uploadInputRef.current?.click()}
               disabled={isUploading}
             >

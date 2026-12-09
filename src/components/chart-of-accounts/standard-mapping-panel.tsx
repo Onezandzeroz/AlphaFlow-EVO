@@ -249,7 +249,7 @@ export function StandardMappingPanel({ user }: StandardMappingPanelProps) {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h3 className="text-base font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-            <ArrowRightLeft className="h-4 w-4 text-[#0d9488]" />
+            <ArrowRightLeft className="h-4 w-4 text-primary" />
             {isDanish ? 'Standardkontoplan Mapping' : 'Standard Chart Mapping'}
           </h3>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
@@ -263,7 +263,7 @@ export function StandardMappingPanel({ user }: StandardMappingPanelProps) {
             onClick={handleAutoMap}
             disabled={isAutoMapping || isSaving}
             variant="outline"
-            className="gap-2 border-[#0d9488]/30 text-[#0d9488] hover:bg-[#0d9488]/10"
+            className="gap-2 border-primary/30 text-primary hover:bg-primary/10"
           >
             {isAutoMapping ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -283,7 +283,7 @@ export function StandardMappingPanel({ user }: StandardMappingPanelProps) {
           <Button
             onClick={handleSave}
             disabled={!isDirty || isSaving}
-            className="bg-[#0d9488] hover:bg-[#0f766e] text-white gap-2"
+            className="bg-primary hover:bg-[#0f766e] text-white gap-2"
           >
             {isSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
             {isDanish ? 'Gem' : 'Save'}
@@ -301,8 +301,8 @@ export function StandardMappingPanel({ user }: StandardMappingPanelProps) {
                 <p className="text-xs text-gray-500 dark:text-gray-400">{isDanish ? 'I alt' : 'Total'}</p>
                 <p className="text-xl font-bold text-gray-900 dark:text-white">{stats.total}</p>
               </div>
-              <div className="h-8 w-8 rounded-full bg-[#0d9488]/10 flex items-center justify-center">
-                <ArrowRightLeft className="h-4 w-4 text-[#0d9488]" />
+              <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center">
+                <ArrowRightLeft className="h-4 w-4 text-primary" />
               </div>
             </div>
           </CardContent>
@@ -313,7 +313,7 @@ export function StandardMappingPanel({ user }: StandardMappingPanelProps) {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs text-gray-500 dark:text-gray-400">{isDanish ? 'Auto' : 'Auto'}</p>
-                <p className="text-xl font-bold text-[#0d9488] dark:text-[#2dd4bf]">{stats.auto}</p>
+                <p className="text-xl font-bold text-primary dark:text-primary">{stats.auto}</p>
               </div>
               <div className="h-8 w-8 rounded-full bg-green-500/10 flex items-center justify-center">
                 <Sparkles className="h-4 w-4 text-green-500" />
@@ -396,7 +396,7 @@ export function StandardMappingPanel({ user }: StandardMappingPanelProps) {
                   return (
                     <div
                       key={mapping.accountId}
-                      className={`flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2.5 hover:bg-gray-50/50 dark:hover:bg-white/[0.02] transition-colors ${isDirtyItem ? 'bg-[#0d9488]/5' : ''}`}
+                      className={`flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2.5 hover:bg-gray-50/50 dark:hover:bg-white/[0.02] transition-colors ${isDirtyItem ? 'bg-primary/5' : ''}`}
                     >
                       {/* FSR Account */}
                       <div className="w-16 sm:w-20 shrink-0">
@@ -473,14 +473,14 @@ export function StandardMappingPanel({ user }: StandardMappingPanelProps) {
       </Card>
 
       {/* Info */}
-      <Card className="stat-card bg-[#0d9488]/5 border-[#0d9488]/20">
+      <Card className="stat-card bg-primary/5 border-primary/20">
         <CardContent className="p-4">
           <div className="flex items-start gap-3">
-            <div className="h-8 w-8 rounded-lg bg-[#0d9488]/10 flex items-center justify-center shrink-0 mt-0.5">
-              <AlertCircle className="h-4 w-4 text-[#0d9488]" />
+            <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
+              <AlertCircle className="h-4 w-4 text-primary" />
             </div>
             <div className="text-xs text-gray-600 dark:text-gray-400 space-y-1">
-              <p className="font-medium text-[#0d9488] dark:text-[#2dd4bf]">
+              <p className="font-medium text-primary dark:text-primary">
                 {isDanish ? 'Om standardkontoplan mapping' : 'About standard chart mapping'}
               </p>
               <p>

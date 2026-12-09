@@ -126,7 +126,7 @@ export function ExpenseAnalysis({ dateRange }: ExpenseAnalysisProps) {
     return (
       <Card className="stat-card">
         <CardContent className="p-4 sm:p-6 flex items-center justify-center min-h-[200px]">
-          <Loader2 className="h-6 w-6 animate-spin text-[#0d9488]" />
+          <Loader2 className="h-6 w-6 animate-spin text-primary" />
         </CardContent>
       </Card>
     );
@@ -142,8 +142,8 @@ export function ExpenseAnalysis({ dateRange }: ExpenseAnalysisProps) {
       <Card className="stat-card overflow-hidden">
         <div className="flex items-center justify-between px-4 sm:px-5 pt-4 pb-3">
           <div className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-lg bg-[#0d9488]/10 dark:bg-[#2dd4bf]/15 flex items-center justify-center">
-              <PieChartIcon className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+            <div className="h-8 w-8 rounded-lg bg-primary/10 dark:bg-primary/15 flex items-center justify-center">
+              <PieChartIcon className="h-4 w-4 text-primary dark:text-primary" />
             </div>
             <div>
               <h3 className="text-sm font-semibold text-gray-900 dark:text-white">{language === 'da' ? 'Udgiftskategorier' : 'Expense Categories'}</h3>
@@ -215,7 +215,7 @@ export function ExpenseAnalysis({ dateRange }: ExpenseAnalysisProps) {
             return (
               <div className="mt-3 pt-3 border-t border-gray-100 dark:border-gray-800">
                 <div className="flex items-center gap-1.5 mb-2">
-                  <ChevronRight className="h-3.5 w-3.5 text-[#0d9488]" />
+                  <ChevronRight className="h-3.5 w-3.5 text-primary" />
                   <span className="text-xs font-semibold text-gray-700 dark:text-gray-300">{cat.name}</span>
                   <span className="text-xs text-gray-400">({cat.accounts.length} {language === 'da' ? 'konti' : 'accounts'})</span>
                 </div>

@@ -93,7 +93,7 @@ function getInitials(name: string | null, email: string): string {
 // Color palette for avatar backgrounds based on string hash
 function getAvatarColor(str: string): string {
   const colors = [
-    'bg-[#0d9488]/15 text-[#0d9488]',
+    'bg-primary/15 text-primary',
     'bg-amber-500/15 text-amber-700 dark:text-amber-400',
     'bg-blue-500/15 text-blue-700 dark:text-blue-400',
     'bg-purple-500/15 text-purple-700 dark:text-purple-400',
@@ -277,7 +277,7 @@ export function TeamManagement() {
         {canInviteMembers && (
           <Dialog open={inviteOpen} onOpenChange={setInviteOpen}>
             <DialogTrigger asChild>
-              <Button className="gap-2 bg-[#0d9488] hover:bg-[#0f766e] text-white shadow-md hover:shadow-lg transition-all font-medium">
+              <Button className="gap-2 bg-primary hover:bg-[#0f766e] text-white shadow-md hover:shadow-lg transition-all font-medium">
                 <UserPlus className="h-4 w-4" />
                 <span className="hidden sm:inline">{language === 'da' ? 'Inviter medlem' : 'Invite member'}</span>
                 <span className="sm:hidden">{language === 'da' ? 'Inviter' : 'Invite'}</span>
@@ -286,8 +286,8 @@ export function TeamManagement() {
             <DialogContent className="bg-white dark:bg-[#1a1f1e] border-0 shadow-2xl">
               <DialogHeader>
                 <DialogTitle className="dark:text-white flex items-center gap-2 text-xl">
-                  <div className="h-9 w-9 rounded-full bg-[#0d9488]/10 flex items-center justify-center">
-                    <UserPlus className="h-4 w-4 text-[#0d9488]" />
+                  <div className="h-9 w-9 rounded-full bg-primary/10 flex items-center justify-center">
+                    <UserPlus className="h-4 w-4 text-primary" />
                   </div>
                   {language === 'da' ? 'Inviter teammedlem' : 'Invite team member'}
                 </DialogTitle>
@@ -334,7 +334,7 @@ export function TeamManagement() {
                 <Button
                   onClick={handleInvite}
                   disabled={!inviteEmail || inviteSending}
-                  className="w-full bg-[#0d9488] hover:bg-[#0f766e] text-white font-medium"
+                  className="w-full bg-primary hover:bg-[#0f766e] text-white font-medium"
                 >
                   {inviteSending
                     ? (language === 'da' ? 'Sender...' : 'Sending...')
@@ -351,7 +351,7 @@ export function TeamManagement() {
         <CardHeader className="pb-3">
           <CardTitle className="text-base flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Users className="h-4 w-4 text-[#0d9488]" />
+              <Users className="h-4 w-4 text-primary" />
               {language === 'da' ? 'Medlemmer' : 'Members'}
               <Badge variant="outline" className="text-xs font-normal dark:border-white/10">{members.length}</Badge>
             </div>
@@ -392,7 +392,7 @@ export function TeamManagement() {
                     key={member.userId}
                     className={`group relative rounded-xl border p-4 transition-all hover:shadow-md ${
                       isCurrentUser
-                        ? 'border-[#0d9488]/30 bg-[#0d9488]/[0.03] dark:bg-[#0d9488]/5 dark:border-[#0d9488]/20'
+                        ? 'border-primary/30 bg-primary/[0.03] dark:bg-primary/5 dark:border-primary/20'
                         : 'border-gray-100 dark:border-white/5 bg-white dark:bg-white/[0.02] hover:border-gray-200 dark:hover:border-white/10'
                     }`}
                   >
@@ -407,7 +407,7 @@ export function TeamManagement() {
                             {displayName}
                           </p>
                           {isCurrentUser && (
-                            <span className="text-[10px] font-medium text-[#0d9488] bg-[#0d9488]/10 dark:bg-[#0d9488]/20 px-1.5 py-0.5 rounded-full">
+                            <span className="text-[10px] font-medium text-primary bg-primary/10 dark:bg-primary/20 px-1.5 py-0.5 rounded-full">
                               {language === 'da' ? 'dig' : 'you'}
                             </span>
                           )}

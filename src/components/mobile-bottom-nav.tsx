@@ -88,8 +88,8 @@ export function MobileBottomNav({ currentView, onViewChange }: MobileBottomNavPr
                 onClick={() => onViewChange(item.key)}
                 className={`flex flex-col items-center justify-center gap-0.5 flex-1 h-full transition-all duration-200 relative group rounded-xl mx-1 my-1.5 ${
                   isActive
-                    ? 'bg-teal-50 dark:bg-teal-950/40 text-[#0d9488] dark:text-[#2dd4bf]'
-                    : 'text-gray-500 dark:text-gray-500 active:text-[#0d9488] dark:active:text-[#2dd4bf]'
+                    ? 'bg-teal-50 dark:bg-teal-950/40 text-primary dark:text-primary'
+                    : 'text-gray-500 dark:text-gray-500 active:text-primary dark:active:text-primary'
                 }`}
               >
                 <Icon
@@ -99,7 +99,7 @@ export function MobileBottomNav({ currentView, onViewChange }: MobileBottomNavPr
                   strokeWidth={isActive ? 2.2 : 1.8}
                 />
                 <span className={`text-[10px] font-medium transition-all duration-200 ${
-                  isActive ? 'text-[#0d9488] dark:text-[#2dd4bf] font-semibold' : ''
+                  isActive ? 'text-primary dark:text-primary font-semibold' : ''
                 }`}>
                   {language === 'da' ? item.labelDa : item.labelEn}
                 </span>

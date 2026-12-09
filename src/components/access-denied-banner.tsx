@@ -169,7 +169,7 @@ export function AccessDeniedBanner({
               className={`gap-2 shadow-sm flex-1 sm:flex-none ${
                 isExpired
                   ? 'bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white border-0 shadow-amber-500/20'
-                  : 'bg-gradient-to-r from-[#0d9488] to-[#14b8a6] hover:from-[#0f766e] hover:to-[#0d9488] text-white border-0 shadow-teal-500/20'
+                  : 'bg-gradient-to-r from-primary to-[#14b8a6] hover:from-[#0f766e] hover:to-primary text-white border-0 shadow-teal-500/20'
               }`}
             >
               <Sparkles className="h-4 w-4" />

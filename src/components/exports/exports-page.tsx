@@ -896,10 +896,10 @@ export function ExportsPage({ user }: ExportsPageProps) {
 
       {/* SAF-T Export - Featured */}
       <Card className="relative overflow-hidden border-2 border-primary/20 dark:border-primary/30 shadow-xl">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-primary/10 to-[#0d9488]/5 rounded-full blur-3xl transform translate-x-1/3 -translate-y-1/3" />
+        <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-primary/10 to-primary/5 rounded-full blur-3xl transform translate-x-1/3 -translate-y-1/3" />
         <CardContent className="relative p-4 sm:p-6">
           <div className="flex flex-col lg:flex-row lg:items-start gap-4 lg:gap-6">
-            <div className="h-16 w-16 rounded-2xl bg-gradient-to-br from-primary to-[#0d9488] flex items-center justify-center shrink-0 shadow-lg">
+            <div className="h-16 w-16 rounded-2xl bg-gradient-to-br from-primary to-primary flex items-center justify-center shrink-0 shadow-lg">
               <Shield className="h-8 w-8 text-white" />
             </div>
             <div className="flex-1 min-w-0">
@@ -1018,7 +1018,7 @@ export function ExportsPage({ user }: ExportsPageProps) {
                     {/* Step: Select */}
                     {saftStep === 'select' && (
                       <div className="space-y-6 py-4">
-                        <div className="bg-gradient-to-br from-primary/5 to-[#0d9488]/5 dark:from-primary/10 dark:to-[#0d9488]/10 rounded-xl p-4 sm:p-6 border border-primary/20">
+                        <div className="bg-gradient-to-br from-primary/5 to-primary/5 dark:from-primary/10 dark:to-primary/10 rounded-xl p-4 sm:p-6 border border-primary/20">
                           <h4 className="font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                             <Sparkles className="h-4 w-4 text-primary" />
                             {t('readyToGenerate')}
@@ -1067,7 +1067,7 @@ export function ExportsPage({ user }: ExportsPageProps) {
                     {(saftStep === 'validating' || saftStep === 'generating') && (
                       <div className="space-y-6 py-8">
                         <div className="text-center">
-                          <div className="inline-flex items-center justify-center h-16 w-16 rounded-full bg-gradient-to-br from-primary to-[#0d9488] mb-4">
+                          <div className="inline-flex items-center justify-center h-16 w-16 rounded-full bg-gradient-to-br from-primary to-primary mb-4">
                             <Loader2 className="h-8 w-8 text-white animate-spin" />
                           </div>
                           <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
@@ -1172,7 +1172,7 @@ export function ExportsPage({ user }: ExportsPageProps) {
                     {/* Step: Complete */}
                     {saftStep === 'complete' && (
                       <div className="space-y-6 py-8 text-center">
-                        <div className="inline-flex items-center justify-center h-16 w-16 rounded-full bg-gradient-to-br from-primary to-[#0d9488] mb-4">
+                        <div className="inline-flex items-center justify-center h-16 w-16 rounded-full bg-gradient-to-br from-primary to-primary mb-4">
                           <CheckCircle className="h-8 w-8 text-white" />
                         </div>
                         <h4 className="text-lg font-semibold text-gray-900 dark:text-white">

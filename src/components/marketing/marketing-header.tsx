@@ -44,7 +44,7 @@ export function MarketingHeader() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="px-5 py-2.5 rounded-lg text-base font-medium text-gray-600 hover:text-[#0d9488] hover:bg-[#f0fdf9] transition-all duration-150"
+                className="px-5 py-2.5 rounded-lg text-base font-medium text-gray-600 hover:text-primary hover:bg-[#f0fdf9] transition-all duration-150"
               >
                 {link.label}
               </Link>

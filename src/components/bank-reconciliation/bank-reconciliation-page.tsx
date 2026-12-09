@@ -991,14 +991,14 @@ export function BankReconciliationPage({ user }: BankReconciliationPageProps) {
             </Button>
             <Button
               onClick={() => setImportDialogOpen(true)}
-              className="gap-2 bg-primary hover:bg-primary/80 text-white border border-[#0d9488] font-medium transition-all lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm"
+              className="gap-2 bg-primary hover:bg-primary/80 text-white border border-primary font-medium transition-all lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm"
             >
               <Upload className="h-4 w-4" />
               {language === 'da' ? 'Importer CSV' : 'Import CSV'}
             </Button>
             <Button
               onClick={() => fetchAndSetLoading(true)}
-              className="gap-2 bg-primary hover:bg-primary/80 text-white border border-[#0d9488] font-medium transition-all lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm"
+              className="gap-2 bg-primary hover:bg-primary/80 text-white border border-primary font-medium transition-all lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm"
               disabled={isRefreshing}
             >
               <RefreshCw className={`h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`} />
@@ -1892,7 +1892,7 @@ export function BankReconciliationPage({ user }: BankReconciliationPageProps) {
                               <div
                                 className={`h-4 w-4 rounded-full border-2 flex items-center justify-center ${
                                   selectedCandidateId === candidate.id
-                                    ? 'border-[#0d9488] bg-primary'
+                                    ? 'border-primary bg-primary'
                                     : 'border-gray-300 dark:border-white/20'
                                 }`}
                               >

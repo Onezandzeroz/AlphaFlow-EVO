@@ -54,7 +54,7 @@ export function ForgotPasswordForm({ onBackToLogin }: ForgotPasswordFormProps) {
       <div className="space-y-6 text-center">
         <div className="flex justify-center">
           <div className="h-14 w-14 rounded-full bg-teal-50 dark:bg-teal-950/30 flex items-center justify-center">
-            <CheckCircle className="h-7 w-7 text-[#0d9488]" />
+            <CheckCircle className="h-7 w-7 text-primary" />
           </div>
         </div>
         <div className="space-y-2">
@@ -71,7 +71,7 @@ export function ForgotPasswordForm({ onBackToLogin }: ForgotPasswordFormProps) {
           type="button"
           variant="outline"
           onClick={onBackToLogin}
-          className="w-full h-11 gap-2 text-[#0d9488] border-[#0d9488]/30 hover:bg-[#0d9488]/5 transition-all duration-200"
+          className="w-full h-11 gap-2 text-primary border-primary/30 hover:bg-primary/5 transition-all duration-200"
         >
           <ArrowLeft className="h-4 w-4" />
           {isDanish ? 'Tilbage til login' : 'Back to login'}
@@ -129,7 +129,7 @@ export function ForgotPasswordForm({ onBackToLogin }: ForgotPasswordFormProps) {
         type="button"
         variant="ghost"
         onClick={onBackToLogin}
-        className="w-full h-11 gap-2 text-gray-600 dark:text-gray-400 hover:text-[#0d9488] transition-colors"
+        className="w-full h-11 gap-2 text-gray-600 dark:text-gray-400 hover:text-primary transition-colors"
       >
         <ArrowLeft className="h-4 w-4" />
         {isDanish ? 'Tilbage til login' : 'Back to login'}

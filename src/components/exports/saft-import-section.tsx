@@ -220,7 +220,7 @@ export function SaftImportSection() {
   // ── Stat pill helper ──
   const StatPill = ({ icon: Icon, label, value }: { icon: React.ElementType; label: string; value: number | string }) => (
     <div className="flex items-center gap-2 rounded-lg bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 px-3 py-2">
-      <Icon className="h-4 w-4 text-[#0d9488] dark:text-[#14b8a6] shrink-0" />
+      <Icon className="h-4 w-4 text-primary dark:text-[#14b8a6] shrink-0" />
       <div className="min-w-0">
         <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{label}</p>
         <p className="text-sm font-semibold text-gray-900 dark:text-white tabular-nums">{value}</p>
@@ -256,8 +256,8 @@ export function SaftImportSection() {
             onDragOver={(e) => e.preventDefault()}
             className={`rounded-xl border-2 border-dashed p-6 text-center transition-colors cursor-pointer ${
               selectedFile
-                ? 'border-[#0d9488]/50 dark:border-[#14b8a6]/40 bg-[#f0fdfa] dark:bg-[#0d9488]/5'
-                : 'border-gray-300 dark:border-white/15 hover:border-[#0d9488] dark:hover:border-[#14b8a6] hover:bg-gray-50 dark:hover:bg-white/5'
+                ? 'border-primary/50 dark:border-[#14b8a6]/40 bg-[#f0fdfa] dark:bg-primary/5'
+                : 'border-gray-300 dark:border-white/15 hover:border-primary dark:hover:border-[#14b8a6] hover:bg-gray-50 dark:hover:bg-white/5'
             }`}
             onClick={() => fileInputRef.current?.click()}
           >
@@ -270,7 +270,7 @@ export function SaftImportSection() {
             />
             {selectedFile ? (
               <div className="flex flex-col items-center gap-2">
-                <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-[#0d9488] to-[#14b8a6] flex items-center justify-center">
+                <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-primary to-[#14b8a6] flex items-center justify-center">
                   <FileCheck2 className="h-6 w-6 text-white" />
                 </div>
                 <p className="text-sm font-medium text-gray-900 dark:text-white">{selectedFile.name}</p>
@@ -332,7 +332,7 @@ export function SaftImportSection() {
                 <AlertDialogTrigger asChild>
                   <Button
                     disabled={!canImport}
-                    className="flex-1 gap-2 font-medium bg-[#0d9488] hover:bg-[#0f766e] text-white"
+                    className="flex-1 gap-2 font-medium bg-primary hover:bg-[#0f766e] text-white"
                   >
                     {isImporting ? (
                       <Loader2 className="h-4 w-4 animate-spin" />

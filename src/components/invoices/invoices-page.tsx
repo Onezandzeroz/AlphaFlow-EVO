@@ -1558,7 +1558,7 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="h-10 w-10 animate-spin text-[#0d9488]" />
+          <Loader2 className="h-10 w-10 animate-spin text-primary" />
           <p className="text-gray-500 dark:text-gray-400">{t('loading')}</p>
         </div>
       </div>
@@ -1576,7 +1576,7 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
       <DialogContent className="bg-white dark:bg-[#1a1f1e] dark:border-[#232740] max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="dark:text-white flex items-center gap-2">
-            <Building2 className="h-5 w-5 text-[#0d9488]" />
+            <Building2 className="h-5 w-5 text-primary" />
             {showEditCompany ? t('editCompanyInfo') : t('companySetup')}
           </DialogTitle>
           <DialogDescription className="dark:text-gray-400">
@@ -1605,7 +1605,7 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
               ) : (
                 <button
                   onClick={() => fileInputRef.current?.click()}
-                  className="h-16 w-16 rounded-lg border-2 border-dashed border-gray-300 dark:border-gray-600 flex items-center justify-center hover:border-[#2dd4bf] dark:hover:border-[#0d9488] transition-colors"
+                  className="h-16 w-16 rounded-lg border-2 border-dashed border-gray-300 dark:border-gray-600 flex items-center justify-center hover:border-primary dark:hover:border-primary transition-colors"
                 >
                   <Upload className="h-5 w-5 text-gray-400" />
                 </button>
@@ -1770,7 +1770,7 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
                 onChange={(e) => setCompanyForm(prev => ({ ...prev, invoiceTerms: e.target.value }))}
                 placeholder={t('invoiceTermsPlaceholder')}
                 rows={3}
-                className="w-full rounded-md border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-white/5 px-3 py-2 text-sm dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-[#0d9488]"
+                className="w-full rounded-md border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-white/5 px-3 py-2 text-sm dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
           </div>
@@ -1981,7 +1981,7 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
                     <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">{t('invoiceDate')}: {td(new Date(previewInvoice.issueDate))}</p>
                   </div>
                   <div className="text-right">
-                    <h1 className="text-3xl font-bold text-[#0d9488] dark:text-[#2dd4bf]">
+                    <h1 className="text-3xl font-bold text-primary dark:text-primary">
                       {previewInvoice.documentType === 'CREDIT_NOTE' ? (language === 'da' ? 'KREDITNOTA' : 'CREDIT NOTE') : (language === 'da' ? 'FAKTURA' : 'INVOICE')}
                     </h1>
                     <p className="text-lg font-semibold text-gray-900 dark:text-white mt-1">{previewInvoice.invoiceNumber}</p>
@@ -2053,7 +2053,7 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
                     <Separator className="dark:bg-gray-700" />
                     <div className="flex justify-between">
                       <span className="text-lg font-bold text-gray-900 dark:text-white">{t('grandTotal')}</span>
-                      <span className="text-lg font-bold text-[#0d9488] dark:text-[#2dd4bf]">{tc(previewInvoice.total)}</span>
+                      <span className="text-lg font-bold text-primary dark:text-primary">{tc(previewInvoice.total)}</span>
                     </div>
                     <Separator className="dark:bg-gray-700" />
                     <div className="flex justify-between text-sm">
@@ -2166,7 +2166,7 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
               : 'Fill in the fields to create a new invoice'))}
         action={
           <div className="flex items-center gap-2">
-            <Badge className="text-xs gap-1 bg-[#0d9488]/10 text-[#0d9488] border border-[#0d9488]/20 lg:bg-white/15 lg:text-white lg:border-white/20">
+            <Badge className="text-xs gap-1 bg-primary/10 text-primary border border-primary/20 lg:bg-white/15 lg:text-white lg:border-white/20">
               {createMode === 'credit-note' ? <FileMinus className="h-3 w-3" /> : <FileText className="h-3 w-3" />}
               {nextInvoiceNumber}
             </Badge>
@@ -2322,7 +2322,7 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
         <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5">
           <CardHeader className="pb-4">
             <CardTitle className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#14b8a6] to-[#0d9488] flex items-center justify-center shrink-0">
+              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#14b8a6] to-primary flex items-center justify-center shrink-0">
                 <Users className="h-4 w-4 text-white" />
               </div>
               {language === 'da' ? 'Kundeoplysninger' : 'Customer Information'}
@@ -2922,7 +2922,7 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
               <Separator className="dark:bg-gray-700" />
               <div className="flex justify-between">
                 <span className="text-lg font-bold text-gray-900 dark:text-white">{t('grandTotal')}</span>
-                <span className="text-lg font-bold text-[#0d9488] dark:text-[#2dd4bf]">{tc(calculatedTotals.total)}</span>
+                <span className="text-lg font-bold text-primary dark:text-primary">{tc(calculatedTotals.total)}</span>
               </div>
             </div>
           </div>
@@ -2981,7 +2981,7 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
                   onClick={handleGenerateInvoice}
                   disabled={isSubmitting}
                   size="sm"
-                  className="bg-[#14b8a6] hover:bg-[#0d9488] text-white font-medium gap-2"
+                  className="bg-[#14b8a6] hover:bg-primary text-white font-medium gap-2"
                 >
                   {isSubmitting ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -3017,7 +3017,7 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
                     }
                   });
                 }}
-                className="bg-[#0d9488] hover:bg-[#0f766e] text-white border border-[#0d9488] lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm gap-2"
+                className="bg-primary hover:bg-[#0f766e] text-white border border-primary lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm gap-2"
               >
                 <Plus className="h-4 w-4" />
                 {t('createInvoice')}
@@ -3032,7 +3032,7 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
                     }
                   });
                 }}
-                className="bg-transparent text-[#0d9488] border border-[#0d9488]/40 hover:bg-[#0d9488] hover:text-white dark:text-[#2dd4bf] dark:border-[#2dd4bf]/40 dark:hover:bg-[#2dd4bf] dark:hover:text-[#0d9488] lg:text-white lg:border-white/40 lg:hover:bg-white/20 gap-2"
+                className="bg-transparent text-primary border border-primary/40 hover:bg-primary hover:text-white dark:text-primary dark:border-primary/40 dark:hover:bg-primary dark:hover:text-primary lg:text-white lg:border-white/40 lg:hover:bg-white/20 gap-2"
               >
                 <FileMinus className="h-4 w-4" />
                 {t('createCreditNote')}
@@ -3059,14 +3059,14 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
                 onClick={() => { setListTab(tab.id); setStatusFilter('all'); setSearchQuery(''); }}
                 className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 transition-colors duration-150 -mb-px ${
                   isActive
-                    ? 'border-[#0d9488] text-[#0d9488] dark:border-[#2dd4bf] dark:text-[#2dd4bf]'
+                    ? 'border-primary text-primary dark:border-primary dark:text-primary'
                     : 'border-transparent text-muted-foreground hover:text-foreground hover:border-border'
                 }`}
               >
                 {isDanish ? tab.labelDa : tab.labelEn}
                 <span className={`text-[10px] px-1.5 py-0.5 rounded-full tabular-nums ${
                   isActive
-                    ? 'bg-[#0d9488]/10 text-[#0d9488] dark:bg-[#2dd4bf]/10 dark:text-[#2dd4bf]'
+                    ? 'bg-primary/10 text-primary dark:bg-primary/10 dark:text-primary'
                     : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400'
                 }`}>
                   {tab.count}
@@ -3138,7 +3138,7 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
                     {statusFilterPills.find(p => p.value === statusFilter)?.label || t('allStatuses')}
                   </span>
                   {(searchQuery ? 1 : 0) + (statusFilter !== 'all' ? 1 : 0) > 0 && (
-                    <span className="inline-flex items-center justify-center min-w-[18px] h-4 px-1 rounded-full text-[10px] font-bold bg-[#0d9488] text-white">
+                    <span className="inline-flex items-center justify-center min-w-[18px] h-4 px-1 rounded-full text-[10px] font-bold bg-primary text-white">
                       {(searchQuery ? 1 : 0) + (statusFilter !== 'all' ? 1 : 0)}
                     </span>
                   )}
@@ -3153,7 +3153,7 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
                       onClick={() => setStatusFilter(pill.value)}
                       className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-md text-sm transition-colors cursor-pointer ${
                         statusFilter === pill.value
-                          ? 'bg-[#0d9488]/10 text-[#0d9488] dark:bg-[#2dd4bf]/10 dark:text-[#2dd4bf] font-medium'
+                          ? 'bg-primary/10 text-primary dark:bg-primary/10 dark:text-primary font-medium'
                           : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5'
                       }`}
                     >
@@ -3161,7 +3161,7 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
                       <span className={`
                         inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold
                         ${statusFilter === pill.value
-                          ? 'bg-[#0d9488]/20 text-[#0d9488] dark:bg-[#2dd4bf]/20 dark:text-[#2dd4bf]'
+                          ? 'bg-primary/20 text-primary dark:bg-primary/20 dark:text-primary'
                           : 'bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-500'
                         }
                       `}>
@@ -3208,8 +3208,8 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
                                 ? 'bg-sky-500 text-white shadow-sm shadow-sky-500/25'
                                 : pill.value === 'CANCELLED'
                                   ? 'bg-gray-400 text-white shadow-sm shadow-gray-400/25'
-                                  : 'bg-[#0d9488] text-white shadow-sm shadow-[#0d9488]/25'
-                        : 'bg-gray-100 text-gray-600 hover:bg-teal-50 hover:text-[#0d9488] dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-[#1a2e2b] dark:hover:text-[#5eead4]'
+                                  : 'bg-primary text-white shadow-sm shadow-primary/25'
+                        : 'bg-gray-100 text-gray-600 hover:bg-teal-50 hover:text-primary dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-[#1a2e2b] dark:hover:text-[#5eead4]'
                       }
                     `}
                   >
@@ -3217,7 +3217,7 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
                     <span className={`
                       inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold
                       ${statusFilter === pill.value
-                        ? 'bg-[#0d9488] text-white'
+                        ? 'bg-primary text-white'
                         : 'bg-gray-200 text-gray-500 dark:bg-gray-700 dark:text-gray-500'
                       }
                     `}>
@@ -3241,16 +3241,16 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
                   <div className="absolute bottom-1 left-4 w-28 h-20 rounded-lg bg-gray-150 dark:bg-gray-750 border border-gray-200 dark:border-gray-700 transform rotate-1" />
                   <div className="absolute bottom-2 left-6 w-28 h-20 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden">
                     <div className="p-2.5">
-                      <div className="w-12 h-1.5 rounded bg-[#0d9488]/30 mb-2" />
+                      <div className="w-12 h-1.5 rounded bg-primary/30 mb-2" />
                       <div className="w-16 h-1 rounded bg-gray-200 dark:bg-gray-700 mb-1.5" />
                       <div className="w-14 h-1 rounded bg-gray-200 dark:bg-gray-700 mb-1.5" />
                       <div className="w-full h-px bg-gray-100 dark:bg-gray-700 my-1.5" />
                       <div className="flex justify-end">
-                        <div className="w-8 h-1.5 rounded bg-[#0d9488]/40" />
+                        <div className="w-8 h-1.5 rounded bg-primary/40" />
                       </div>
                     </div>
                   </div>
-                  <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-gradient-to-br from-[#0d9488] to-[#2dd4bf] flex items-center justify-center shadow-lg">
+                  <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-gradient-to-br from-primary to-primary flex items-center justify-center shadow-lg">
                     <Plus className="h-4 w-4 text-white" />
                   </div>
                 </div>
@@ -3279,13 +3279,13 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
                         }
                       });
                     }}
-                    className="bg-[#0d9488] hover:bg-[#0d9488]/90 text-white gap-2 shadow-md shadow-[#0d9488]/25"
+                    className="bg-primary hover:bg-primary/90 text-white gap-2 shadow-md shadow-primary/25"
                   >
                     <Plus className="h-4 w-4" />
                     {language === 'da' ? 'Opret første faktura' : 'Create First Invoice'}
                   </Button>
                 ) : (searchQuery || statusFilter !== 'all') ? (
-                  <Button variant="outline" onClick={clearFilters} className="gap-2 text-[#0d9488]">
+                  <Button variant="outline" onClick={clearFilters} className="gap-2 text-primary">
                     <X className="h-4 w-4" />
                     {t('clearFilters')}
                   </Button>
@@ -3316,7 +3316,7 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
                 {/* Row 1: Invoice number + status badge + actions menu */}
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className={`font-mono font-semibold text-sm text-[#0d9488] dark:text-[#2dd4bf] ${isCancelled ? 'line-through' : ''}`}>
+                    <span className={`font-mono font-semibold text-sm text-primary dark:text-primary ${isCancelled ? 'line-through' : ''}`}>
                       {invoice.invoiceNumber}
                     </span>
                     {invoice.documentType === 'CREDIT_NOTE' && (
@@ -3334,7 +3334,7 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="h-8 w-8 p-0 text-gray-400 hover:text-[#0d9488]"
+                          className="h-8 w-8 p-0 text-gray-400 hover:text-primary"
                         >
                           <MoreHorizontal className="h-4 w-4" />
                         </Button>
@@ -3420,7 +3420,7 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
                     variant="ghost"
                     size="sm"
                     onClick={() => setPreviewInvoice(invoice)}
-                    className="h-7 px-2 text-xs text-gray-500 hover:text-[#0d9488] gap-1"
+                    className="h-7 px-2 text-xs text-gray-500 hover:text-primary gap-1"
                   >
                     <Eye className="h-3.5 w-3.5" />
                     {language === 'da' ? 'Vis' : 'View'}
@@ -3430,7 +3430,7 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
                       variant="ghost"
                       size="sm"
                       onClick={() => handleEditDraft(invoice)}
-                      className="h-7 px-2 text-xs text-gray-500 hover:text-[#0d9488] gap-1"
+                      className="h-7 px-2 text-xs text-gray-500 hover:text-primary gap-1"
                     >
                       <Pencil className="h-3.5 w-3.5" />
                       {language === 'da' ? 'Rediger' : 'Edit'}
@@ -3441,7 +3441,7 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
                       variant="ghost"
                       size="sm"
                       onClick={() => setSendDialogInvoice(invoice)}
-                      className="h-7 px-2 text-xs text-gray-500 hover:text-[#0d9488] gap-1"
+                      className="h-7 px-2 text-xs text-gray-500 hover:text-primary gap-1"
                     >
                       <Send className="h-3.5 w-3.5" />
                       {invoice.status === 'DRAFT' ? (language === 'da' ? 'Send' : 'Send') : (language === 'da' ? 'Send igen' : 'Resend')}
@@ -3452,7 +3452,7 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
                     size="sm"
                     onClick={() => handleDownloadPDF(invoice)}
                     disabled={downloadingInvoiceId === invoice.id}
-                    className="h-7 px-2 text-xs text-gray-500 hover:text-[#0d9488] gap-1"
+                    className="h-7 px-2 text-xs text-gray-500 hover:text-primary gap-1"
                   >
                     {downloadingInvoiceId === invoice.id ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -3465,7 +3465,7 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
                     variant="ghost"
                     size="sm"
                     onClick={() => handlePrintInvoice(invoice)}
-                    className="h-7 px-2 text-xs text-gray-500 hover:text-[#0d9488] gap-1"
+                    className="h-7 px-2 text-xs text-gray-500 hover:text-primary gap-1"
                   >
                     <Printer className="h-3.5 w-3.5" />
                     {language === 'da' ? 'Print' : 'Print'}
@@ -3492,17 +3492,17 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
                 <div className="absolute bottom-1 left-4 w-28 h-20 rounded-lg bg-gray-150 dark:bg-gray-750 border border-gray-200 dark:border-gray-700 transform rotate-1" />
                 <div className="absolute bottom-2 left-6 w-28 h-20 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden">
                   <div className="p-2.5">
-                    <div className="w-12 h-1.5 rounded bg-[#0d9488]/30 mb-2" />
+                    <div className="w-12 h-1.5 rounded bg-primary/30 mb-2" />
                     <div className="w-16 h-1 rounded bg-gray-200 dark:bg-gray-700 mb-1.5" />
                     <div className="w-14 h-1 rounded bg-gray-200 dark:bg-gray-700 mb-1.5" />
                     <div className="w-full h-px bg-gray-100 dark:bg-gray-700 my-1.5" />
                     <div className="flex justify-end">
-                      <div className="w-8 h-1.5 rounded bg-[#0d9488]/40" />
+                      <div className="w-8 h-1.5 rounded bg-primary/40" />
                     </div>
                   </div>
                 </div>
                 {/* Accent circle */}
-                <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-gradient-to-br from-[#0d9488] to-[#2dd4bf] flex items-center justify-center shadow-lg">
+                <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-gradient-to-br from-primary to-primary flex items-center justify-center shadow-lg">
                   <Plus className="h-4 w-4 text-white" />
                 </div>
               </div>
@@ -3531,13 +3531,13 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
                       }
                     });
                   }}
-                  className="bg-[#0d9488] hover:bg-[#0d9488]/90 text-white gap-2 shadow-md shadow-[#0d9488]/25"
+                  className="bg-primary hover:bg-primary/90 text-white gap-2 shadow-md shadow-primary/25"
                 >
                   <Plus className="h-4 w-4" />
                   {language === 'da' ? 'Opret første faktura' : 'Create First Invoice'}
                 </Button>
               ) : (searchQuery || statusFilter !== 'all') ? (
-                <Button variant="outline" onClick={clearFilters} className="gap-2 text-[#0d9488]">
+                <Button variant="outline" onClick={clearFilters} className="gap-2 text-primary">
                   <X className="h-4 w-4" />
                   {t('clearFilters')}
                 </Button>
@@ -3572,7 +3572,7 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
                         title={outsideProject ? (language === 'da' ? 'Tilhører ikke det aktive projekt' : 'Does not belong to the active project') : isCancelled ? (language === 'da' ? 'Annulleret' : 'Cancelled') : undefined}
                         onClick={() => setPreviewInvoice(invoice)}
                       >
-                        <TableCell className={`font-mono font-semibold text-[#0d9488] dark:text-[#2dd4bf] whitespace-nowrap ${isCancelled ? 'line-through' : ''}`}>
+                        <TableCell className={`font-mono font-semibold text-primary dark:text-primary whitespace-nowrap ${isCancelled ? 'line-through' : ''}`}>
                           <span className="flex items-center gap-1.5">
                             {invoice.invoiceNumber}
                             {invoice.documentType === 'CREDIT_NOTE' && (
@@ -3826,7 +3826,7 @@ export function InvoicesPage({ user, initialView, onInitialViewConsumed }: Invoi
                         variant="outline"
                         className="w-full justify-start text-left font-normal h-10"
                       >
-                        <CalendarDays className="h-4 w-4 mr-2 text-[#0d9488]" />
+                        <CalendarDays className="h-4 w-4 mr-2 text-primary" />
                         {markPaidDate
                           ? format(markPaidDate, DK_DATE_SHORT, { locale: isDanish ? da : enGB })
                           : (language === 'da' ? 'Vælg dato' : 'Pick a date')}

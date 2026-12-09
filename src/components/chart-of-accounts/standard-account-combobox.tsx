@@ -74,7 +74,7 @@ const TYPE_STYLES: Record<StandardAccountType, TypeStyle> = {
   EQUITY: {
     labelDa: 'Egenkapital',
     labelEn: 'Equity',
-    badgeClass: 'bg-[#0d9488]/10 text-[#0d9488] dark:bg-[#2dd4bf]/15 dark:text-[#2dd4bf]',
+    badgeClass: 'bg-primary/10 text-primary dark:bg-primary/15 dark:text-primary',
   },
   FINANCIAL: {
     labelDa: 'Finansielt',

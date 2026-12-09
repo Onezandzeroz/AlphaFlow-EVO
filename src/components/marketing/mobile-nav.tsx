@@ -32,7 +32,7 @@ export function MobileNav() {
         <button
           type="button"
           aria-label="Åbn menu"
-          className="lg:hidden flex items-center justify-center h-10 w-10 rounded-xl bg-white/70 hover:bg-white border border-[#e2e8e6]/80 hover:border-[#0d9488]/30 text-gray-600 hover:text-[#0d9488] transition-all duration-150 shadow-sm hover:shadow-md cursor-pointer"
+          className="lg:hidden flex items-center justify-center h-10 w-10 rounded-xl bg-white/70 hover:bg-white border border-[#e2e8e6]/80 hover:border-primary/30 text-gray-600 hover:text-primary transition-all duration-150 shadow-sm hover:shadow-md cursor-pointer"
         >
           <Menu className="h-5 w-5" />
         </button>
@@ -62,7 +62,7 @@ export function MobileNav() {
               type="button"
               aria-label="Luk menu"
               onClick={() => setOpen(false)}
-              className="flex items-center justify-center h-9 w-9 rounded-xl hover:bg-[#f0fdf9] text-gray-500 hover:text-[#0d9488] transition-colors cursor-pointer"
+              className="flex items-center justify-center h-9 w-9 rounded-xl hover:bg-[#f0fdf9] text-gray-500 hover:text-primary transition-colors cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
@@ -76,7 +76,7 @@ export function MobileNav() {
                   <Link
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className="flex items-center justify-between px-4 py-3 rounded-xl text-[15px] font-medium text-gray-700 hover:text-[#0d9488] hover:bg-[#f0fdf9] transition-all duration-150"
+                    className="flex items-center justify-between px-4 py-3 rounded-xl text-[15px] font-medium text-gray-700 hover:text-primary hover:bg-[#f0fdf9] transition-all duration-150"
                   >
                     {link.label}
                     <ArrowRight className="h-4 w-4 text-gray-400" />

@@ -210,7 +210,7 @@ function PaymentResultOverlayComponent({
             {/* ── LEFT PANEL (40%) — hero / brand side ── */}
             {/* Gradient with 85% opacity so the dark overlay behind shows through */}
             <div className="relative w-[40%] flex flex-col justify-between p-8 sm:p-12 overflow-hidden
-              bg-gradient-to-br from-[#0d9488]/85 via-[#0f766e]/85 to-[#134e4a]/85">
+              bg-gradient-to-br from-primary/85 via-[#0f766e]/85 to-[#134e4a]/85">
               {/* Radial glow */}
               <div className="absolute inset-0 opacity-30 pointer-events-none
                 bg-[radial-gradient(circle_at_top_right,rgba(45,212,191,0.7),transparent_55%)]" />
@@ -235,7 +235,7 @@ function PaymentResultOverlayComponent({
                 <h3 className="text-5xl sm:text-7xl font-black text-white tracking-tight leading-[0.95]">
                   AlphaFlow
                 </h3>
-                <p className="mt-2 text-3xl sm:text-5xl font-bold text-[#2dd4bf] tracking-tight">
+                <p className="mt-2 text-3xl sm:text-5xl font-bold text-primary tracking-tight">
                   {planName}
                 </p>
                 {planTagline && (
@@ -270,7 +270,7 @@ function PaymentResultOverlayComponent({
             <div className="relative w-[60%] flex flex-col justify-between p-8 sm:p-12">
               {/* Top: headline message */}
               <div>
-                <p className="text-[#2dd4bf] text-xs sm:text-sm font-bold uppercase tracking-[0.25em] mb-3">
+                <p className="text-primary text-xs sm:text-sm font-bold uppercase tracking-[0.25em] mb-3">
                   {isDa ? 'Du er nu i gang' : "You're all set"}
                 </p>
                 <h4 className="text-2xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
@@ -296,8 +296,8 @@ function PaymentResultOverlayComponent({
                         px-4 sm:px-5 py-2.5 sm:py-3"
                     >
                       <div className="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-lg
-                        bg-[#0d9488]/20 border border-[#0d9488]/30 shrink-0">
-                        <Check className="h-4 w-4 sm:h-5 sm:w-5 text-[#2dd4bf]" />
+                        bg-primary/20 border border-primary/30 shrink-0">
+                        <Check className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
                       </div>
                       <span className="text-white/85 text-sm sm:text-base font-medium leading-snug">
                         {isDa ? feat.da : feat.en}
@@ -309,7 +309,7 @@ function PaymentResultOverlayComponent({
 
               {/* Bottom: celebratory footer */}
               <div className="flex items-center gap-3 pt-4 border-t border-white/[0.08]">
-                <PartyPopper className="h-5 w-5 sm:h-6 sm:w-6 text-[#2dd4bf] shrink-0" />
+                <PartyPopper className="h-5 w-5 sm:h-6 sm:w-6 text-primary shrink-0" />
                 <p className="text-white/50 text-sm sm:text-base">
                   {isDa
                     ? 'God arbejdslyst! Vi er her, hvis du har spørgsmål.'

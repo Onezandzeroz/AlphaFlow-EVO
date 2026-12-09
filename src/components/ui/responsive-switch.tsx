@@ -39,7 +39,7 @@ function ResponsiveSwitch({
           inline-flex shrink-0 items-center rounded-full
           transition-colors duration-200 cursor-pointer
           ${disabled ? "opacity-50 cursor-not-allowed" : ""}
-          ${checked ? "bg-[#0d9488]" : "bg-gray-300 dark:bg-gray-600"}
+          ${checked ? "bg-primary" : "bg-gray-300 dark:bg-gray-600"}
           ${className || ""}
         `}
         style={{ width: 32, height: 18.4, padding: 0 }}

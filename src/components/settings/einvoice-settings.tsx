@@ -984,7 +984,7 @@ export function EInvoiceSettings({ user }: EInvoiceSettingsProps) {
                         onClick={handleCreateSproomChild}
                         disabled={isCreatingSproomChild}
                         size="lg"
-                        className="w-full h-14 text-base bg-gradient-to-r from-primary to-[#14b8a6] hover:from-[#0f766e] hover:to-[#0d9488] text-white gap-3 font-semibold transition-all shadow-md hover:shadow-lg hover:scale-[1.01]"
+                        className="w-full h-14 text-base bg-gradient-to-r from-primary to-[#14b8a6] hover:from-[#0f766e] hover:to-primary text-white gap-3 font-semibold transition-all shadow-md hover:shadow-lg hover:scale-[1.01]"
                       >
                         {isCreatingSproomChild ? (
                           <Loader2 className="h-5 w-5 animate-spin" />

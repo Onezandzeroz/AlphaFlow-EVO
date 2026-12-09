@@ -265,8 +265,8 @@ function PlanCard({
         ${isActiveMobile
           ? 'text-[#f59e0b]'
           : isFree
-            ? 'text-[#2dd4bf]/70'
-            : 'text-[#2dd4bf]'
+            ? 'text-primary/70'
+            : 'text-primary'
         }
       `}>
         {plan.name}
@@ -291,9 +291,9 @@ function PlanCard({
           OR nothing (Månedlig). */}
       <div className={`${isMobile ? 'mt-2 h-7' : 'mt-1.5 sm:mt-2 h-[22px] sm:h-[26px]'} flex items-center justify-center`}>
         {isFree ? (
-          <div className="inline-flex items-center justify-center gap-1.5 mx-auto px-3 py-1 rounded-full bg-[#0d9488]/20 border border-[#0d9488]/30">
-            <Gift className={`text-[#2dd4bf] ${isMobile ? 'h-3.5 w-3.5' : 'h-3 w-3 sm:h-3.5 sm:w-3.5'}`} />
-            <span className={`font-semibold text-[#2dd4bf] tracking-wide leading-tight ${isMobile ? 'text-[10px]' : 'text-[9px] sm:text-[10px]'}`}>
+          <div className="inline-flex items-center justify-center gap-1.5 mx-auto px-3 py-1 rounded-full bg-primary/20 border border-primary/30">
+            <Gift className={`text-primary ${isMobile ? 'h-3.5 w-3.5' : 'h-3 w-3 sm:h-3.5 sm:w-3.5'}`} />
+            <span className={`font-semibold text-primary tracking-wide leading-tight ${isMobile ? 'text-[10px]' : 'text-[9px] sm:text-[10px]'}`}>
               {t('GRATIS · FULD ADGANG', 'FREE · FULL ACCESS')}
             </span>
           </div>
@@ -326,8 +326,8 @@ function PlanCard({
               ${isActiveMobile
                 ? 'text-[#f59e0b]/90'
                 : isFree
-                  ? 'text-[#2dd4bf]/60'
-                  : 'text-[#2dd4bf]/80'
+                  ? 'text-primary/60'
+                  : 'text-primary/80'
               }`}
             />
             <span className={`text-white/55 leading-snug ${isMobile ? 'text-xs' : 'text-[10px] sm:text-xs lg:text-sm'}`}>
@@ -357,8 +357,8 @@ function PlanCard({
           ${isCurrentPlan
             ? 'bg-white/10 text-white/50 border border-white/10 cursor-default'
             : isFree
-              ? 'bg-[#0d9488]/60 hover:bg-[#0d9488]/80 text-white/80 hover:text-white border border-[#0d9488]/30'
-              : 'bg-[#0d9488]/80 hover:bg-[#0d9488] text-white/90 hover:text-white border border-[#0d9488]/40'
+              ? 'bg-primary/60 hover:bg-primary/80 text-white/80 hover:text-white border border-primary/30'
+              : 'bg-primary/80 hover:bg-primary text-white/90 hover:text-white border border-primary/40'
           }
         `}
       >
@@ -408,7 +408,7 @@ function ActivePlanLabel({
     <div className="flex flex-col items-center gap-1.5 py-3">
       {/* Label row */}
       <p className="text-sm font-semibold text-white/90 tracking-wide">
-        {isFree && <Gift className="inline h-3.5 w-3.5 mr-1 -mt-0.5 text-[#2dd4bf]" />}
+        {isFree && <Gift className="inline h-3.5 w-3.5 mr-1 -mt-0.5 text-primary" />}
         {label}
       </p>
       {/* Sub-label */}
@@ -1259,8 +1259,8 @@ export function SubscriptionPlansPrompt() {
           />
 
           {/* Decorative glow orbs */}
-          <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-[#0d9488]/[0.06] blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-16 -left-16 w-56 h-56 rounded-full bg-[#2dd4bf]/[0.04] blur-3xl pointer-events-none" />
+          <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-primary/[0.06] blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-16 -left-16 w-56 h-56 rounded-full bg-primary/[0.04] blur-3xl pointer-events-none" />
           <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] rounded-full bg-[#f59e0b]/[0.025] blur-3xl pointer-events-none" />
 
           {/* ── Mobile drag handle ── */}
@@ -1332,11 +1332,11 @@ export function SubscriptionPlansPrompt() {
             {/* Mobile: stacked features */}
             <div className="sm:hidden space-y-2.5">
               <div className="flex items-center justify-center gap-2 text-white/35 text-xs">
-                <ShieldCheck className="h-4 w-4 text-[#2dd4bf]/70" />
+                <ShieldCheck className="h-4 w-4 text-primary/70" />
                 <span>{t('Fuld adgang', 'Full access')}</span>
               </div>
               <div className="flex items-center justify-center gap-2 text-white/35 text-xs">
-                <Zap className="h-4 w-4 text-[#2dd4bf]/70" />
+                <Zap className="h-4 w-4 text-primary/70" />
                 <span>{t('Ingen binding på prøve', 'No trial commitment')}</span>
               </div>
               <p className="text-white/25 text-[10px]">{t('Alle priser ekskl. 25% moms', 'All prices excl. 25% VAT')}</p>
@@ -1345,11 +1345,11 @@ export function SubscriptionPlansPrompt() {
             {/* Desktop: inline features row */}
             <div className="hidden sm:flex items-center justify-center gap-3 sm:gap-5 lg:gap-6 text-white/35 text-[10px] sm:text-xs lg:text-sm">
               <div className="flex items-center gap-1">
-                <ShieldCheck className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#2dd4bf]/70" />
+                <ShieldCheck className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-primary/70" />
                 <span>{t('Fuld adgang', 'Full access')}</span>
               </div>
               <div className="flex items-center gap-1">
-                <Zap className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#2dd4bf]/70" />
+                <Zap className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-primary/70" />
                 <span>{t('Ingen binding på prøve', 'No trial commitment')}</span>
               </div>
               <span className="text-white/15">·</span>
@@ -1405,7 +1405,7 @@ export function SubscriptionPlansPrompt() {
         >
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-white">
-              <FileText className="h-5 w-5 text-[#2dd4bf]" />
+              <FileText className="h-5 w-5 text-primary" />
               {language === 'da' ? 'Bekræft dit abonnement' : 'Confirm your subscription'}
             </DialogTitle>
             <DialogDescription className="text-white/50">
@@ -1429,7 +1429,7 @@ export function SubscriptionPlansPrompt() {
                     </p>
                   </div>
                   <div className="text-right shrink-0">
-                    <p className="font-bold text-[#2dd4bf]">
+                    <p className="font-bold text-primary">
                       {language === 'da' ? pendingPlan.priceDa : pendingPlan.priceEn}
                       <span className="text-[10px] text-white/30 font-normal ml-1">{t('ekscl. moms', 'excl. VAT')}</span>
                     </p>
@@ -1458,11 +1458,11 @@ export function SubscriptionPlansPrompt() {
               </div>
 
               {/* Agree to terms checkbox — dark theme */}
-              <label className="flex items-start gap-3 cursor-pointer group p-3 rounded-lg border border-white/[0.08] hover:border-[#2dd4bf]/30 bg-white/[0.02] transition-colors">
+              <label className="flex items-start gap-3 cursor-pointer group p-3 rounded-lg border border-white/[0.08] hover:border-primary/30 bg-white/[0.02] transition-colors">
                 <ResponsiveCheckbox
                   checked={agreedToTerms}
                   onCheckedChange={(checked) => setAgreedToTerms(checked === true)}
-                  className="h-[18px] w-[18px] mt-0.5 rounded-[5px] border-2 border-white/20 data-[state=checked]:bg-[#0d9488] data-[state=checked]:border-[#0d9488] data-[state=unchecked]:bg-white/5 data-[state=unchecked]:hover:border-[#2dd4bf]/50 transition-all duration-150"
+                  className="h-[18px] w-[18px] mt-0.5 rounded-[5px] border-2 border-white/20 data-[state=checked]:bg-primary data-[state=checked]:border-primary data-[state=unchecked]:bg-white/5 data-[state=unchecked]:hover:border-primary/50 transition-all duration-150"
                 />
                 <span className="text-sm text-white/70 leading-relaxed select-none">
                   {language === 'da' ? (
@@ -1472,7 +1472,7 @@ export function SubscriptionPlansPrompt() {
                         href={getTermsUrl()}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#2dd4bf] hover:text-[#0d9488] underline font-medium transition-colors"
+                        className="text-primary hover:text-primary underline font-medium transition-colors"
                       >
                         Forretningsbetingelserne
                       </a>{' '}
@@ -1486,7 +1486,7 @@ export function SubscriptionPlansPrompt() {
                         href={getTermsUrl()}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#2dd4bf] hover:text-[#0d9488] underline font-medium transition-colors"
+                        className="text-primary hover:text-primary underline font-medium transition-colors"
                       >
                         Terms of Service
                       </a>{' '}
@@ -1549,7 +1549,7 @@ export function SubscriptionPlansPrompt() {
             <Button
               onClick={() => pendingPlan && handleConfirmConsent(pendingPlan)}
               disabled={!agreedToTerms || !agreedToAutoRenewal || startingTrial}
-              className="bg-[#0d9488] hover:bg-[#0f766e] text-white shadow-lg shadow-[#0d9488]/20"
+              className="bg-primary hover:bg-[#0f766e] text-white shadow-lg shadow-primary/20"
             >
               {startingTrial ? (
                 <>

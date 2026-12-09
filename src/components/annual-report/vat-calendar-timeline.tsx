@@ -195,10 +195,10 @@ function getStatusStyle(status: PeriodStatus): {
     case 'open':
     default:
       return {
-        border: 'border-[#0d9488]/40 dark:border-[#2dd4bf]/30',
-        bg: 'bg-[#0d9488]/5 dark:bg-[#0d9488]/10',
-        text: 'text-[#0d9488] dark:text-[#2dd4bf]',
-        badge: 'bg-[#0d9488]/10 text-[#0d9488] dark:bg-[#2dd4bf]/15 dark:text-[#2dd4bf]',
+        border: 'border-primary/40 dark:border-primary/30',
+        bg: 'bg-primary/5 dark:bg-primary/10',
+        text: 'text-primary dark:text-primary',
+        badge: 'bg-primary/10 text-primary dark:bg-primary/15 dark:text-primary',
         icon: Calendar,
       };
   }
@@ -279,7 +279,7 @@ export function VatCalendarTimeline({
       <Card className="border-0 shadow-lg dark:border dark:border-white/5">
         <CardContent className="p-4">
           <div className="flex items-center gap-2 mb-3">
-            <Calendar className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+            <Calendar className="h-4 w-4 text-primary dark:text-primary" />
             <span className="text-sm font-medium">
               {language === 'da' ? 'Momsangivelses-kalender' : 'VAT Reporting Calendar'}
             </span>
@@ -312,7 +312,7 @@ export function VatCalendarTimeline({
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div className="flex items-center gap-2">
-            <Calendar className="h-4 w-4 text-[#0d9488] dark:text-[#2dd4bf]" />
+            <Calendar className="h-4 w-4 text-primary dark:text-primary" />
             <span className="text-sm font-medium">
               {language === 'da' ? 'Momsangivelses-kalender' : 'VAT Reporting Calendar'}
             </span>
@@ -330,7 +330,7 @@ export function VatCalendarTimeline({
               </span>
               <div className="w-24 h-2 bg-gray-200 dark:bg-white/10 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-[#0d9488] dark:bg-[#2dd4bf] transition-all"
+                  className="h-full bg-primary dark:bg-primary transition-all"
                   style={{ width: `${(submittedCount / totalPeriods) * 100}%` }}
                 />
               </div>
@@ -374,7 +374,7 @@ export function VatCalendarTimeline({
                     relative text-left p-3 rounded-lg border-2 transition-all
                     ${style.border} ${style.bg}
                     hover:shadow-md hover:scale-[1.02] cursor-pointer
-                    ${isSelected ? 'ring-2 ring-offset-1 ring-[#0d9488] dark:ring-[#2dd4bf] dark:ring-offset-[#1a1f1e]' : ''}
+                    ${isSelected ? 'ring-2 ring-offset-1 ring-primary dark:ring-primary dark:ring-offset-[#1a1f1e]' : ''}
                   `}
                 >
                   {/* Period label + status badge */}
@@ -406,7 +406,7 @@ export function VatCalendarTimeline({
                   {/* Selected indicator */}
                   {isSelected && (
                     <div className="absolute top-1 right-1">
-                      <ChevronRight className="h-3 w-3 text-[#0d9488] dark:text-[#2dd4bf]" />
+                      <ChevronRight className="h-3 w-3 text-primary dark:text-primary" />
                     </div>
                   )}
                 </button>

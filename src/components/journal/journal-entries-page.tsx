@@ -1024,7 +1024,7 @@ export function JournalEntriesPage({ user }: JournalEntriesPageProps) {
         action={
           <Button
             onClick={openNewDialog}
-            className="bg-[#0d9488] hover:bg-[#0f766e] text-white border border-[#0d9488] font-medium gap-2 transition-all lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm"
+            className="bg-primary hover:bg-[#0f766e] text-white border border-primary font-medium gap-2 transition-all lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm"
           >
             <Plus className="h-4 w-4" />
             {isDanish ? 'Ny postering' : 'New Entry'}
@@ -1039,10 +1039,10 @@ export function JournalEntriesPage({ user }: JournalEntriesPageProps) {
         <Card className="stat-card">
           <CardContent className="p-2.5 sm:p-4">
             <div className="flex items-center justify-between">
-              <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-full bg-[#0d9488]/10 flex items-center justify-center">
-                <BookOpen className="h-4 w-4 sm:h-5 sm:w-5 text-[#0d9488] dark:text-[#2dd4bf]" />
+              <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-full bg-primary/10 flex items-center justify-center">
+                <BookOpen className="h-4 w-4 sm:h-5 sm:w-5 text-primary dark:text-primary" />
               </div>
-              <Badge className="bg-[#0d9488]/10 text-[#0d9488] dark:bg-[#0d9488]/20 dark:text-[#2dd4bf] text-[10px] sm:text-xs">
+              <Badge className="bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary text-[10px] sm:text-xs">
                 {stats.total}
               </Badge>
             </div>
@@ -1211,7 +1211,7 @@ export function JournalEntriesPage({ user }: JournalEntriesPageProps) {
               <Button
                 variant="link"
                 onClick={() => fetchEntries()}
-                className="text-[#0d9488] mt-2"
+                className="text-primary mt-2"
               >
                 <RotateCcw className="h-4 w-4 mr-1" />
                 {isDanish ? 'Prøv igen' : 'Try Again'}
@@ -1221,7 +1221,7 @@ export function JournalEntriesPage({ user }: JournalEntriesPageProps) {
             <div className="empty-state-container">
               <div className="empty-state-illustration">
                 <div className="empty-state-icon h-16 w-16 rounded-2xl flex items-center justify-center">
-                  <BookOpen className="h-8 w-8 text-[#0d9488] dark:text-[#2dd4bf]" />
+                  <BookOpen className="h-8 w-8 text-primary dark:text-primary" />
                 </div>
               </div>
               <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">
@@ -1239,7 +1239,7 @@ export function JournalEntriesPage({ user }: JournalEntriesPageProps) {
               {!hasActiveFilters && (
                 <Button
                   onClick={openNewDialog}
-                  className="bg-[#0d9488] hover:bg-[#0d9488]/90 text-white gap-2"
+                  className="bg-primary hover:bg-primary/90 text-white gap-2"
                 >
                   <Plus className="h-4 w-4" />
                   {isDanish ? 'Opret første postering' : 'Create First Entry'}
@@ -1791,8 +1791,8 @@ export function JournalEntriesPage({ user }: JournalEntriesPageProps) {
           <DialogHeader>
             <DialogTitle className="dark:text-white flex items-center justify-between gap-2 text-xl">
               <div className="flex items-center gap-2">
-                <div className="h-9 w-9 rounded-xl bg-[#0d9488]/10 flex items-center justify-center shrink-0">
-                  <FileText className="h-5 w-5 text-[#0d9488] dark:text-[#2dd4bf]" />
+                <div className="h-9 w-9 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                  <FileText className="h-5 w-5 text-primary dark:text-primary" />
                 </div>
                 {editingEntry
                   ? (isDanish ? 'Rediger journalpost' : 'Edit Journal Entry')
@@ -1947,7 +1947,7 @@ export function JournalEntriesPage({ user }: JournalEntriesPageProps) {
                   <div className="space-y-1.5">
                     <Label className="text-sm font-medium text-gray-700 dark:text-gray-300">
                       {isDanish ? 'Kurs' : 'Exchange rate'} ({formCurrency} → DKK)
-                      {rateLoading && <Loader2 className="inline h-3 w-3 ml-1.5 animate-spin text-[#0d9488]" />}
+                      {rateLoading && <Loader2 className="inline h-3 w-3 ml-1.5 animate-spin text-primary" />}
                     </Label>
                     <Input
                       type="number"
@@ -1993,7 +1993,7 @@ export function JournalEntriesPage({ user }: JournalEntriesPageProps) {
               {/* Lines Header */}
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <ArrowRightLeft className="h-4 w-4 text-[#0d9488]" />
+                  <ArrowRightLeft className="h-4 w-4 text-primary" />
                   <span className="text-sm font-semibold text-gray-900 dark:text-white">
                     {isDanish ? 'Posteringslinjer' : 'Entry Lines'}
                   </span>
@@ -2006,7 +2006,7 @@ export function JournalEntriesPage({ user }: JournalEntriesPageProps) {
                   variant="outline"
                   size="sm"
                   onClick={addLine}
-                  className="gap-1 text-[#0d9488] border-[#0d9488]/20 hover:bg-[#0d9488]/5 dark:border-[#0d9488]/30 dark:text-[#2dd4bf]"
+                  className="gap-1 text-primary border-primary/20 hover:bg-primary/5 dark:border-primary/30 dark:text-primary"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   {isDanish ? 'Tilføj linje' : 'Add Line'}
@@ -2014,8 +2014,8 @@ export function JournalEntriesPage({ user }: JournalEntriesPageProps) {
               </div>
 
               {/* Double-entry info box */}
-              <div className="flex items-start gap-2 text-xs text-gray-500 dark:text-gray-400 bg-[#0d9488]/5 dark:bg-[#0d9488]/10 rounded-lg p-2.5 border border-[#0d9488]/10 dark:border-[#0d9488]/20">
-                <Info className="h-3.5 w-3.5 shrink-0 mt-0.5 text-[#0d9488] dark:text-[#2dd4bf]" />
+              <div className="flex items-start gap-2 text-xs text-gray-500 dark:text-gray-400 bg-primary/5 dark:bg-primary/10 rounded-lg p-2.5 border border-primary/10 dark:border-primary/20">
+                <Info className="h-3.5 w-3.5 shrink-0 mt-0.5 text-primary dark:text-primary" />
                 <p>
                   {isDanish
                     ? 'Hver linje skal have enten debet eller kredit (ikke begge). Mindst to linjer er påkrævet, og total debet skal være lig med total kredit.'
@@ -2270,7 +2270,7 @@ export function JournalEntriesPage({ user }: JournalEntriesPageProps) {
             <Button
               onClick={() => handleSubmit(false)}
               disabled={!canSubmit || dialogLoading}
-              className="bg-[#0d9488] hover:bg-[#0d9488]/90 text-white gap-1"
+              className="bg-primary hover:bg-primary/90 text-white gap-1"
             >
               {dialogLoading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

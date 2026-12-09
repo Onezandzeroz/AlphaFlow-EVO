@@ -352,7 +352,7 @@ export function AccordionNav({ currentView, onViewChange }: AccordionNavProps) {
                       '[&[data-state=open]>svg]:rotate-180',
                       'hover:bg-[#f0fdf9] dark:hover:bg-[#1a2e2b]',
                       isExpanded
-                        ? 'text-[#0d9488] dark:text-[#2dd4bf]'
+                        ? 'text-primary dark:text-primary'
                         : 'text-slate-600 dark:text-gray-400'
                     )}
                   >
@@ -361,9 +361,9 @@ export function AccordionNav({ currentView, onViewChange }: AccordionNavProps) {
                         className={cn(
                           'h-4 w-4 shrink-0 transition-colors duration-200',
                           isExpanded
-                            ? 'text-[#0d9488] dark:text-[#2dd4bf]'
+                            ? 'text-primary dark:text-primary'
                             : isActive
-                              ? 'text-[#0d9488]'
+                              ? 'text-primary'
                               : 'text-gray-400 dark:text-gray-500'
                         )}
                       />
@@ -399,7 +399,7 @@ export function AccordionNav({ currentView, onViewChange }: AccordionNavProps) {
                             className={cn(
                               'w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 group relative hover-lift',
                               isItemActive
-                                ? 'bg-[#0d9488] text-white shadow-sm sidebar-nav-item-active-glow'
+                                ? 'bg-primary text-white shadow-sm sidebar-nav-item-active-glow'
                                 : 'text-slate-600 dark:text-gray-300 hover:bg-[#f0fdf9] dark:hover:bg-[#1a2e2b] hover:text-[#1a1d1c] dark:hover:text-white',
                               // Grayed-out in project mode: dim + no-pointer
                               isGrayedInProjectMode && 'opacity-40 cursor-not-allowed hover:bg-transparent dark:hover:bg-transparent hover:text-slate-600 dark:hover:text-gray-300',
@@ -410,7 +410,7 @@ export function AccordionNav({ currentView, onViewChange }: AccordionNavProps) {
                                 'h-5 w-5 shrink-0 transition-colors duration-200',
                                 isItemActive
                                   ? 'text-white'
-                                  : 'text-gray-400 dark:text-gray-500 group-hover:text-[#0d9488] dark:group-hover:text-[#2dd4bf]'
+                                  : 'text-gray-400 dark:text-gray-500 group-hover:text-primary dark:group-hover:text-primary'
                               )}
                             />
                             <span className="truncate sidebar-label">{itemName}</span>
@@ -418,7 +418,7 @@ export function AccordionNav({ currentView, onViewChange }: AccordionNavProps) {
                               <span className={cn(
                                 'ml-auto text-[10px] font-bold rounded-full min-w-[18px] h-[18px] flex items-center justify-center px-1.5',
                                 isItemActive
-                                  ? 'bg-white text-[#0d9488]'
+                                  ? 'bg-white text-primary'
                                   : 'bg-red-500 text-white'
                               )}>
                                 {unreadEInvoiceCount > 99 ? '99+' : unreadEInvoiceCount}

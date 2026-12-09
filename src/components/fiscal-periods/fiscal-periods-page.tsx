@@ -331,7 +331,7 @@ export function FiscalPeriodsPage({ user }: FiscalPeriodsPageProps) {
         <Button
           onClick={() => guardWriteAccess(isDanish ? 'Opret regnskabsår' : 'Create fiscal year', handleCreateYear)}
           disabled={isCreatingYear || yearSummary.total === 12}
-          className="w-full sm:w-auto bg-primary hover:bg-[#0f766e] text-white font-medium gap-2 shadow-lg shadow-[#0d9488]/20 transition-all"
+          className="w-full sm:w-auto bg-primary hover:bg-[#0f766e] text-white font-medium gap-2 shadow-lg shadow-primary/20 transition-all"
         >
           {isCreatingYear ? (
             <Loader2 className="h-4 w-4 animate-spin" />
@@ -540,7 +540,7 @@ export function FiscalPeriodsPage({ user }: FiscalPeriodsPageProps) {
               <Button
                 onClick={() => guardWriteAccess(isDanish ? 'Opret regnskabsår' : 'Create fiscal year', handleCreateYear)}
                 disabled={isCreatingYear}
-                className="bg-primary hover:bg-[#0f766e] text-white font-medium gap-2 shadow-lg shadow-[#0d9488]/20"
+                className="bg-primary hover:bg-[#0f766e] text-white font-medium gap-2 shadow-lg shadow-primary/20"
               >
                 {isCreatingYear ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -598,7 +598,7 @@ export function FiscalPeriodsPage({ user }: FiscalPeriodsPageProps) {
                     key={period.id}
                     className={`relative rounded-xl border p-4 transition-all ${
                       isCurrentMonth
-                        ? 'border-primary/40 dark:border-primary/50 bg-primary/5 dark:bg-primary/10 shadow-md shadow-[#0d9488]/10'
+                        ? 'border-primary/40 dark:border-primary/50 bg-primary/5 dark:bg-primary/10 shadow-md shadow-primary/10'
                         : isLocked
                           ? 'border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-white/5'
                           : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-white/[0.02] hover:border-gray-300 dark:hover:border-white/15'

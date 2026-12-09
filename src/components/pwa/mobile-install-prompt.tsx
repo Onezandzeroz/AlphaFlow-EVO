@@ -89,7 +89,7 @@ export function MobileInstallPrompt() {
 
         {/* Content */}
         <div className="flex items-start gap-3">
-          <div className="shrink-0 h-10 w-10 rounded-xl bg-gradient-to-br from-[#0d9488] to-[#2dd4bf] flex items-center justify-center shadow-sm">
+          <div className="shrink-0 h-10 w-10 rounded-xl bg-gradient-to-br from-primary to-primary flex items-center justify-center shadow-sm">
             <Smartphone className="h-5 w-5 text-white" />
           </div>
 
@@ -138,7 +138,7 @@ export function MobileInstallPrompt() {
             {(showInstall && platform === 'android') && (
               <button
                 onClick={handleInstallClick}
-                className="mt-3 w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-[#0d9488] hover:bg-[#0f766e] text-white transition-colors shadow-sm active:scale-[0.98]"
+                className="mt-3 w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-primary hover:bg-[#0f766e] text-white transition-colors shadow-sm active:scale-[0.98]"
               >
                 <Download className="h-4 w-4" />
                 {t('installAppPwa')}
