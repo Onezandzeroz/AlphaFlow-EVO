@@ -270,7 +270,7 @@ Status legend: `—` not started · `🔧` in progress · `✅` done (with date)
 | 5.2 | Invoices + E-faktura | ✅ | ✅ | ✅ dialog header + a11y (d77373d) | ✅ | ✅ | ✅ list smoke (demo read-only limits dialog interaction test) | ✅ | ✅ 2026-12-09 |
 | 5.3 | Transactions + form | ✅ | ✅ | ✅ a11y labels + token hovers | ✅ | ✅ | ✅ captures | — | ✅ 2026-12-09 |
 | 5.4 | Journal | ✅ | ✅ | ✅ a11y labels + tokens | ✅ | ✅ | ✅ captures | — | ✅ 2026-12-09 |
-| 5.5 | Bank reconciliation | — | — | — | — | — | — | — | — |
+| 5.5 | Bank reconciliation | ✅ | ✅ | ✅ ~79 teal hexes → tokens | ✅ | ✅ | ✅ captures | — | ✅ 2026-12-09 |
 | 5.6 | Reports + sub-reports | — | — | — | — | — | — | — | — |
 | 5.7 | Chart of accounts | — | — | — | — | — | — | — | — |
 | 5.8 | Ledger/periods/recurring | — | — | — | — | — | — | — | — |
@@ -306,6 +306,7 @@ Status legend: `—` not started · `🔧` in progress · `✅` done (with date)
 | 2026-12-09 | Phase 3a | Chart ramp swapped to colorblind-safe order in both themes. NOTE: inert until chart files reference `var(--chart-N)` — series hexes are hardcoded (~300 refs across 6 chart files); per-chart wiring = Phase 3b with the verification loop | 6d8f14e | Survey: 157× #0d9488, 87× #2dd4bf + old ramp hexes |
 | 2026-12-09 | Phase 3b | All chart series wired to `var(--chart-N)`: dashboard (VAT donuts theme-aware for the first time; input donut offset by 2 ramp slots), budget (chart-4 vs chart-1), forecast (1/2), waterfall (positive chart-1, negative destructive), vat-report + expense-analysis arrays. Modulo-safety fix for shortened arrays | 9cb9bec, 589e0f3 | Verified: captures dashboard/budget/reports light+dark |
 | 2026-12-09 | Phase 3c | Shared theme-aware chart tooltip (chart-tooltip.ts, popover tokens); dashboard + vat-report adopt it; budget already used the target pattern. Custom tooltips (waterfall/expense) adopt during screen passes | 00a603e | Phase 3 complete |
+| 2026-12-09 | Phase 5.5 | Bank reconciliation: ~79 brand-teal class fragments → token utilities across both files; exact-value mappings (primary == the hexes) | (5.5 commit) | Icon-chip gradients kept; match buttons have text labels |
 | 2026-12-09 | Phase 5.4 | Journal: 3 draft actions labeled (Edit/Post/Cancel), semantic hovers → tokens; screen already conformant | (5.4 commit) | UI-only, immutability guardrail honored |
 | 2026-12-09 | Phase 5.3 | Transactions: 6 row actions labeled (a11y) + token hovers; posteringer + form hover hexes → tokens | (5.3 commit) | StatCards already tokenized via 2c |
 | 2026-12-09 | Phase 5.2 | Invoices/E-faktura: send-dialog gradient header → quiet hairline; 5 icon-only row actions got aria-labels (Vercel Critical) + token hovers; status-pill system verified | d77373d | Icon-chip gradients kept (small accents); full dialog interaction test needs a write-mode session |
