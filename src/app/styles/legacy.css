@@ -103,32 +103,8 @@ select:not(:focus) {
   transform: translateY(-0.5px);
 }
 
-/* --- 6. Active Nav Item Pulse --- */
-@keyframes navActivePulse {
-  0%, 100% {
-    box-shadow: 0 2px 8px -2px rgb(13 148 136 / 0.2);
-  }
-  50% {
-    box-shadow: 0 2px 12px -2px rgb(13 148 136 / 0.32);
-  }
-}
-
-.nav-active {
-  animation: navActivePulse 3s ease-in-out infinite;
-}
-
-.dark .nav-active {
-  animation: navActiveDarkPulse 3s ease-in-out infinite;
-}
-
-@keyframes navActiveDarkPulse {
-  0%, 100% {
-    box-shadow: 0 2px 8px -2px rgb(45 212 191 / 0.15);
-  }
-  50% {
-    box-shadow: 0 2px 12px -2px rgb(45 212 191 / 0.28);
-  }
-}
+/* --- 6. Active Nav Item Pulse — REMOVED (Phase 4b, DS §3.5): infinite
+   box-shadow pulse replaced by the static pill in components.css. --- */
 
 /* --- 7. Better Focus-Visible Ring Enhancement --- */
 .focus-ring-animate {
@@ -228,70 +204,17 @@ input[type="date"] {
    ======================================== */
 
 /* ========================================
-   1. ENHANCED SIDEBAR ACTIVE NAV ITEM ANIMATION
+   1. SIDEBAR ACTIVE NAV ITEM — REMOVED (Phase 4b, DS §3.5/P2)
+   The animated gradient left border + breathing glow are gone; the
+   static filled pill (components.css .nav-active) carries the state.
+   Class names stay defined as no-ops so component call sites don't break.
    ======================================== */
 
-/* Active nav item animated gradient left border */
-.nav-active {
-  position: relative;
-  overflow: hidden;
-}
-
-.nav-active::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: linear-gradient(180deg, #0d9488, #2dd4bf, #7c9a82);
-  background-size: 100% 200%;
-  animation: navBorderGradient 4s ease-in-out infinite;
-  border-radius: 0 2px 2px 0;
-  z-index: 2;
-}
-
-.dark .nav-active::before {
-  background: linear-gradient(180deg, #2dd4bf, #5eead4, #8cc492);
-  background-size: 100% 200%;
-  animation: navBorderGradientDark 4s ease-in-out infinite;
-}
-
-@keyframes navBorderGradient {
-  0%, 100% { background-position: 0% 0%; }
-  50% { background-position: 0% 100%; }
-}
-
-@keyframes navBorderGradientDark {
-  0%, 100% { background-position: 0% 0%; }
-  50% { background-position: 0% 100%; }
-}
-
-/* Breathing glow animation for active nav items with bg-[#0d9488] */
-@keyframes navGlowBreathe {
-  0%, 100% {
-    box-shadow: 0 2px 8px -2px rgb(13 148 136 / 0.2), 0 0 12px -4px rgb(13 148 136 / 0.08);
-  }
-  50% {
-    box-shadow: 0 2px 14px -2px rgb(13 148 136 / 0.35), 0 0 20px -4px rgb(13 148 136 / 0.12);
-  }
-}
-
-@keyframes navGlowBreatheDark {
-  0%, 100% {
-    box-shadow: 0 2px 8px -2px rgb(45 212 191 / 0.15), 0 0 12px -4px rgb(45 212 191 / 0.06);
-  }
-  50% {
-    box-shadow: 0 2px 14px -2px rgb(45 212 191 / 0.28), 0 0 20px -4px rgb(45 212 191 / 0.1);
-  }
-}
-
-.nav-glow-breathe {
-  animation: navGlowBreathe 3.5s ease-in-out infinite;
-}
-
-.dark .nav-glow-breathe {
-  animation: navGlowBreatheDark 3.5s ease-in-out infinite;
+.nav-glow-breathe,
+.dark .nav-glow-breathe,
+.sidebar-nav-item-active-glow,
+.dark .sidebar-nav-item-active-glow {
+  animation: none;
 }
 
 /* ========================================
@@ -4040,15 +3963,8 @@ select:focus-visible {
 }
 
 /* ========================================
-   2. SIDEBAR NAV ITEM ACTIVE GLOW
+   2. SIDEBAR NAV ITEM ACTIVE GLOW — REMOVED (Phase 4b): static state only.
    ======================================== */
-
-.sidebar-nav-item-active-glow {
-  animation: navGlowBreathe 3.5s ease-in-out infinite;
-}
-.dark .sidebar-nav-item-active-glow {
-  animation: navGlowBreatheDark 3.5s ease-in-out infinite;
-}
 
 /* ========================================
    3. ENHANCED EMPTY STATE

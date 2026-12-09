@@ -54,6 +54,9 @@ async function ensureAuthedPage(browser, theme, viewport) {
     localStorage.setItem('alphaai-language', JSON.stringify({
       state: { language: 'da' }, version: 0,
     }));
+    // Suppress the mobile onboarding-complete celebration overlay — it
+    // replays on every fresh session and would photobomb app screenshots.
+    localStorage.setItem('alphaflow-onboarding-dismissed', 'true');
   }, theme);
   const page = await ctx.newPage();
 
@@ -114,7 +117,9 @@ async function shoot(page, path, file) {
   const tallHeight = Math.min(scrollHeight + 20, 15000);
   if (tallHeight > target.height) {
     await page.setViewportSize({ width: target.width, height: tallHeight });
-    await page.waitForTimeout(600);
+    // Resize can re-trigger entrance animations (e.g. the 2.3s onboarding
+    // celebration on mobile) — let them play out before shooting.
+    await page.waitForTimeout(2600);
   }
   await page.screenshot({ path: file, fullPage: false });
   if (tallHeight > target.height) {
