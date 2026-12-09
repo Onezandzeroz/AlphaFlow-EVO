@@ -279,7 +279,7 @@ Status legend: `—` not started · `🔧` in progress · `✅` done (with date)
 | 5.11 | Contacts | ⚠️ baseline was 404 | ✅ | ✅ 39 tokens + deep-link FIX | ✅ | ✅ | ✅ real page renders | — | ✅ 2026-12-09 |
 | 5.12 | Projects | ✅ | ✅ | ✅ 9 tokens + lift removed | ✅ | ✅ | ✅ captures | — | ✅ 2026-12-09 |
 | 5.13 | Annual report + year-end | ✅ | ✅ | ✅ 100 tokens + 15 lifts removed | ✅ | ✅ | ✅ captures | — | ✅ 2026-12-09 |
-| 5.14 | Exports/Backup/Audit | — | — | — | — | — | — | — | — |
+| 5.14 | Exports/Backup/Audit | ✅ | ✅ | ✅ 124 teal hexes → tokens | ✅ | ✅ | ✅ captures | — | ✅ 2026-12-09 |
 | 5.15 | Settings | — | — | — | — | — | — | — | — |
 | 5.16 | Auth + onboarding | — | — | — | — | — | — | — | — |
 | 5.17 | Scanner + payment | — | — | — | — | — | — | — | — |
