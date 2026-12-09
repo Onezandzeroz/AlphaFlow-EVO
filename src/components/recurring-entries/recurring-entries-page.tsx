@@ -723,7 +723,7 @@ export function RecurringEntriesPage({ user, hideHeader }: { user: User; hideHea
                                                   </div>
                                                 ) : isNext ? (
                                                   <div className="relative z-20">
-                                                    <div className={`w-4 h-4 rounded-full ${isPaused ? 'bg-orange-500' : 'bg-[#00d5be]'} dot-pulse flex items-center justify-center`}>
+                                                    <div className={`w-4 h-4 rounded-full ${isPaused ? 'bg-orange-500' : 'bg-[#00d5be]'} flex items-center justify-center`}>
                                                       <div className={`w-2 h-2 rounded-full ${isPaused ? 'bg-orange-300' : 'bg-[#00ffcc]'}`} />
                                                     </div>
                                                   </div>

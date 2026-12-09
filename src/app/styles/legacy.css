@@ -43,7 +43,7 @@ select:not(:focus) {
     rgba(255, 255, 255, 0.02) 55%,
     transparent 100%
   );
-  animation: shineSweep 8s ease-in-out infinite;
+  /* Phase 6: shine removed */
 }
 
 .dark .shine-card::after {
@@ -55,7 +55,7 @@ select:not(:focus) {
     rgba(45, 212, 191, 0.015) 55%,
     transparent 100%
   );
-  animation: shineSweep 8s ease-in-out infinite;
+  /* Phase 6: shine removed */
 }
 
 /* --- 4. Dialog/Modal Entrance Animation --- */
@@ -656,7 +656,7 @@ input[type="date"] {
 }
 
 .notification-badge-pulse {
-  animation: notificationBadgePulse 2s ease-in-out infinite;
+  /* Phase 6: badge pulse removed — static badge */
 }
 
 /* Pulsing dot for timeline "next" indicator — prominent ring + scale animation */
@@ -691,15 +691,15 @@ input[type="date"] {
 }
 
 .dot-pulse {
-  animation: dotPulse 2s ease-in-out infinite;
+  /* Phase 6: pulse removed — static indicator */
 }
 
 .dark .dot-pulse {
-  animation: dotPulseDark 2s ease-in-out infinite;
+  /* Phase 6: pulse removed */
 }
 
 .dark .notification-badge-pulse {
-  animation: notificationBadgePulseDark 2s ease-in-out infinite;
+  /* Phase 6: badge pulse removed */
 }
 
 /* Empty state for notification panel */
@@ -1186,7 +1186,7 @@ input[type="date"] {
     transparent 100%
   );
   background-size: 200% 100%;
-  animation: progressShimmer 2s ease-in-out infinite;
+  /* Phase 6: functional-data shimmer removed */
 }
 
 @keyframes progressShimmer {
@@ -2204,7 +2204,7 @@ select:focus-visible {
   background: linear-gradient(135deg, #f0fdf9 0%, #e6f7f3 100%);
   border: 1px solid #ccfbef;
   margin-bottom: 20px;
-  animation: gentleFloat 3s ease-in-out infinite;
+  /* Phase 6: float removed */
   color: #0d9488;
 }
 
@@ -2375,7 +2375,7 @@ select:focus-visible {
 
 .animated-counter-trend-up svg,
 .animated-counter-trend-down svg {
-  animation: trendPulse 2s ease-in-out infinite;
+  /* Phase 6: pulse on functional data removed */
 }
 
 .animated-counter-label {
@@ -2459,7 +2459,7 @@ select:focus-visible {
   max-width: 500px;
   max-height: 500px;
   background: radial-gradient(circle, rgba(13, 148, 136, 0.15) 0%, rgba(45, 212, 191, 0.08) 40%, transparent 70%);
-  animation: meshFloat 18s ease-in-out infinite;
+  /* Phase 6: ambient float removed (DS §3.5) */
 }
 
 .login-mesh::after {
@@ -2470,7 +2470,7 @@ select:focus-visible {
   max-width: 400px;
   max-height: 400px;
   background: radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, rgba(124, 154, 130, 0.1) 40%, transparent 70%);
-  animation: meshFloatAlt 22s ease-in-out infinite;
+  /* Phase 6: ambient float removed */
 }
 
 .dark .login-mesh::before {
@@ -2513,11 +2513,11 @@ select:focus-visible {
 }
 
 .login-card-glow {
-  animation: borderGlow 4s ease-in-out infinite;
+  /* Phase 6: glow loop removed */
 }
 
 .dark .login-card-glow {
-  animation: borderGlowDark 4s ease-in-out infinite;
+  /* Phase 6: glow loop removed */
 }
 
 /* Login card accent bar at top */
@@ -2541,7 +2541,7 @@ select:focus-visible {
   width: 100%;
   height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
-  animation: accentShimmer 3s ease-in-out infinite;
+  /* Phase 6: shimmer loop removed */
 }
 
 @keyframes accentShimmer {
@@ -2577,15 +2577,15 @@ select:focus-visible {
 }
 
 .login-shape-1 {
-  animation: shapeFloat1 6s ease-in-out infinite;
+  /* Phase 6: float removed */
 }
 
 .login-shape-2 {
-  animation: shapeFloat2 8s ease-in-out infinite 1s;
+  /* Phase 6: float removed */
 }
 
 .login-shape-3 {
-  animation: meshFloatSlow 12s ease-in-out infinite;
+  /* Phase 6: ambient float removed */
 }
 
 /* ========================================
@@ -2619,7 +2619,7 @@ select:focus-visible {
   opacity: 0;
   z-index: -1;
   filter: blur(8px);
-  animation: navItemGlow 3s ease-in-out infinite;
+  /* Phase 6: glow loop removed */
 }
 
 @keyframes navItemGlow {
@@ -4312,7 +4312,7 @@ select:focus-visible {
     transparent 100%
   );
   background-size: 400% 400%;
-  animation: loginCardGradient 12s ease infinite;
+  /* Phase 6: card gradient loop removed */
   pointer-events: none;
   border-radius: inherit;
 }
@@ -4457,7 +4457,7 @@ select:focus-visible {
 }
 
 .login-logo-glow:hover {
-  animation: logo-pulse 2s ease-in-out infinite;
+  /* Phase 6: logo pulse removed — static hover keeps transition above */
 }
 
 /* ========================================

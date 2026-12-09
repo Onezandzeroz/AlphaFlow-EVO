@@ -54,7 +54,7 @@ export function MobileFab({ onNavigate, onAddTransaction, onCreateInvoice, onCre
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="lg:hidden fixed bottom-8 left-1/2 z-50 flex h-14 w-14 items-center justify-center rounded-full text-white shadow-lg transition-all duration-300 ease-out hover:scale-105 hover:shadow-xl active:scale-95 animate-[fab-bounce_3s_ease-in-out_infinite]"
+        className="lg:hidden fixed bottom-8 left-1/2 z-50 flex h-14 w-14 items-center justify-center rounded-full text-white shadow-lg transition-all duration-300 ease-out hover:scale-105 hover:shadow-xl active:scale-95"
         style={{
           background: 'linear-gradient(135deg, #0d9488 0%, #2dd4bf 100%)',
           boxShadow:
