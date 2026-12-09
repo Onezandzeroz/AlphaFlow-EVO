@@ -295,7 +295,7 @@ export function CashFlowForecast({ dateRange: _dateRange }: CashFlowForecastProp
                   {chartData.map((entry, index) => (
                     <Cell
                       key={`rev-${index}`}
-                      fill={entry.isActual ? '#7c9a82' : '#7c9a82'}
+                      fill={entry.isActual ? 'var(--chart-1)' : 'var(--chart-1)'}
                       opacity={entry.isActual ? 1 : 0.5}
                       strokeDasharray={entry.isActual ? undefined : '4 2'}
                     />
@@ -305,7 +305,7 @@ export function CashFlowForecast({ dateRange: _dateRange }: CashFlowForecastProp
                   {chartData.map((entry, index) => (
                     <Cell
                       key={`exp-${index}`}
-                      fill={entry.isActual ? '#c9928f' : '#c9928f'}
+                      fill={entry.isActual ? 'var(--chart-2)' : 'var(--chart-2)'}
                       opacity={entry.isActual ? 1 : 0.5}
                     />
                   ))}

@@ -73,8 +73,8 @@ interface VATReportProps {
   user: User;
 }
 
-const CHART_COLORS = ['#0d9488', '#7c9a82', '#c9a87c', '#9490e8', '#c9928f', '#7dabb5'];
-const PURCHASE_COLORS = ['#c9a87c', '#5eead4', '#6a66d8', '#8a6644', '#0f766e', '#d4a574'];
+const CHART_COLORS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)'];
+const PURCHASE_COLORS = ['var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)', 'var(--chart-1)', 'var(--chart-2)'];
 
 interface VATRegisterData {
   outputVAT: Array<{ code: string; rate: number; netAmount: number; creditTotal: number; debitTotal: number }>;

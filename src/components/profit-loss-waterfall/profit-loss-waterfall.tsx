@@ -224,14 +224,14 @@ export function ProfitLossWaterfall({ dateRange }: ProfitLossWaterfallProps) {
                 {chartData.map((entry, index) => (
                   <Cell
                     key={`cell-pos-${index}`}
-                    fill={entry.type === 'net' ? '#0d9488' : entry.type === 'subtotal' ? '#14b8a6' : '#0d9488'}
+                    fill={entry.type === 'net' ? 'var(--chart-1)' : entry.type === 'subtotal' ? 'var(--chart-1)' : 'var(--chart-1)'}
                     fillOpacity={entry.type === 'subtotal' ? 0.7 : 1}
                   />
                 ))}
               </Bar>
               <Bar dataKey="negative" stackId="waterfall" radius={[3, 3, 0, 0]}>
                 {chartData.map((entry, index) => (
-                  <Cell key={`cell-neg-${index}`} fill="#dc4a45" />
+                  <Cell key={`cell-neg-${index}`} fill="var(--destructive)" />
                 ))}
               </Bar>
             </BarChart>

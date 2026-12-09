@@ -12,7 +12,7 @@ import {
   PieChart as PieChartIcon, TrendingDown, Loader2, ChevronRight,
 } from 'lucide-react';
 
-const COLORS = ['#0d9488', '#7c9a82', '#d4915c', '#6366f1', '#c9928f', '#7dabb5', '#e8b86d', '#94a3b8'];
+const COLORS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)'];
 
 interface CategoryData {
   name: string;
@@ -110,7 +110,7 @@ export function ExpenseAnalysis({ dateRange }: ExpenseAnalysisProps) {
         {payload.map((item, idx) => (
           <div key={idx} className="flex items-center justify-between gap-3 py-0.5">
             <span className="flex items-center gap-1.5 text-xs text-gray-600 dark:text-gray-300">
-              <span className="h-2 w-2 rounded-full shrink-0" style={{ backgroundColor: item.payload?.color || COLORS[idx] }} />
+              <span className="h-2 w-2 rounded-full shrink-0" style={{ backgroundColor: item.payload?.color || COLORS[idx % COLORS.length] }} />
               {item.name}
             </span>
             <span className="text-xs font-semibold text-gray-900 dark:text-white tabular-nums">

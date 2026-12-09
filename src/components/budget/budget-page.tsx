@@ -943,13 +943,13 @@ export function BudgetPage({ user }: { user: User }) {
                       <Bar
                         dataKey="budget"
                         name={isDa ? 'Budget' : 'Budget'}
-                        fill="#94a3b8"
+                        fill="var(--chart-4)"
                         radius={[3, 3, 0, 0]}
                       />
                       <Bar
                         dataKey="actual"
                         name={isDa ? 'Faktisk' : 'Actual'}
-                        fill="#0d9488"
+                        fill="var(--chart-1)"
                         radius={[3, 3, 0, 0]}
                       />
                     </BarChart>
