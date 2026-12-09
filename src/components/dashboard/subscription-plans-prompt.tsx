@@ -712,6 +712,45 @@ export function SubscriptionPlansPrompt() {
     return () => { if (showTimeout.current) clearTimeout(showTimeout.current); };
   }, []);
 
+  // Sets the appropriate localStorage flags based on whether a
+  // paid proof is found.
+  const checkForTbkeyProof = useCallback(
+    (userId: string) => {
+      fetch(`/api/access/${encodeURIComponent(userId)}/status`)
+        .then((res) => res.ok ? res.json() : null)
+        .then((data) => {
+          if (hasScheduled.current) return;
+          const everLoggedKey = `${EVER_LOGGED_PREFIX}${userId}`;
+          const dismissedKey = `${DISMISSED_PREFIX}${userId}`;
+
+          // If there is an active .tbkey proof, the user is a paying
+          // customer — silently skip the prompt on this device forever.
+          if (data?.activeProof) {
+            localStorage.setItem(everLoggedKey, 'true');
+            localStorage.setItem(dismissedKey, 'true');
+            hasScheduled.current = true;
+            return;
+          }
+
+          // Trial-only or no active proof — show the prompt so the user
+          // can see the plans and upgrade.
+          localStorage.setItem(everLoggedKey, 'true');
+          hasScheduled.current = true;
+          setAnimatingIn(true);
+          setVisible(true);
+        })
+        .catch(() => {
+          // Status check failed — fail-safe: show the prompt.
+          if (hasScheduled.current) return;
+          localStorage.setItem(`${EVER_LOGGED_PREFIX}${userId}`, 'true');
+          hasScheduled.current = true;
+          setAnimatingIn(true);
+          setVisible(true);
+        });
+    },
+    [],
+  );
+
   useEffect(() => {
     if (!user || hasScheduled.current) return;
     if (user.isSuperDev) return;
@@ -793,44 +832,6 @@ export function SubscriptionPlansPrompt() {
 
   // ── Separate function to check for active tbkey proof ───────────
   // Calls the /status endpoint which returns activeProof info.
-  // Sets the appropriate localStorage flags based on whether a
-  // paid proof is found.
-  const checkForTbkeyProof = useCallback(
-    (userId: string) => {
-      fetch(`/api/access/${encodeURIComponent(userId)}/status`)
-        .then((res) => res.ok ? res.json() : null)
-        .then((data) => {
-          if (hasScheduled.current) return;
-          const everLoggedKey = `${EVER_LOGGED_PREFIX}${userId}`;
-          const dismissedKey = `${DISMISSED_PREFIX}${userId}`;
-
-          // If there is an active .tbkey proof, the user is a paying
-          // customer — silently skip the prompt on this device forever.
-          if (data?.activeProof) {
-            localStorage.setItem(everLoggedKey, 'true');
-            localStorage.setItem(dismissedKey, 'true');
-            hasScheduled.current = true;
-            return;
-          }
-
-          // Trial-only or no active proof — show the prompt so the user
-          // can see the plans and upgrade.
-          localStorage.setItem(everLoggedKey, 'true');
-          hasScheduled.current = true;
-          setAnimatingIn(true);
-          setVisible(true);
-        })
-        .catch(() => {
-          // Status check failed — fail-safe: show the prompt.
-          if (hasScheduled.current) return;
-          localStorage.setItem(`${EVER_LOGGED_PREFIX}${userId}`, 'true');
-          hasScheduled.current = true;
-          setAnimatingIn(true);
-          setVisible(true);
-        });
-    },
-    [],
-  );
 
   const dismiss = useCallback(() => {
     setAnimatingOut(true);

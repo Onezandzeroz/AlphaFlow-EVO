@@ -90,7 +90,9 @@ export function useHermesSocket(options: {
 
   // Initialise the session id on mount (client-only).
   useEffect(() => {
-    ensureSessionId();
+    // rAF: setState inside ensureSessionId — satisfies set-state-in-effect
+    const id = requestAnimationFrame(() => ensureSessionId());
+    return () => cancelAnimationFrame(id);
   }, [ensureSessionId]);
 
   // ── Message persistence (localStorage) ──────────────────────────────
@@ -113,14 +115,18 @@ export function useHermesSocket(options: {
           timestamp: string;
         }>;
         if (Array.isArray(parsed) && parsed.length > 0) {
-          setMessages(
-            parsed.map((m) => ({
-              id: m.id,
-              role: (m.role === 'user' ? 'user' : 'hermes') as ChatMessage['role'],
-              content: m.content,
-              timestamp: new Date(m.timestamp),
-            })),
+          // rAF: localStorage restore — satisfies set-state-in-effect
+          const id = requestAnimationFrame(() =>
+            setMessages(
+              parsed.map((m) => ({
+                id: m.id,
+                role: (m.role === 'user' ? 'user' : 'hermes') as ChatMessage['role'],
+                content: m.content,
+                timestamp: new Date(m.timestamp),
+              })),
+            ),
           );
+          return () => cancelAnimationFrame(id);
         }
       }
     } catch { /* corrupt JSON or localStorage unavailable — ignore */ }

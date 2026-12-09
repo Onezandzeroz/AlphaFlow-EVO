@@ -150,7 +150,6 @@ export const metadata: Metadata = {
   // ── Custom Meta Tags ───────────────────────────────────────────
   other: {
     "mobile-web-app-capable": "yes",
-    "theme-color": "#0d9488",
     "msapplication-TileColor": "#0d9488",
     "msapplication-TileImage": "/icon-512.png",
     "geo.region": GEO.region,
@@ -167,11 +166,16 @@ export const metadata: Metadata = {
 };
 
 // ─── Viewport ─────────────────────────────────────────────────────
+// Phase 7 a11y: maximumScale removed — pinch-zoom must stay available
+// (WCAG 1.4.4 / Vercel guideline: never disable zoom).
+// theme-color matches the page background per scheme (Vercel guideline).
 export const viewport: Viewport = {
-  themeColor: "#0d9488",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f8faf9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1211" },
+  ],
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
   viewportFit: "cover",
   interactiveWidget: "resizes-content",
 };

@@ -206,7 +206,7 @@ export function AddTransactionForm({ onSuccess, preloadedReceiptFile, onPreloade
   const isReverseCharge = REVERSE_CHARGE_CODES.has(vatCode);
   useEffect(() => {
     if (isReverseCharge && includesVAT) setIncludesVAT(false);
-  }, [isReverseCharge]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [isReverseCharge]);  
 
   // ─── Recurring purchase state ───
   const [isRecurring, setIsRecurring] = useState(false);
@@ -472,7 +472,7 @@ export function AddTransactionForm({ onSuccess, preloadedReceiptFile, onPreloade
       }
     }
     // Only run on mount
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, []);
 
   // Fetch expense accounts (6000-9500) and payment accounts ("Betalt fra")

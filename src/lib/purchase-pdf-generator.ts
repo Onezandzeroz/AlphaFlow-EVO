@@ -443,7 +443,7 @@ function txt(
  *  never crash on user-entered supplier names or descriptions. */
 function sanitizeForPdf(text: string): string {
   if (!text) return '';
-  // eslint-disable-next-line no-control-regex
+   
   return text.replace(/[^\x20-\x7E\xA0-\xFF]/g, '?');
 }
 

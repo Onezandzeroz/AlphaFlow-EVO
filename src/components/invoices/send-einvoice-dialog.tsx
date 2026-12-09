@@ -293,7 +293,7 @@ export function SendEInvoiceDialog({
       setPreflightResult(null);
       setPreflightDismissed(false);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [channel, activeScheme, endpointInfo.identifier, endpointInfo.nhrScheme, isEInvoiceChannel, apConnected, hasEndpoint]);
 
   // ── Fetch XML preview (before early return) ──
