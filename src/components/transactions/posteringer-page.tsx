@@ -534,7 +534,7 @@ export function PosteringerPage({ user, defaultTab = 'kobs-fakturaer' }: Posteri
                 </Button>
                 <Button
                   onClick={handleAddCreditNoteClick}
-                  className="bg-transparent text-[#0d9488] border border-[#0d9488]/40 hover:bg-[#0d9488] hover:text-white dark:text-[#2dd4bf] dark:border-[#2dd4bf]/40 dark:hover:bg-[#2dd4bf] dark:hover:text-[#0d9488] lg:text-white lg:border-white/40 lg:hover:bg-white/20 gap-2 text-sm font-medium transition-all"
+                  className="bg-transparent text-[#0d9488] border border-[#0d9488]/40 hover:bg-[#0d9488] hover:text-white dark:text-[#2dd4bf] dark:border-[#2dd4bf]/40 dark:hover:bg-[#2dd4bf] dark:hover:text-primary lg:text-white lg:border-white/40 lg:hover:bg-white/20 gap-2 text-sm font-medium transition-all"
                 >
                   <FileMinus className="h-4 w-4" />
                   {isDa ? 'Opret købs-kreditnota' : 'Create Purchase Credit Note'}

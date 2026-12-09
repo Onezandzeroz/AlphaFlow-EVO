@@ -2048,7 +2048,7 @@ export function AddTransactionForm({ onSuccess, preloadedReceiptFile, onPreloade
               key={i}
               type="button"
               onClick={() => handleUseDescription(desc.description)}
-              className="text-xs px-2 py-1 rounded-md bg-white dark:bg-white/10 border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 hover:bg-[#0d9488]/10 hover:border-[#0d9488]/30 hover:text-[#0d9488] dark:hover:text-[#2dd4bf] transition-colors cursor-pointer truncate max-w-[200px]"
+              className="text-xs px-2 py-1 rounded-md bg-white dark:bg-white/10 border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 hover:bg-[#0d9488]/10 hover:border-[#0d9488]/30 hover:text-primary dark:hover:text-[#2dd4bf] transition-colors cursor-pointer truncate max-w-[200px]"
             >
               {desc.description}
             </button>

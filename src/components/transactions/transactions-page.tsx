@@ -936,7 +936,8 @@ export function TransactionsPage({ user, hideHeader, defaultTypeFilter }: Transa
                                 variant="ghost"
                                 size="sm"
                                 onClick={() => setSelectedReceipt(transaction.receiptImage)}
-                                className="h-8 w-8 p-0 text-[#0d9488] hover:text-[#0d9488] hover:bg-[#0d9488]/10"
+                                aria-label={t('receiptPreview')}
+                                className="h-8 w-8 p-0 text-primary hover:text-primary hover:bg-primary/10"
                               >
                                 <Eye className="h-4 w-4" />
                               </Button>
@@ -945,7 +946,8 @@ export function TransactionsPage({ user, hideHeader, defaultTypeFilter }: Transa
                                 variant="ghost"
                                 size="sm"
                                 onClick={() => openUploadDialog(transaction.id)}
-                                className="h-8 w-8 p-0 text-gray-500 hover:text-[#0d9488] dark:text-gray-400 dark:hover:text-[#2dd4bf] hover:bg-[#0d9488]/10"
+                                aria-label={t('attachReceipt')}
+                                className="h-8 w-8 p-0 text-muted-foreground hover:text-primary hover:bg-primary/10"
                               >
                                 <Paperclip className="h-4 w-4" />
                               </Button>
@@ -955,7 +957,8 @@ export function TransactionsPage({ user, hideHeader, defaultTypeFilter }: Transa
                               size="sm"
                               onClick={() => handleExportPeppol(transaction.id)}
                               disabled={exportingId === transaction.id}
-                              className="h-8 w-8 p-0 text-gray-500 hover:text-[#0d9488] dark:text-gray-400 dark:hover:text-[#2dd4bf] hover:bg-[#0d9488]/10"
+                              aria-label="Export OIOUBL"
+                              className="h-8 w-8 p-0 text-muted-foreground hover:text-primary hover:bg-primary/10"
                             >
                               {exportingId === transaction.id ? (
                                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -1189,7 +1192,8 @@ export function TransactionsPage({ user, hideHeader, defaultTypeFilter }: Transa
                                       variant="ghost"
                                       size="sm"
                                       onClick={() => setSelectedReceipt(transaction.receiptImage)}
-                                      className="text-[#0d9488] hover:text-[#0d9488]"
+                                      aria-label={t('receiptPreview')}
+                                      className="text-primary hover:text-primary"
                                     >
                                       <Eye className="h-4 w-4" />
                                     </Button>
@@ -1207,7 +1211,8 @@ export function TransactionsPage({ user, hideHeader, defaultTypeFilter }: Transa
                                       variant="ghost"
                                       size="sm"
                                       onClick={() => openUploadDialog(transaction.id)}
-                                      className="text-gray-400 hover:text-[#0d9488] dark:text-gray-500 dark:hover:text-[#2dd4bf]"
+                                      aria-label={t('attachReceipt')}
+                                      className="text-muted-foreground hover:text-primary"
                                     >
                                       <Paperclip className="h-4 w-4" />
                                     </Button>
@@ -1227,7 +1232,8 @@ export function TransactionsPage({ user, hideHeader, defaultTypeFilter }: Transa
                                     size="sm"
                                     onClick={() => handleExportPeppol(transaction.id)}
                                     disabled={exportingId === transaction.id}
-                                    className="text-gray-500 hover:text-[#0d9488] dark:text-gray-400"
+                                    aria-label="Export OIOUBL"
+                                    className="text-muted-foreground hover:text-primary"
                                   >
                                     <FileText className="h-4 w-4" />
                                   </Button>
