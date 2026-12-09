@@ -1,0 +1,565 @@
+/* ========================================
+   SMOOTH TRANSITIONS — Modern feel
+   ======================================== */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.2s ease-out;
+}
+
+/* ========================================
+   GLASSMORPHISM — Modern frosted glass cards
+   ======================================== */
+
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.dark .glass {
+  background: rgba(26, 31, 30, 0.7);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(42, 51, 48, 0.5);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 4px 24px -4px rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.04);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.dark .glass-card {
+  background: rgba(26, 31, 30, 0.75);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid rgba(42, 51, 48, 0.5);
+  box-shadow: 0 4px 24px -4px rgb(0 0 0 / 0.2), 0 1px 2px -1px rgb(0 0 0 / 0.15);
+}
+
+.glass-card:hover {
+  box-shadow: 0 8px 32px -4px rgb(13 148 136 / 0.08), 0 1px 3px -1px rgb(0 0 0 / 0.05);
+  transform: translateY(-1px);
+}
+
+.dark .glass-card:hover {
+  box-shadow: 0 8px 32px -4px rgb(45 212 191 / 0.06), 0 1px 3px -1px rgb(0 0 0 / 0.2);
+}
+
+/* ========================================
+   DECORATIVE GRADIENT ORBS
+   ======================================== */
+
+.orb-teal {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(13, 148, 136, 0.15) 0%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.orb-emerald {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.12) 0%, transparent 70%);
+  filter: blur(50px);
+  pointer-events: none;
+}
+
+.dark .orb-teal {
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.08) 0%, transparent 70%);
+}
+
+.dark .orb-emerald {
+  background: radial-gradient(circle, rgba(94, 234, 212, 0.06) 0%, transparent 70%);
+}
+
+/* ========================================
+   MODERN CARD VARIANTS
+   ======================================== */
+
+.card-elevated {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.04), 0 4px 16px -2px rgb(0 0 0 / 0.03);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-elevated:hover {
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.05), 0 8px 24px -4px rgb(0 0 0 / 0.04);
+  transform: translateY(-2px);
+}
+
+.dark .card-elevated {
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2), 0 4px 16px -2px rgb(0 0 0 / 0.15);
+}
+
+.dark .card-elevated:hover {
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.25), 0 8px 24px -4px rgb(0 0 0 / 0.2);
+}
+
+.card-bordered {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.2s ease;
+}
+
+.card-bordered:hover {
+  border-color: var(--primary);
+}
+
+/* ========================================
+   ANIMATED GRADIENT BORDER
+   ======================================== */
+
+.gradient-border {
+  position: relative;
+  overflow: hidden;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(135deg, #0d9488, #2dd4bf, #6366f1, #2dd4bf, #0d9488);
+  background-size: 300% 300%;
+  animation: gradientShift 6s ease infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ========================================
+   SKELETON LOADING ENHANCEMENT
+   ======================================== */
+
+.skeleton-pulse {
+  background: linear-gradient(90deg, var(--muted) 25%, rgba(255, 255, 255, 0.3) 50%, var(--muted) 75%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.5s ease-in-out infinite;
+  border-radius: var(--radius-md);
+}
+
+.dark .skeleton-pulse {
+  background: linear-gradient(90deg, var(--muted) 25%, rgba(255, 255, 255, 0.05) 50%, var(--muted) 75%);
+  background-size: 200% 100%;
+}
+
+@keyframes skeletonShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ========================================
+   STAGGER ANIMATION CHILDREN
+   ======================================== */
+
+.stagger-children > * {
+  opacity: 0;
+  animation: fadeSlideIn 0.4s ease-out forwards;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 60ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 120ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 180ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 240ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 300ms; }
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   NUMBER COUNTER ANIMATION
+   ======================================== */
+
+.counter-animate {
+  display: inline-block;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========================================
+   HOVER LIFT EFFECT
+   ======================================== */
+
+.hover-lift {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+}
+
+.hover-lift:active {
+  transform: translateY(0);
+}
+
+/* ========================================
+   ENHANCED LOADING & UTILITY CLASSES
+   ======================================== */
+
+/* Modern loading dots */
+@keyframes loadingDots {
+  0%, 20% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.loading-dots span:nth-child(1) { animation: loadingDots 1.4s ease-in-out infinite; animation-delay: 0s; }
+.loading-dots span:nth-child(2) { animation: loadingDots 1.4s ease-in-out infinite; animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { animation: loadingDots 1.4s ease-in-out infinite; animation-delay: 0.4s; }
+
+/* Subtle card hover glow effect */
+.card-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-glow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(13, 148, 136, 0.03) 50%,
+    transparent 100%
+  );
+  transition: left 0.5s ease;
+  pointer-events: none;
+}
+
+.card-glow:hover::before {
+  left: 100%;
+}
+
+/* Smooth number display */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus ring animation */
+@keyframes focusRing {
+  0% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.3); }
+  70% { box-shadow: 0 0 0 6px rgba(13, 148, 136, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0); }
+}
+
+.focus-ring-animate:focus-visible {
+  animation: focusRing 0.6s ease-out;
+}
+
+/* Gradient text for headings */
+.text-gradient-heading {
+  background: linear-gradient(135deg, #374151 0%, #0f766e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dark .text-gradient-heading {
+  background: linear-gradient(135deg, #d1d5db 0%, #5eead4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ========================================
+   PAGE VIEW TRANSITIONS
+   ======================================== */
+
+@keyframes viewFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.view-transition {
+  animation: viewFadeIn 0.25s ease-out;
+}
+
+/* Subtle loading pulse for content areas */
+@keyframes contentPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.97; }
+}
+
+@keyframes flash {
+  0% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+
+.content-pulse {
+  animation: contentPulse 2s ease-in-out infinite;
+}
+
+/* ========================================
+   ENHANCED MICRO-INTERACTIONS
+   ======================================== */
+
+/* Smooth press effect for interactive elements */
+.press-effect {
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.press-effect:active {
+  transform: scale(0.97);
+}
+
+/* Subtle pulse for important elements */
+@keyframes subtlePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+.subtle-pulse {
+  animation: subtlePulse 2s ease-in-out infinite;
+}
+
+/* FAB gentle bounce — slow, subtle, continuous */
+@keyframes fab-bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-4px); }
+}
+
+/* Shine sweep for special cards */
+@keyframes shineSweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.shine-card {
+  position: relative;
+  overflow: hidden;
+}
+.shine-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.03) 50%,
+    transparent 100%
+  );
+  animation: shineSweep 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Refined stat card hover */
+.stat-card-refined {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.03);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Use compact padding matching E-faktura Center style */
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  gap: 0;
+}
+.stat-card-refined:hover {
+  box-shadow: 0 4px 16px -4px rgb(13 148 136 / 0.08), 0 1px 3px rgb(0 0 0 / 0.05);
+  border-color: #c8d8d3;
+  transform: translateY(-1px);
+}
+.dark .stat-card-refined:hover {
+  box-shadow: 0 4px 16px -4px rgb(45 212 191 / 0.1), 0 1px 3px rgb(0 0 0 / 0.2);
+  border-color: #3a4a42;
+}
+
+/* Sparkline bar styles */
+.sparkline-bar {
+  transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 2px 2px 0 0;
+}
+
+/* Trend indicator */
+.trend-up { color: #16a34a; }
+.trend-down { color: #dc2626; }
+.trend-neutral { color: #7a8584; }
+.dark .trend-up { color: #4ade80; }
+.dark .trend-down { color: #f87171; }
+.dark .trend-neutral { color: #8a9694; }
+
+/* Page header gradient */
+.page-header-accent {
+  background: linear-gradient(90deg, #0d9488 0%, #2dd4bf 100%);
+  height: 2px;
+  border-radius: 999px;
+  width: 32px;
+}
+
+/* Improved empty state */
+.empty-state-icon {
+  background: linear-gradient(135deg, #f0fdf9 0%, #e6f7f3 100%);
+  border: 1px solid #ccfbef;
+}
+.dark .empty-state-icon {
+  background: linear-gradient(135deg, #1a2e2b 0%, #0f1f1d 100%);
+  border: 1px solid #2a4038;
+}
+
+/* Refined badge styles */
+.badge-soft {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* ========================================
+   MOBILE SAFE AREA — Bottom nav padding
+   ======================================== */
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ========================================
+   DATA TABLE — Refined styling
+   ======================================== */
+
+.dark [data-slot="table"] {
+  border-color: var(--border);
+}
+
+.dark [data-slot="table-header"] > [data-slot="table-row"] {
+  border-color: var(--border);
+}
+
+/* Alternating row colors */
+[data-slot="table-body"] > [data-slot="table-row"]:nth-child(even) {
+  background: rgba(0, 0, 0, 0.01);
+}
+
+.dark [data-slot="table-body"] > [data-slot="table-row"]:nth-child(even) {
+  background: rgba(255, 255, 255, 0.01);
+}
+
+/* ========================================
+   SHARED LOADING SKELETON COMPONENTS
+   ======================================== */
+
+.skeleton-line {
+  height: 14px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--muted) 25%, rgba(255, 255, 255, 0.2) 50%, var(--muted) 75%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.5s ease-in-out infinite;
+}
+
+.skeleton-line-sm {
+  height: 10px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, var(--muted) 25%, rgba(255, 255, 255, 0.2) 50%, var(--muted) 75%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.5s ease-in-out infinite;
+}
+
+.skeleton-circle {
+  border-radius: 50%;
+  background: linear-gradient(90deg, var(--muted) 25%, rgba(255, 255, 255, 0.2) 50%, var(--muted) 75%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.5s ease-in-out infinite;
+}
+
+.skeleton-card {
+  height: 80px;
+  border-radius: var(--radius-lg);
+  background: var(--muted);
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 25%, rgba(255, 255, 255, 0.15) 50%, transparent 75%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.5s ease-in-out infinite;
+}
+
+/* ========================================
+   FORM INPUT REFINEMENTS
+   ======================================== */
+
+/* Smooth input transitions */
+input,
+textarea,
+select {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Checkbox and radio styling — dark mode */
+.dark [data-slot="checkbox"],
+.dark [data-slot="radio"] {
+  border-color: var(--input);
+}
+
+.dark [data-slot="checkbox"][data-state="unchecked"],
+.dark [data-slot="radio"][data-state="unchecked"] {
+  background: transparent;
+}
+
+/* ========================================
+   TOOLTIP REFINEMENTS
+   ======================================== */
+
+[data-slot="tooltip-content"] {
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}

@@ -1,0 +1,883 @@
+/* ========================================
+   CARDS & CONTAINERS — Refined with subtle depth
+   ======================================== */
+
+[data-slot="card"] {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.dark [data-slot="card"] {
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.2);
+}
+
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  transition: all 0.2s ease;
+  /* Use compact padding matching E-faktura Center style */
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  gap: 0;
+}
+
+.stat-card:hover {
+  box-shadow: 0 4px 12px -2px rgb(13 148 136 / 0.06);
+  border-color: #d0dbd8;
+}
+
+.dark .stat-card:hover {
+  box-shadow: 0 4px 12px -2px rgb(45 212 191 / 0.08);
+  border-color: #354540;
+}
+
+@media (max-width: 639px) {
+  .stat-card {
+    border-radius: 1rem;
+  }
+}
+
+/* ========================================
+   BUTTONS — Crisp, modern feel
+   ======================================== */
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px 0 rgb(13 148 136 / 0.15);
+}
+
+.btn-primary:hover {
+  background: #0f766e;
+  box-shadow: 0 4px 12px -2px rgb(13 148 136 / 0.2);
+  transform: translateY(-0.5px);
+}
+
+.dark .btn-primary {
+  background: var(--primary);
+  color: #0f1211;
+  box-shadow: 0 1px 2px 0 rgb(45 212 191 / 0.1);
+}
+
+.dark .btn-primary:hover {
+  background: #5eead4;
+  box-shadow: 0 4px 12px -2px rgb(45 212 191 / 0.15);
+}
+
+.btn-gradient {
+  background: linear-gradient(135deg, #0d9488 0%, #2dd4bf 100%);
+  color: white;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn-gradient:hover {
+  box-shadow: 0 4px 16px rgb(13 148 136 / 0.2);
+  transform: translateY(-0.5px);
+}
+
+/* ========================================
+   HERO & BANNERS
+   ======================================== */
+
+.hero-gradient {
+  background: linear-gradient(135deg, #0d9488 0%, #2dd4bf 50%, #7c9a82 100%);
+  color: white;
+}
+
+.gradient-primary {
+  background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
+}
+
+.gradient-accent {
+  background: linear-gradient(135deg, #14b8a6 0%, #2dd4bf 100%);
+}
+
+.gradient-sage {
+  background: linear-gradient(135deg, #7c9a82 0%, #9bb5a0 100%);
+}
+
+.dark .hero-gradient {
+  background: linear-gradient(135deg, #0f766e 0%, #0d9488 50%, #4a6e50 100%);
+}
+
+/* ========================================
+   STAT ICONS (refined backgrounds)
+   ======================================== */
+
+.stat-icon-primary {
+  background: #e6f7f3;
+}
+
+.dark .stat-icon-primary {
+  background: #1a2e2b;
+}
+
+.stat-icon-purple {
+  background: #eef2ff;
+}
+
+.dark .stat-icon-purple {
+  background: #1e1b3a;
+}
+
+.stat-icon-turquoise {
+  background: #ecfdf5;
+}
+
+.dark .stat-icon-turquoise {
+  background: #152e22;
+}
+
+.stat-icon-blue {
+  background: #eff6ff;
+}
+
+.dark .stat-icon-blue {
+  background: #17233a;
+}
+
+.stat-icon-green {
+  background: #f0fdf4;
+}
+
+.dark .stat-icon-green {
+  background: #152e1e;
+}
+
+.stat-icon-red {
+  background: #fef2f2;
+}
+
+.dark .stat-icon-red {
+  background: #2e1a1a;
+}
+
+.stat-icon-amber {
+  background: #fffbeb;
+}
+
+.dark .stat-icon-amber {
+  background: #2e2618;
+}
+
+/* ========================================
+   NAVIGATION ACTIVE STATE
+   ======================================== */
+
+.nav-active {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 2px 8px -2px rgb(13 148 136 / 0.2);
+}
+
+/* ========================================
+   BADGES
+   Wrapped in @layer components so Tailwind utility classes (bg-orange-500/10,
+   text-[#0d9488], etc.) in @layer utilities can OVERRIDE these defaults.
+   Previously unlayered — which gave [data-slot="badge"] higher priority than
+   all Tailwind utilities, making every badge appear teal/green regardless of
+   the utility classes applied.
+   ======================================== */
+
+@layer components {
+  [data-slot="badge"] {
+    background: #f0fdf9;
+    color: #0d9488;
+    border: 1px solid #ccfbef;
+    font-weight: 500;
+  }
+
+  .dark [data-slot="badge"] {
+    background: #1a2e2b;
+    color: #5eead4;
+    border: 1px solid #2a4038;
+  }
+
+  .badge-green {
+    background: #f0fdf4;
+    color: #3d7a4a;
+    border: 1px solid #d1fae5;
+  }
+
+  .dark .badge-green {
+    background: #152e1e;
+    color: #86efac;
+    border: 1px solid #224830;
+  }
+
+  .badge-amber {
+    background: #fffbeb;
+    color: #8a6a3e;
+    border: 1px solid #fef3c7;
+  }
+
+  .dark .badge-amber {
+    background: #2e2618;
+    color: #fcd34d;
+    border: 1px solid #3e3520;
+  }
+
+  .badge-red {
+    background: #fef2f2;
+    color: #dc4a45;
+    border: 1px solid #fee2e2;
+  }
+
+  .dark .badge-red {
+    background: #2e1a1a;
+    color: #fca5a5;
+    border: 1px solid #402020;
+  }
+
+  .badge-purple {
+    background: #eef2ff;
+    color: #6366f1;
+    border: 1px solid #e0e7ff;
+  }
+
+  .dark .badge-purple {
+    background: #1e1b3a;
+    color: #a5b4fc;
+    border: 1px solid #2e2a50;
+  }
+
+  .badge-turquoise {
+    background: #ecfdf5;
+    color: #0d9488;
+    border: 1px solid #ccfbef;
+  }
+
+  .dark .badge-turquoise {
+    background: #152e22;
+    color: #5eead4;
+    border: 1px solid #1e4038;
+  }
+
+  .badge-blue {
+    background: #eff6ff;
+    color: #3b82f6;
+    border: 1px solid #dbeafe;
+  }
+
+  .dark .badge-blue {
+    background: #17233a;
+    color: #93c5fd;
+    border: 1px solid #1e3050;
+  }
+}
+
+/* ========================================
+   CHARTS
+   ======================================== */
+
+.chart-container {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+/* ========================================
+   INFO BOXES
+   ======================================== */
+
+.info-box-primary {
+  background: #e6f7f3;
+  border: 1px solid #ccfbef;
+}
+
+.dark .info-box-primary {
+  background: #1a2e2b;
+  border: 1px solid #2a4038;
+}
+
+.info-box-turquoise {
+  background: #ecfdf5;
+  border: 1px solid #b2f5ea;
+}
+
+.dark .info-box-turquoise {
+  background: #122a22;
+  border: 1px solid #1e3e30;
+}
+
+.info-box-green {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.dark .info-box-green {
+  background: #122a1a;
+  border: 1px solid #1e3e28;
+}
+
+.info-box-blue {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+}
+
+.dark .info-box-blue {
+  background: #12202e;
+  border: 1px solid #1e3048;
+}
+
+/* ========================================
+   TABLE
+   ======================================== */
+
+.table-row-hover:hover {
+  background: #f8fffe;
+}
+
+.dark .table-row-hover:hover {
+  background: #1a2520;
+}
+
+/* ========================================
+   FORCE LIGHT MODE (login page)
+   ======================================== */
+
+html:has(.light-forced) {
+  --background: #f8faf9 !important;
+  background-color: #f8faf9 !important;
+  background-image: none !important;
+  color: #1a1d1c !important;
+}
+
+.light-forced,
+.light-forced *,
+.light-forced *::before,
+.light-forced *::after {
+  color-scheme: light !important;
+}
+
+.light-forced {
+  --background: #f8faf9 !important;
+  --foreground: #1a1d1c !important;
+  --card: #ffffff !important;
+  --card-foreground: #1a1d1c !important;
+  --popover: #ffffff !important;
+  --popover-foreground: #1a1d1c !important;
+  --primary: #0d9488 !important;
+  --primary-foreground: #ffffff !important;
+  --secondary: #f0fdf9 !important;
+  --secondary-foreground: #475155 !important;
+  --muted: #f1f5f4 !important;
+  --muted-foreground: #7a8584 !important;
+  --accent: #e6f7f3 !important;
+  --accent-foreground: #0d9488 !important;
+  --destructive: #dc4a45 !important;
+  --destructive-foreground: #ffffff !important;
+  --border: #e2e8e6 !important;
+  --input: #dce3e1 !important;
+  --ring: #0d9488 !important;
+  background-color: #f8faf9 !important;
+  color: #1a1d1c !important;
+}
+
+/* Neutralize dark mode overrides on shadcn components inside light-forced */
+.light-forced [data-slot="input"] {
+  background-color: transparent !important;
+  border-color: var(--input) !important;
+  color: var(--foreground) !important;
+}
+
+.light-forced [data-slot="input"]::placeholder {
+  color: var(--muted-foreground) !important;
+}
+
+.light-forced [data-slot="button"] {
+  background-color: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  border-color: transparent !important;
+}
+
+.light-forced [data-slot="button"]:hover {
+  background-color: #0f766e !important;
+}
+
+.light-forced [data-slot="label"] {
+  color: var(--foreground) !important;
+}
+
+.light-forced [data-slot="label"] .text-gray-400,
+.light-forced [data-slot="label"] span.text-gray-400 {
+  color: #b0b8b6 !important;
+}
+
+/* Checkbox inside login card — crisp, visible, touch-friendly */
+.light-forced [data-slot="checkbox"] {
+  background-color: #ffffff !important;
+  border: 2px solid #cbd5d3 !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06) !important;
+  transition: all 0.15s ease !important;
+}
+
+.light-forced [data-slot="checkbox"]:hover {
+  border-color: #0d9488 !important;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1) !important;
+}
+
+.light-forced [data-slot="checkbox"][data-state="checked"] {
+  background-color: #0d9488 !important;
+  border-color: #0d9488 !important;
+  box-shadow: 0 1px 3px rgba(13, 148, 136, 0.3) !important;
+}
+
+.light-forced [data-slot="checkbox-indicator"] {
+  color: #ffffff !important;
+}
+
+/* FAQ accordion — question & answer text must ALWAYS be readable on
+   light-forced pages, regardless of any current or future unlayered
+   dark-mode rule. Hardcoded hex values (no var()) so they can never
+   resolve to a dark-theme token. Open/hover states keep the teal accent. */
+.light-forced [data-slot="accordion-trigger"] {
+  color: #1a1d1c !important;
+}
+
+.light-forced [data-slot="accordion-trigger"]:hover,
+.light-forced [data-slot="accordion-trigger"][data-state="open"] {
+  color: #0d9488 !important;
+}
+
+.light-forced [data-slot="accordion-content"] {
+  color: #374151 !important;
+}
+
+/* ========================================
+   SCROLLBAR — Refined, minimal
+   ======================================== */
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(13, 148, 136, 0.1);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(13, 148, 136, 0.2);
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(45, 212, 191, 0.12);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(45, 212, 191, 0.25);
+}
+
+@supports (hover: hover) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(13, 148, 136, 0.1) transparent;
+  }
+  .dark * {
+    scrollbar-color: rgba(45, 212, 191, 0.12) transparent;
+  }
+}
+
+@supports not (hover: hover) {
+  * {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ========================================
+   SCROLLBAR HIDE UTILITY (Carousel)
+   ======================================== */
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ========================================
+   INPUT FOCUS — Crisp emerald ring
+   ======================================== */
+
+input:focus,
+textarea:focus,
+select:focus {
+  box-shadow: 0 0 0 2px rgb(13 148 136 / 0.1);
+  border-color: #0d9488;
+}
+
+.dark input:focus,
+.dark textarea:focus,
+.dark select:focus {
+  box-shadow: 0 0 0 2px rgb(45 212 191 / 0.15);
+  border-color: #2dd4bf;
+}
+
+/* ========================================
+   MODALS & DIALOGS — Consistent dark mode
+
+   :not(:has(.light-forced)) — dark-mode styles must NEVER apply on pages
+   that force the light theme (marketing + login). Radix portals render at
+   <body> level, OUTSIDE the .light-forced wrapper, so scoping the rescue
+   rules alone is not enough — the .dark rules themselves are guarded here.
+   Without this guard, e.g. the FAQ accordion questions render #e2e8e6
+   (light gray) on the white card = invisible text for dark-mode users.
+   ======================================== */
+
+.dark:not(:has(.light-forced)) [data-slot="sheet-content"],
+.dark:not(:has(.light-forced)) [data-slot="dialog-content"],
+.dark:not(:has(.light-forced)) [role="dialog"] {
+  background: #1a1f1e;
+  border: 1px solid #2a3330;
+}
+
+.dark:not(:has(.light-forced)) [data-slot="dropdown-menu-content"],
+.dark:not(:has(.light-forced)) [role="menu"],
+.dark:not(:has(.light-forced)) [data-slot="select-content"] {
+  background: #1a1f1e;
+  border: 1px solid #2a3330;
+  color: #e2e8e6;
+}
+
+/* ========================================
+   BUTTON OUTLINE — Consistent dark mode
+
+   CRITICAL: [class*="outline"] is a SUBSTRING match — it also hits every
+   element whose class merely contains "outline-none" (all shadcn Buttons,
+   AccordionTrigger, etc.). On light-forced pages (marketing + login) this
+   rule made the FAQ question text and CTA buttons invisible by painting
+   them #e2e8e6 on white. The :not(:has(.light-forced)) guard keeps the
+   rule for the dark-mode app UI only.
+   ======================================== */
+
+.dark:not(:has(.light-forced)) button[class*="outline"] {
+  border-color: #2a3330;
+  background: transparent;
+  color: #e2e8e6;
+}
+
+.dark:not(:has(.light-forced)) button[class*="outline"]:hover {
+  background: #1e2a28;
+  border-color: #3a4842;
+  color: #e2e8e6;
+}
+
+/* ========================================
+   TABLE HEADERS & ROWS
+   ======================================== */
+
+.dark [data-slot="table-header"] {
+  background: transparent;
+  color: #e2e8e6;
+}
+
+.dark [data-slot="table-cell"] {
+  color: #e2e8e6;
+  border-color: #2a3330;
+}
+
+/* ========================================
+   TEXT GRADIENT
+   ======================================== */
+
+.text-gradient {
+  background: linear-gradient(135deg, #0d9488 0%, #6366f1 50%, #2dd4bf 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ========================================
+   AVATAR
+   ======================================== */
+
+.avatar-gradient {
+  background: linear-gradient(135deg, #0d9488 0%, #2dd4bf 100%);
+}
+
+/* ========================================
+   GLOW EFFECTS (Dark mode only)
+   ======================================== */
+
+.dark .glow-primary {
+  box-shadow:
+    0 0 30px rgba(45, 212, 191, 0.06),
+    0 0 60px rgba(45, 212, 191, 0.02);
+}
+
+.dark .glow-sage {
+  box-shadow:
+    0 0 30px rgba(124, 154, 130, 0.06),
+    0 0 60px rgba(124, 154, 130, 0.02);
+}
+
+/* ========================================
+   SUBTLE BACKGROUND PATTERNS
+   ======================================== */
+
+.bg-mesh {
+  background:
+    radial-gradient(at 20% 20%, rgba(13, 148, 136, 0.03) 0, transparent 50%),
+    radial-gradient(at 80% 40%, rgba(45, 212, 191, 0.02) 0, transparent 50%),
+    radial-gradient(at 40% 80%, rgba(124, 154, 130, 0.02) 0, transparent 50%);
+}
+
+.dark .bg-mesh {
+  background:
+    radial-gradient(at 20% 20%, rgba(45, 212, 191, 0.04) 0, transparent 50%),
+    radial-gradient(at 80% 40%, rgba(124, 154, 130, 0.03) 0, transparent 50%),
+    radial-gradient(at 40% 80%, rgba(99, 102, 241, 0.03) 0, transparent 50%);
+}
+
+/* ========================================
+   COMPREHENSIVE DARK MODE OVERRIDES
+
+   All overlay rules below are guarded with :not(:has(.light-forced)):
+   Radix portals (Sheet/Dialog/Select/Dropdown) mount at <body> level,
+   outside the .light-forced wrapper — so on marketing/login pages their
+   CSS variables resolve to dark values and hardcoded colors would paint
+   light text on light backgrounds. The guard keeps these rules active
+   ONLY on pages that don't force the light theme.
+   ======================================== */
+
+/* Dialog / Sheet / Alert Dialog — dark mode defaults */
+.dark:not(:has(.light-forced)) [data-slot="dialog-content"] {
+  background: var(--card) !important;
+  border-color: var(--border) !important;
+}
+
+/* Transparent dialog variant — overrides above for mobile semi-transparent bg */
+@media (max-width: 1023px) {
+  [data-slot="dialog-content"].dialog-bg-translucent {
+    background: rgba(255, 255, 255, 0.75) !important;
+  }
+  .dark [data-slot="dialog-content"].dialog-bg-translucent {
+    background: rgba(26, 31, 30, 0.75) !important;
+  }
+}
+
+.dark:not(:has(.light-forced)) [data-slot="sheet-content"] {
+  background: var(--card) !important;
+  border-color: var(--border) !important;
+}
+
+.dark:not(:has(.light-forced)) [data-slot="alert-dialog-content"] {
+  background: var(--card) !important;
+  border-color: var(--border) !important;
+}
+
+/* Text colors always apply (both desktop and mobile) */
+.dark:not(:has(.light-forced)) [data-slot="dialog-content"],
+.dark:not(:has(.light-forced)) [data-slot="sheet-content"],
+.dark:not(:has(.light-forced)) [data-slot="alert-dialog-content"] {
+  color: var(--card-foreground) !important;
+}
+
+.dark:not(:has(.light-forced)) [data-slot="dialog-header"] {
+  color: var(--card-foreground) !important;
+}
+
+.dark:not(:has(.light-forced)) [data-slot="dialog-title"] {
+  color: var(--card-foreground) !important;
+}
+
+.dark:not(:has(.light-forced)) [data-slot="dialog-description"] {
+  color: var(--muted-foreground) !important;
+}
+
+.dark:not(:has(.light-forced)) [data-slot="alert-dialog-title"] {
+  color: var(--card-foreground) !important;
+}
+
+.dark:not(:has(.light-forced)) [data-slot="alert-dialog-description"] {
+  color: var(--muted-foreground) !important;
+}
+
+/* Select / Dropdown / Popover */
+.dark:not(:has(.light-forced)) [data-slot="select-content"] {
+  background: var(--popover) !important;
+  border-color: var(--border) !important;
+}
+
+.dark:not(:has(.light-forced)) [data-slot="dropdown-menu-content"] {
+  background: var(--popover) !important;
+  border-color: var(--border) !important;
+}
+
+.dark:not(:has(.light-forced)) [data-slot="popover-content"] {
+  background: var(--popover) !important;
+  border-color: var(--border) !important;
+}
+
+/* Text colors always apply (both desktop and mobile) */
+.dark:not(:has(.light-forced)) [data-slot="select-content"] {
+  color: var(--popover-foreground) !important;
+}
+
+.dark:not(:has(.light-forced)) [data-slot="select-item"] {
+  color: var(--popover-foreground) !important;
+}
+
+.dark:not(:has(.light-forced)) [data-slot="dropdown-menu-content"] {
+  color: var(--popover-foreground) !important;
+}
+
+.dark:not(:has(.light-forced)) [data-slot="dropdown-menu-item"] {
+  color: var(--popover-foreground) !important;
+}
+
+.dark:not(:has(.light-forced)) [data-slot="popover-content"] {
+  color: var(--popover-foreground) !important;
+}
+
+/* Tabs */
+.dark [data-slot="tabs-list"] {
+  background: var(--muted) !important;
+}
+
+.dark [data-slot="tabs-trigger"] {
+  color: var(--muted-foreground) !important;
+}
+
+.dark [data-slot="tabs-trigger"][data-state="active"] {
+  background: var(--card) !important;
+  color: var(--card-foreground) !important;
+}
+
+/* Table */
+.dark [data-slot="table"] {
+  color: var(--card-foreground) !important;
+}
+
+.dark [data-slot="table-header"] {
+  color: var(--muted-foreground) !important;
+}
+
+.dark [data-slot="table-head"] {
+  color: var(--muted-foreground) !important;
+}
+
+.dark [data-slot="table-row"] {
+  border-color: var(--border) !important;
+}
+
+.dark [data-slot="table-cell"] {
+  color: var(--card-foreground) !important;
+  border-color: var(--border) !important;
+}
+
+/* Tooltip */
+.dark [data-slot="tooltip-content"] {
+  background: var(--foreground) !important;
+  color: var(--background) !important;
+}
+
+/* Input in dark mode */
+.dark [data-slot="input"] {
+  background: transparent !important;
+  border-color: var(--input) !important;
+  color: var(--foreground) !important;
+}
+
+.dark [data-slot="input"]::placeholder {
+  color: var(--muted-foreground) !important;
+}
+
+/* Textarea in dark mode */
+.dark [data-slot="textarea"] {
+  background: transparent !important;
+  border-color: var(--input) !important;
+  color: var(--foreground) !important;
+}
+
+/* Label in dark mode */
+.dark [data-slot="label"] {
+  color: var(--card-foreground) !important;
+}
+
+/* Skeleton in dark mode */
+.dark [data-slot="skeleton"] {
+  background: var(--muted) !important;
+}
+
+/* Switch in dark mode — only apply to unchecked state to preserve checked bg-primary */
+.dark [data-slot="switch"][data-state="unchecked"] {
+  background: var(--input) !important;
+}
+
+/* Separator in dark mode */
+.dark [data-slot="separator"] {
+  background: var(--border) !important;
+}
+
+/* ========================================
+   DARK MODE — bg-white / bg-gray-50 fixes
+   ======================================== */
+
+.dark [data-slot="dialog-content"].bg-white,
+.dark [data-slot="alert-dialog-content"].bg-white,
+.dark [data-slot="select-content"].bg-white {
+  background: var(--card) !important;
+  border-color: var(--border) !important;
+}
+
+.dark [data-slot="select-trigger"].bg-white {
+  background: var(--input) !important;
+  border-color: var(--border) !important;
+  color: var(--foreground) !important;
+}
+
+.dark [data-slot="input"].bg-gray-50,
+.dark input.bg-gray-50,
+.dark [data-slot="input"][class*="bg-gray-50"] {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: var(--border) !important;
+  color: var(--foreground) !important;
+}
+
+.dark textarea.bg-gray-50 {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: var(--border) !important;
+  color: var(--foreground) !important;
+}
+
+.dark [data-slot="select-trigger"][class*="bg-gray-50"] {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: var(--border) !important;
+  color: var(--foreground) !important;
+}
+
+.dark .bg-white[data-radix-collection-item],
+.dark .bg-white[class*="rounded"][class*="border"] {
+  background: var(--card) !important;
+  border-color: var(--border) !important;
+}
+
+/* Invoice preview should stay white in both modes */
+.dark .invoice-preview-container.bg-white {
+  background: #ffffff !important;
+}

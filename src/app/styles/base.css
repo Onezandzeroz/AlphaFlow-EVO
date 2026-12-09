@@ -1,0 +1,36 @@
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  /* Reset native appearance on buttons — prevents mobile browsers from inflating height */
+  button, [type="button"], [type="submit"], [type="reset"] {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  html {
+    height: 100dvh;
+    height: -webkit-fill-available;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    min-height: 100dvh;
+    min-height: -webkit-fill-available;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+  }
+}
+
+/* Mobile: push browser address bar off-screen by filling full viewport */
+@supports (height: 100dvh) {
+  html, body {
+    height: 100dvh;
+  }
+}
+
+/* Mobile: onboarding card background image 15% smaller */
+@media (max-width: 639px) {
+  :root {
+    --onboarding-bg-size: 80% 76%;
+  }
+}
