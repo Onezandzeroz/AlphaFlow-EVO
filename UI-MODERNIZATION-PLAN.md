@@ -287,7 +287,7 @@ Status legend: `—` not started · `🔧` in progress · `✅` done (with date)
 | 5.19 | Marketing pages | ✅ | ✅ | ✅ token sweep (nav/footer/cta/forms) | ✅ | ✅ | — | — | 🔧 minor polish open | — | — | — | — | — | — | — | — |
 | 6 | Motion pass | — | — | — | — | — | — | — | ✅ 2026-12-09 |
 | 7 | A11y & quality gates | — | — | — | — | — | — | ✅ lint 0 errors | ✅ 2026-12-09 |
-| 8 | Final regression & merge | — | — | — | — | — | — | — | — |
+| 8 | Final regression & merge | — | — | — | — | — | — | ✅ 120-shot sweep + build + lint | 🔧 merge pending user go |
 
 **Project completion:** 0 / 28 rows done (0%)
 
@@ -310,6 +310,7 @@ Status legend: `—` not started · `🔧` in progress · `✅` done (with date)
 | 2026-12-09 | Phase 5.12 | Projects + project-detail: 9 tokens, 1 lift removed | (same commit) | — |
 | 2026-12-09 | Phase 5.13 | Annual report + year-end closing: 100 fragments → tokens, 15 lifts removed | feb6654 | UI-only — iXBRL builder logic untouched (G1) |
 | 2026-12-09 | Phase 5.14 | Exports/Backup/Audit log: 124 fragments → tokens | 98ed629 | — |
+| 2026-12-09 | Phase 8 (verify) | Production build ✓ (159 pages, 13.6s); lint exit 0; final 120-shot regression sweep ✓. Diff vs baseline is the intentional redesign: marketing 0.2-0.5% (untouched), app views 4-19% (header-shift + calm widgets + ramp charts), contacts 96.9% (was a 404-page baseline — bug fixed), journal Δh=110 (cap-normalized), settings mobile 406→390 (baseline captured the 16px overflow; new capture is clean-viewport) | (8 commit) | Merge to main + tag ui-2.0 pending user approval |
 | 2026-12-09 | Phase 7 | A11y gates: pinch-zoom restored (maximumScale removed), scheme-aware theme-color, 4 Hermes setState-in-effect lint errors fixed (rAF pattern), checkForTbkeyProof moved above consumer, vendored bundles eslint-ignored, unused disables auto-fixed. bun run lint exits 0. Login suppressions kept deliberately (auth/deep-link orchestration) | bc38b9c | Phase 7 complete |
 | 2026-12-09 | Phase 6 | Motion pass: 14 dead decorative blocks/keyframes deleted; 17 infinite animations staticified (login ambient set, badge/dot pulses, progress shimmer); fab-bounce/dot-pulse/stagger removed from TSX. Remaining infinite: skeleton shimmers only. No new motion added (budget already compliant) | 874a11b | Orphaned keyframes body repaired; Turbopack cache-clear restart needed after CSS parse fail |
 | 2026-12-09 | Phase 5.17–5.19 + final | Repo-wide sweep: 617+165 remaining brand-teal fragments across 95 files → tokens; 14 lifts removed; eslint ignores vendored bundles (owned all 5 lint errors). Pre-existing 5 lint errors in Hermes/prompt recorded for Phase 7 (verified via git stash test) | adfec80 | Brand-teal migration COMPLETE: 0 hex fragments remain in src/components |
