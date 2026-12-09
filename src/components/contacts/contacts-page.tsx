@@ -152,7 +152,7 @@ function getTypeBadgeStyle(type: string): string {
     case 'SUPPLIER':
       return 'bg-sky-500/10 text-sky-600 dark:bg-sky-500/20 dark:text-sky-400 border-sky-500/20';
     case 'BOTH':
-      return 'bg-[#0d9488]/10 text-[#0d9488] dark:bg-[#0d9488]/20 dark:text-[#2dd4bf] border-[#0d9488]/20';
+      return 'bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary border-primary/20';
     default:
       return '';
   }
@@ -193,7 +193,7 @@ function formatDate(iso: string, language: string): string {
 
 // Avatar gradient colors based on name
 const AVATAR_GRADIENTS = [
-  'from-[#0d9488] to-[#2dd4bf]',
+  'from-primary to-primary',
   'from-[#059669] to-[#34d399]',
   'from-[#0891b2] to-[#22d3ee]',
   'from-[#7c3aed] to-[#a78bfa]',
@@ -699,7 +699,7 @@ export function ContactsPage({ user, autoOpenCreate, onAutoCreateConsumed }: Con
         action={
           <Button
             onClick={openCreateDialog}
-            className="bg-[#0d9488] hover:bg-[#0f766e] text-white border border-[#0d9488] font-medium gap-2 transition-all lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm"
+            className="bg-primary hover:bg-[#0f766e] text-white border border-primary font-medium gap-2 transition-all lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm"
           >
             <Plus className="h-4 w-4" />
             {isDanish ? 'Ny kontakt' : 'New Contact'}
@@ -723,7 +723,7 @@ export function ContactsPage({ user, autoOpenCreate, onAutoCreateConsumed }: Con
                 </p>
               </div>
               <div className="h-9 w-9 sm:h-12 sm:w-12 rounded-full stat-icon-primary flex items-center justify-center">
-                <Users className="h-4 w-4 sm:h-6 sm:w-6 text-[#0d9488] dark:text-[#2dd4bf]" />
+                <Users className="h-4 w-4 sm:h-6 sm:w-6 text-primary dark:text-primary" />
               </div>
             </div>
           </CardContent>
@@ -818,7 +818,7 @@ export function ContactsPage({ user, autoOpenCreate, onAutoCreateConsumed }: Con
                     {typeFilterPills.find(p => p.value === typeFilter)?.label || (isDanish ? 'Alle' : 'All')}
                   </span>
                   {(typeFilter !== 'ALL' ? 1 : 0) + (searchQuery.trim() ? 1 : 0) > 0 && (
-                    <span className="inline-flex items-center justify-center min-w-[18px] h-4 px-1 rounded-full text-[10px] font-bold bg-[#0d9488] text-white">
+                    <span className="inline-flex items-center justify-center min-w-[18px] h-4 px-1 rounded-full text-[10px] font-bold bg-primary text-white">
                       {(typeFilter !== 'ALL' ? 1 : 0) + (searchQuery.trim() ? 1 : 0)}
                     </span>
                   )}
@@ -833,7 +833,7 @@ export function ContactsPage({ user, autoOpenCreate, onAutoCreateConsumed }: Con
                       onClick={() => setTypeFilter(pill.value as ContactTypeFilter)}
                       className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-md text-sm transition-colors cursor-pointer ${
                         typeFilter === pill.value
-                          ? 'bg-[#0d9488]/10 text-[#0d9488] dark:bg-[#2dd4bf]/10 dark:text-[#2dd4bf] font-medium'
+                          ? 'bg-primary/10 text-primary dark:bg-primary/10 dark:text-primary font-medium'
                           : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5'
                       }`}
                     >
@@ -847,7 +847,7 @@ export function ContactsPage({ user, autoOpenCreate, onAutoCreateConsumed }: Con
                       <span className={`
                         inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold
                         ${typeFilter === pill.value
-                          ? 'bg-[#0d9488]/20 text-[#0d9488] dark:bg-[#2dd4bf]/20 dark:text-[#2dd4bf]'
+                          ? 'bg-primary/20 text-primary dark:bg-primary/20 dark:text-primary'
                           : 'bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-500'
                         }
                       `}>
@@ -890,7 +890,7 @@ export function ContactsPage({ user, autoOpenCreate, onAutoCreateConsumed }: Con
                           : pill.value === 'SUPPLIER'
                             ? 'bg-sky-500 text-white shadow-sm shadow-sky-500/25'
                             : pill.value === 'BOTH'
-                              ? 'bg-[#0d9488] text-white shadow-sm shadow-[#0d9488]/25'
+                              ? 'bg-primary text-white shadow-sm shadow-[#0d9488]/25'
                               : 'bg-gray-600 text-white shadow-sm shadow-gray-600/25'
                         : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700'
                       }
@@ -938,7 +938,7 @@ export function ContactsPage({ user, autoOpenCreate, onAutoCreateConsumed }: Con
               <Button
                 variant="link"
                 onClick={fetchContacts}
-                className="text-[#0d9488] mt-2"
+                className="text-primary mt-2"
               >
                 {isDanish ? 'Prøv igen' : 'Try Again'}
               </Button>
@@ -947,7 +947,7 @@ export function ContactsPage({ user, autoOpenCreate, onAutoCreateConsumed }: Con
             <div className="empty-state-container">
               <div className="empty-state-illustration">
                 <div className="empty-state-icon h-16 w-16 rounded-2xl flex items-center justify-center">
-                  <Users className="h-8 w-8 text-[#0d9488] dark:text-[#2dd4bf]" />
+                  <Users className="h-8 w-8 text-primary dark:text-primary" />
                 </div>
               </div>
               <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">
@@ -965,13 +965,13 @@ export function ContactsPage({ user, autoOpenCreate, onAutoCreateConsumed }: Con
                     : 'Create your first contact to start keeping track of your customers and suppliers.')}
               </p>
               {hasActiveFilters ? (
-                <Button variant="link" onClick={clearFilters} className="text-[#0d9488]">
+                <Button variant="link" onClick={clearFilters} className="text-primary">
                   {isDanish ? 'Ryd filtre' : 'Clear Filters'}
                 </Button>
               ) : (
                 <Button
                   onClick={openCreateDialog}
-                  className="bg-[#0d9488] hover:bg-[#0d9488]/90 text-white gap-2"
+                  className="bg-primary hover:bg-primary/90 text-white gap-2"
                 >
                   <Plus className="h-4 w-4" />
                   {isDanish ? 'Opret kontakt' : 'Create Contact'}
@@ -1072,7 +1072,7 @@ export function ContactsPage({ user, autoOpenCreate, onAutoCreateConsumed }: Con
                               <Button
                                 variant="ghost"
                                 size="sm"
-                                className="text-gray-500 hover:text-[#0d9488] dark:text-gray-400 dark:hover:text-[#2dd4bf]"
+                                className="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-primary"
                                 onClick={() => {
                                   // Navigate to invoices page - we just show a toast for now
                                   toast.info(isDanish ? 'Opret salg for denne kontakt' : 'Create sale for this contact', {
@@ -1097,7 +1097,7 @@ export function ContactsPage({ user, autoOpenCreate, onAutoCreateConsumed }: Con
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="text-gray-500 hover:text-[#0d9488] dark:text-gray-400 dark:hover:text-[#2dd4bf]"
+                              className="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-primary"
                               onClick={() => {
                                 toast.info(isDanish ? 'Vis posteringer' : 'View transactions', {
                                   description: contact.name,
@@ -1121,7 +1121,7 @@ export function ContactsPage({ user, autoOpenCreate, onAutoCreateConsumed }: Con
                               variant="ghost"
                               size="sm"
                               onClick={() => openEditDialog(contact)}
-                              className="text-gray-500 hover:text-[#0d9488] dark:text-gray-400 dark:hover:text-[#2dd4bf]"
+                              className="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-primary"
                             >
                               <Pencil className="h-4 w-4" />
                             </Button>
@@ -1175,12 +1175,12 @@ export function ContactsPage({ user, autoOpenCreate, onAutoCreateConsumed }: Con
               <div className="flex items-center gap-2">
                 {editingContact ? (
                   <>
-                    <Pencil className="h-5 w-5 text-[#0d9488]" />
+                    <Pencil className="h-5 w-5 text-primary" />
                     {isDanish ? 'Rediger kontakt' : 'Edit Contact'}
                   </>
                 ) : (
                   <>
-                    <Plus className="h-5 w-5 text-[#0d9488]" />
+                    <Plus className="h-5 w-5 text-primary" />
                     {isDanish ? 'Ny kontakt' : 'New Contact'}
                   </>
                 )}
@@ -1282,7 +1282,7 @@ export function ContactsPage({ user, autoOpenCreate, onAutoCreateConsumed }: Con
                   </SelectItem>
                   <SelectItem value="BOTH">
                     <span className="flex items-center gap-2">
-                      <ArrowRightLeft className="h-3.5 w-3.5 text-[#0d9488]" />
+                      <ArrowRightLeft className="h-3.5 w-3.5 text-primary" />
                       {isDanish ? 'Kunde & Leverandør' : 'Customer & Supplier'}
                     </span>
                   </SelectItem>
@@ -1342,7 +1342,7 @@ export function ContactsPage({ user, autoOpenCreate, onAutoCreateConsumed }: Con
                 when sending an e-invoice to this contact. */}
             <div className="rounded-lg border border-gray-200 dark:border-white/10 bg-gray-50/50 dark:bg-white/[0.02] p-3 space-y-3">
               <div className="flex items-center gap-2">
-                <FileText className="h-3.5 w-3.5 text-[#0d9488]" />
+                <FileText className="h-3.5 w-3.5 text-primary" />
                 <span className="text-xs font-medium text-gray-700 dark:text-gray-300 uppercase tracking-wide">
                   {isDanish ? 'E-faktura endpoint' : 'E-invoice endpoint'}
                 </span>
@@ -1561,7 +1561,7 @@ export function ContactsPage({ user, autoOpenCreate, onAutoCreateConsumed }: Con
                 type="submit"
                 onClick={handleSave}
                 disabled={isSaving || !formData.name.trim()}
-                className="bg-[#0d9488] hover:bg-[#0d9488]/90 text-white gap-2"
+                className="bg-primary hover:bg-primary/90 text-white gap-2"
               >
               {isSaving ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

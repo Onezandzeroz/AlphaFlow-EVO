@@ -435,7 +435,7 @@ export function ProjectsPage({ user }: ProjectsPageProps) {
         action={
           <Button
             onClick={openCreate}
-            className="bg-[#0d9488] hover:bg-[#0f766e] text-white border border-[#0d9488] font-medium gap-2 transition-all lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm"
+            className="bg-primary hover:bg-[#0f766e] text-white border border-primary font-medium gap-2 transition-all lg:bg-white/20 lg:hover:bg-white/30 lg:border-white/30 lg:backdrop-blur-sm"
           >
             <Plus className="h-4 w-4" />
             {t('newProject')}
@@ -459,7 +459,7 @@ export function ProjectsPage({ user }: ProjectsPageProps) {
                   </p>
                 </div>
                 <div className="h-9 w-9 sm:h-12 sm:w-12 rounded-full stat-icon-primary flex items-center justify-center">
-                  <Briefcase className="h-4 w-4 sm:h-6 sm:w-6 text-[#0d9488] dark:text-[#2dd4bf]" />
+                  <Briefcase className="h-4 w-4 sm:h-6 sm:w-6 text-primary dark:text-primary" />
                 </div>
               </div>
             </CardContent>
@@ -553,11 +553,11 @@ export function ProjectsPage({ user }: ProjectsPageProps) {
            - 0 projects total → "No projects yet, create your first"
            - 0 in this filter but >0 total → "No projects with status X,
              switch filter to see them" (don't imply the workspace is empty) */
-        <Card className="stat-card card-hover-lift border-0 shadow-lg dark:border dark:border-white/5 rounded-2xl">
+        <Card className="stat-card border-0 shadow-lg dark:border dark:border-white/5 rounded-2xl">
           <CardContent className="py-16 text-center">
             <div className="empty-state-container inline-flex flex-col items-center">
               <div className="empty-state-illustration inline-flex items-center justify-center h-20 w-20 rounded-2xl mb-4">
-                <Briefcase className="h-10 w-10 text-[#0d9488] dark:text-[#2dd4bf]" />
+                <Briefcase className="h-10 w-10 text-primary dark:text-primary" />
               </div>
               {projects.length === 0 ? (
                 <>
@@ -569,7 +569,7 @@ export function ProjectsPage({ user }: ProjectsPageProps) {
                   </p>
                   <Button
                     onClick={openCreate}
-                    className="gap-2 bg-[#0d9488] hover:bg-[#0f766e] text-white"
+                    className="gap-2 bg-primary hover:bg-[#0f766e] text-white"
                   >
                     <Plus className="h-4 w-4" />
                     {t('newProject')}
@@ -750,7 +750,7 @@ export function ProjectsPage({ user }: ProjectsPageProps) {
             <Button variant="outline" onClick={() => { clearCreateDraft(); setIsCreateOpen(false); }} disabled={isSaving}>
               {isDa ? 'Annuller' : 'Cancel'}
             </Button>
-            <Button onClick={handleCreate} disabled={isSaving} className="bg-[#0d9488] hover:bg-[#0f766e] text-white gap-1.5">
+            <Button onClick={handleCreate} disabled={isSaving} className="bg-primary hover:bg-[#0f766e] text-white gap-1.5">
               {isSaving && <Loader2 className="h-4 w-4 animate-spin" />}
               {t('newProject')}
             </Button>

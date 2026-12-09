@@ -26,10 +26,14 @@ const nextConfig: NextConfig = {
         // filesystem routes, and the dev-only /ui-lab gallery from the
         // catch-all. Everything else (in-app SPA views) falls through to
         // /login.
-        // NOTE: /terms is intentionally NOT excluded — it is an SPA route
-        // (rendered client-side by the terms component) and must fall through
-        // to the catch-all so the SPA can handle it.
-        source: "/((?!api|_next|favicon\\.ico|manifest\\.json|robots\\.txt|sitemap\\.xml|sw\\.js|login|features|pricing|about|faq|contact|ui-lab|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|css|js|woff2?|ttf|eot)).*)",
+        // NOTE: `contact(?!s)` — /contact is a marketing route, but
+        // /contacts is an SPA view and MUST fall through to /login. A bare
+        // `contact` alternative prefix-matches "contacts" and 404s every
+        // deep link to the contacts view (pre-existing bug, fixed here).
+        // /terms is intentionally NOT excluded — it is an SPA route
+        // (rendered client-side by the terms component) and must fall
+        // through to the catch-all so the SPA can handle it.
+        source: "/((?!api|_next|favicon\\.ico|manifest\\.json|robots\\.txt|sitemap\\.xml|sw\\.js|login|features|pricing|about|faq|contact(?!s)|ui-lab|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|css|js|woff2?|ttf|eot)).*)",
         destination: "/login",
       },
     ];
